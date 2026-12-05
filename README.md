@@ -24,8 +24,8 @@ Turn your Steam digital library into a tactile **3D physical Blu-ray disc collec
 ## 快速开始 / Quick Start
 
 ### 方式一：直接运行预编译版（推荐）
-1. 前往 [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) 下载 `steam-3d-disc-shelf.exe`；
-2. 双击运行，在设置面板中点击 **「一键配置 Steam 快捷方式并重启」**；
+1. 前往 [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) 下载 `steam-3d-disc-shelf-windows-x64.zip` 并解压；
+2. 双击运行 `steam-3d-disc-shelf.exe`，在设置面板中点击 **「一键配置 Steam 快捷方式并重启」**；
 3. 打开 Steam，点击顶部导航栏新增的 **「收藏架」** 即可体验。
 
 ### 方式二：本地源码开发 / Build from Source

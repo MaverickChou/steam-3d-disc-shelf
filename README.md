@@ -4,6 +4,14 @@
 
 Turn your Steam digital library into a tactile **3D physical Blu-ray disc collection wall**, natively integrated into the Steam desktop client top navigation bar via a lightweight Rust + Tauri 2 companion app.
 
+## 界面预览 / Preview
+
+![Steam 3D Disc Shelf Overview](docs/screenshots/shelf-overview.jpg)
+
+| 3D 实体蓝光盒正面 / Front Case | 典藏封底信息 / Back Cover | 开盒说明书与全息光盘 / Opened Disc |
+| :---: | :---: | :---: |
+| ![3D Case Front](docs/screenshots/case-front-3d.jpg) | ![3D Case Back](docs/screenshots/case-back-3d.jpg) | ![Opened Blu-ray Case & Disc](docs/screenshots/case-opened-disc.jpg) |
+
 ---
 
 ## 核心特性 / Features

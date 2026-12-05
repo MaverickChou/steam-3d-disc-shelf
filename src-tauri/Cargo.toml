@@ -1,0 +1,27 @@
+[package]
+name = "steam-3d-disc-shelf"
+version = "1.0.0"
+description = "Steam 3D Disc Shelf — Native Steam Desktop Companion"
+authors = ["MaverickChou"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+tungstenite = "0.24"
+ureq = { version = "2", default-features = false, features = ["json"] }
+winreg = "0.52"
+chrono = "0.4"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

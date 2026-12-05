@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local compiled Windows binaries (built via GitHub Actions Release)
+steam-3d-disc-shelf.exe
+WebView2Loader.dll
+
+# Private personal Steam library data & caches (NEVER commit!)
+src/data/mySteamLibrary.json
+scripts/.steam-meta-cache.json
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

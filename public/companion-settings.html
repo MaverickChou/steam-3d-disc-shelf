@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Steam 3D 实体光盘收藏室 · 桌面伴侣设置</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --navy: #171a21;
+        --slate: #1b2838;
+        --blue: #1a9fff;
+        --green: #4ade80;
+        --amber: #f5c542;
+        --text: #e5eef7;
+        --muted: #8f98a0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+        background: radial-gradient(600px 320px at 50% -10%, rgba(26,159,255,0.16), transparent 65%), linear-gradient(180deg, #171a21 0%, #10151e 100%);
+        color: var(--text);
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        user-select: none;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(26, 159, 255, 0.22);
+        margin-bottom: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-orb {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #1b2838, #0e141b);
+        border: 1px solid rgba(26, 159, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 16px;
+        box-shadow: 0 0 16px rgba(26, 159, 255, 0.25);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.04em;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .version-pill {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(26, 159, 255, 0.14);
+        border: 1px solid rgba(26, 159, 255, 0.4);
+        color: #7ccdff;
+      }
+      .status-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .status-card {
+        background: rgba(20, 27, 37, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 9px;
+        padding: 11px 13px;
+      }
+      .status-label {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .status-val {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #64748b;
+        flex-shrink: 0;
+      }
+      .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(74,222,128,0.7); }
+      .dot.warn { background: var(--amber); box-shadow: 0 0 8px rgba(245,197,66,0.6); }
+
+      .section {
+        background: rgba(20, 27, 37, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #7ccdff;
+        letter-spacing: 0.06em;
+        margin: 0 0 12px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .row:last-child { border-bottom: none; padding-bottom: 0; }
+      .row-info strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .row-info span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      input[type="text"] {
+        width: 100%;
+        margin-top: 6px;
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(143, 152, 160, 0.28);
+        background: rgba(12, 16, 23, 0.9);
+        color: #fff;
+        font-size: 12.5px;
+        outline: none;
+      }
+      input[type="text"]:focus { border-color: var(--blue); }
+
+      /* Toggle Switch */
+      .switch {
+        position: relative;
+        width: 40px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .slider {
+        position: absolute;
+        inset: 0;
+        background: #2b3544;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+      .switch input:checked + .slider { background: var(--blue); }
+      .switch input:checked + .slider::before { transform: translateX(18px); }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .btn {
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid rgba(143, 152, 160, 0.28);
+        background: rgba(27, 40, 56, 0.85);
+        color: #e5eef7;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.16s, border-color 0.16s, transform 0.12s;
+      }
+      .btn:hover {
+        border-color: var(--blue);
+        background: rgba(42, 71, 94, 0.92);
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn.primary {
+        grid-column: span 2;
+        background: linear-gradient(135deg, #1a9fff 0%, #0d6efd 100%);
+        border-color: rgba(26, 159, 255, 0.7);
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(26, 159, 255, 0.3);
+      }
+      .toast {
+        margin-top: 10px;
+        min-height: 20px;
+        font-size: 12px;
+        color: #7ccdff;
+        text-align: center;
+      }
+      .footer-note {
+        margin-top: 6px;
+        text-align: center;
+        font-size: 11px;
+        color: #6b7683;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <div class="brand-orb">3D</div>
+        <div>
+          <h1>STEAM 3D DISC SHELF</h1>
+          <p>原生 Steam 桌面伴侣 · 零插件依赖</p>
+        </div>
+      </div>
+      <span class="version-pill">v1.0.0 · Tauri 2</span>
+    </div>
+
+    <div class="status-grid">
+      <div class="status-card">
+        <div class="status-label">本地 3D 收藏架服务</div>
+        <div class="status-val">
+          <span class="dot ok" id="dotServer"></span>
+          <span id="txtServer">127.0.0.1:15173</span>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Steam CEF 导航栏注入</div>
+        <div class="status-val">
+          <span class="dot warn" id="dotCef"></span>
+          <span id="txtCef">等待 Steam 调试端口...</span>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">已同步真实游戏库</div>
+        <div class="status-val">
+          <span class="dot ok" id="dotLib"></span>
+          <span id="txtLib">读取中...</span>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">当前 Steam 账号 UID</div>
+        <div class="status-val">
+          <span class="dot ok"></span>
+          <span id="txtUid">--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">启动与伴随设置</div>
+      <div class="row">
+        <div class="row-info">
+          <strong>开机自动静默启动</strong>
+          <span>随 Windows 登录收进系统托盘，自动等待并挂载到 Steam</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkAutoStart" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <div class="row-info">
+          <strong>启动伴侣时自动拉起 Steam</strong>
+          <span>自动带 -cef-enable-debugging 启动（如已运行则优雅重启）</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkAutoLaunchSteam" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <div class="row-info">
+          <strong>启动时自动同步最新 Steam 库</strong>
+          <span>自动读取本地自定义分类、游玩时长与封面缓存</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkSyncOnStart" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row" style="display: block; padding-top: 10px;">
+        <div class="row-info">
+          <strong>Steam 安装目录</strong>
+          <span>自动探测失败时可手动修改，修改后点击下方保存</span>
+        </div>
+        <input type="text" id="inputSteamPath" placeholder="C:\Program Files (x86)\Steam" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="btnLaunchSteam">▶ 启动 / 重启带 3D 收藏架的 Steam</button>
+      <button class="btn" id="btnSyncNow">🔄 立即同步游戏库</button>
+      <button class="btn" id="btnPatchShortcut">⚡ 为桌面 Steam 快捷方式补调试参数</button>
+      <button class="btn" id="btnOpenBrowser">🌐 在浏览器中预览</button>
+      <button class="btn" id="btnSaveSettings">💾 保存当前设置</button>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
+    <div class="footer-note">关闭本窗口后程序会最小化至右下角系统托盘持续运行</div>
+
+    <script>
+      const invoke = window.__TAURI__?.core?.invoke;
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        $('toastMsg').textContent = msg;
+      }
+
+      async function loadConfig() {
+        if (!invoke) return;
+        const cfg = await invoke('get_config');
+        $('chkAutoStart').checked = !!cfg.auto_start_with_windows;
+        $('chkAutoLaunchSteam').checked = !!cfg.auto_launch_steam;
+        $('chkSyncOnStart').checked = !!cfg.sync_on_start;
+        $('inputSteamPath').value = cfg.steam_path || '';
+      }
+
+      async function refreshStatus() {
+        if (!invoke) return;
+        try {
+          const st = await invoke('get_status');
+          $('txtServer').textContent = `127.0.0.1:${st.server_port}`;
+          $('dotServer').className = st.server_running ? 'dot ok' : 'dot warn';
+          if (st.injected) {
+            $('dotCef').className = 'dot ok';
+            $('txtCef').textContent = '已注入「收藏架」按钮';
+          } else if (st.cef_ready) {
+            $('dotCef').className = 'dot warn';
+            $('txtCef').textContent = '已连接 8080，等待主窗口...';
+          } else {
+            $('dotCef').className = 'dot warn';
+            $('txtCef').textContent = '等待 Steam 带调试参数启动';
+          }
+          $('txtLib').textContent = `${st.total_games} 款 · ${st.total_collections} 分类`;
+          $('txtUid').textContent = st.account_uid || '未检测到';
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function saveCurrentConfig() {
+        if (!invoke) return;
+        const cfg = {
+          steam_path: $('inputSteamPath').value.trim(),
+          server_port: 15173,
+          cef_port: 8080,
+          auto_start_with_windows: $('chkAutoStart').checked,
+          auto_launch_steam: $('chkAutoLaunchSteam').checked,
+          sync_on_start: $('chkSyncOnStart').checked,
+        };
+        await invoke('save_config', { config: cfg });
+        showToast('✓ 设置已保存并即时生效');
+      }
+
+      $('btnSaveSettings').addEventListener('click', saveCurrentConfig);
+      $('chkAutoStart').addEventListener('change', saveCurrentConfig);
+      $('chkAutoLaunchSteam').addEventListener('change', saveCurrentConfig);
+      $('chkSyncOnStart').addEventListener('change', saveCurrentConfig);
+
+      $('btnLaunchSteam').addEventListener('click', async () => {
+        showToast('正在启动 / 重启带 -cef-enable-debugging 的 Steam...');
+        try {
+          const msg = await invoke('launch_steam_with_debug');
+          showToast(msg);
+          setTimeout(refreshStatus, 2500);
+        } catch (e) {
+          showToast('启动失败: ' + e);
+        }
+      });
+
+      $('btnSyncNow').addEventListener('click', async () => {
+        showToast('正在同步本地 Steam 游戏库与自定义分类...');
+        try {
+          const msg = await invoke('sync_library_now');
+          showToast(msg);
+          refreshStatus();
+        } catch (e) {
+          showToast('同步失败: ' + e);
+        }
+      });
+
+      $('btnPatchShortcut').addEventListener('click', async () => {
+        try {
+          const msg = await invoke('patch_steam_shortcut');
+          showToast(msg);
+        } catch (e) {
+          showToast('操作失败: ' + e);
+        }
+      });
+
+      $('btnOpenBrowser').addEventListener('click', async () => {
+        await invoke('open_in_browser');
+      });
+
+      loadConfig();
+      refreshStatus();
+      setInterval(refreshStatus, 2500);
+    </script>
+  </body>
+</html>

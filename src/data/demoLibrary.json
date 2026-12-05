@@ -1,0 +1,95 @@
+{
+  "syncedAt": "2026-01-01T00:00:00.000Z",
+  "steamRoot": "",
+  "accountUid": "",
+  "totalGames": 3,
+  "totalCollections": 1,
+  "collections": [
+    {
+      "id": "demo-valve",
+      "name": "Valve Classics",
+      "isFavorite": true,
+      "appids": [620, 220, 730]
+    }
+  ],
+  "games": [
+    {
+      "id": "steam-620",
+      "appid": 620,
+      "title": "Portal 2",
+      "englishTitle": "Portal 2",
+      "publisher": "Valve",
+      "releaseYear": 2011,
+      "playtimeHours": 24.5,
+      "lastPlayed": "2026-01-01",
+      "isInstalled": true,
+      "isPinnedRecent": true,
+      "collections": ["Valve Classics"],
+      "achievementsUnlocked": 51,
+      "achievementsTotal": 51,
+      "spineColor": "#1c4b73",
+      "accentColor": "#2aa9ff",
+      "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/library_600x900.jpg",
+      "logoUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/logo.png",
+      "headerUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/library_hero.jpg"
+      ],
+      "description": "The Perpetual Testing Initiative has been expanded to allow you to design co-op puzzles for you and your friends.",
+      "genreTags": ["Puzzle", "Co-op", "Sci-Fi"]
+    },
+    {
+      "id": "steam-220",
+      "appid": 220,
+      "title": "Half-Life 2",
+      "englishTitle": "Half-Life 2",
+      "publisher": "Valve",
+      "releaseYear": 2004,
+      "playtimeHours": 18.2,
+      "lastPlayed": "2026-01-01",
+      "isInstalled": true,
+      "isPinnedRecent": true,
+      "collections": ["Valve Classics"],
+      "achievementsUnlocked": 33,
+      "achievementsTotal": 33,
+      "spineColor": "#6e3819",
+      "accentColor": "#ff7b29",
+      "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/library_600x900.jpg",
+      "logoUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/logo.png",
+      "headerUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/header.jpg",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/header.jpg",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/library_hero.jpg"
+      ],
+      "description": "Reawakened from stasis in the occupied metropolis of City 17, Gordon Freeman is joined by Alyx Vance as he leads a desperate human resistance.",
+      "genreTags": ["FPS", "Sci-Fi", "Classic"]
+    },
+    {
+      "id": "steam-730",
+      "appid": 730,
+      "title": "Counter-Strike 2",
+      "englishTitle": "Counter-Strike 2",
+      "publisher": "Valve",
+      "releaseYear": 2023,
+      "playtimeHours": 120.0,
+      "lastPlayed": "2026-01-01",
+      "isInstalled": true,
+      "isPinnedRecent": true,
+      "collections": ["Valve Classics"],
+      "achievementsUnlocked": 1,
+      "achievementsTotal": 1,
+      "spineColor": "#283548",
+      "accentColor": "#f0a92b",
+      "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_600x900.jpg",
+      "logoUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/logo.png",
+      "headerUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg"
+      ],
+      "description": "For over two decades, Counter-Strike has offered an elite competitive experience, one shaped by millions of players from across the globe.",
+      "genreTags": ["FPS", "Tactical", "Multiplayer"]
+    }
+  ]
+}

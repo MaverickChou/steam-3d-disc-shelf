@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Steam 3D Disc Shelf",
+  "version": "1.0.0",
+  "identifier": "io.github.maverickchou.steam3ddiscshelf",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "settings",
+        "title": "Steam 3D 实体光盘收藏室 · 桌面伴侣设置",
+        "url": "companion-settings.html",
+        "width": 560,
+        "height": 640,
+        "resizable": false,
+        "center": true,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": ["../dist/**/*"],
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

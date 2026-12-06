@@ -9,6 +9,8 @@
 
 # Steam 3D 實體光碟收藏室 (Steam 3D Disc Shelf)
 
+![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
+
 將你的 Steam 數位遊戲庫化為一面**擬真 3D 實體藍光光碟收藏牆**，並透過原生 Rust + Tauri 2 桌面伴侶無縫嵌入 Steam 用戶端頂部導覽列（「商店 · 收藏庫 · 社群 · **收藏架**」）。
 
 ## 介面預覽

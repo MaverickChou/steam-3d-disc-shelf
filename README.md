@@ -9,6 +9,8 @@
 
 # Steam 3D Disc Shelf
 
+![Steam 3D Disc Shelf Demo](docs/screenshots/demo.gif)
+
 Turn your Steam digital library into a tactile **3D physical Blu-ray disc collection wall**, natively integrated into the Steam desktop client top navigation bar via a lightweight Rust + Tauri 2 companion app.
 
 ## Preview

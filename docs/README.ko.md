@@ -9,6 +9,8 @@
 
 # Steam 3D Disc Shelf
 
+![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
+
 Steam 디지털 라이브러리를 **입체 3D 실물 블루레이 디스크 컬렉션 월**로 탈바꿈시키고, 가벼운 Rust + Tauri 2 컴패니언 앱으로 Steam 클라이언트 상단 내비게이션 바에 자연스럽게 통합합니다.
 
 ## 미리보기

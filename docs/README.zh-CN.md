@@ -9,6 +9,8 @@
 
 # Steam 3D 实体光盘收藏室 (Steam 3D Disc Shelf)
 
+![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
+
 把你的 Steam 数字游戏库变成一面**拟真 3D 实体蓝光光盘收藏墙**，并通过原生 Rust + Tauri 2 伴侣程序无缝嵌入 Steam 客户端顶部导航栏（「商店 · 库 · 社区 · **收藏架**」）。
 
 ## 界面预览

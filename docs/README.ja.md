@@ -9,6 +9,8 @@
 
 # Steam 3D Disc Shelf
 
+![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
+
 Steam のデジタルライブラリを**リアルな 3D 物理 Blu-ray パッケージ棚**として再現し、Rust + Tauri 2 製ネイティブコンパニオンによって Steam クライアント上部ナビゲーションバーへシームレスに統合します。
 
 ## プレビュー

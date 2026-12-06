@@ -114,4 +114,5 @@ export const ko: I18nMessages = {
   editionDeluxe: '디럭스',
   editionCollector: '컬렉터즈',
   appearanceResetAuto: '자동',
+  openSettingsTitle: '컴패니언 설정 (실행 모드 / 동기화 / 복원)',
 };

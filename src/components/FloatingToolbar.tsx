@@ -14,6 +14,7 @@ import {
   Palette,
   Volume2,
   VolumeX,
+  Settings,
 } from 'lucide-react';
 import type { QuickFilterTag, ShelfViewMode } from '../types/steam';
 import { LANG_OPTIONS, useI18n } from '../i18n';
@@ -171,8 +172,20 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
           )}
         </div>
 
-        {/* 右侧：音效开关 + 展厅装潢 + 语言切换胶囊 + 随机抽一盒趣味按钮 */}
+        {/* 右侧：伴侣设置 + 音效开关 + 展厅装潢 + 语言切换胶囊 + 随机抽一盒趣味按钮 */}
         <div className="toolbar-top-actions">
+          <button
+            type="button"
+            className="icon-pill-btn"
+            onClick={() => {
+              void fetch('/__open_settings__', { method: 'POST' }).catch(() => {});
+            }}
+            title={t.openSettingsTitle}
+            aria-label={t.openSettingsTitle}
+          >
+            <Settings size={15} />
+          </button>
+
           <button
             type="button"
             className={`icon-pill-btn ${sfxEnabled ? 'is-on' : 'is-muted'}`}

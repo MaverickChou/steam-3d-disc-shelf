@@ -11,7 +11,18 @@
 
 ![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
 
-將你的 Steam 數位遊戲庫化為一面**擬真 3D 實體藍光光碟收藏牆**，並透過原生 Rust + Tauri 2 桌面伴侶無縫嵌入 Steam 用戶端頂部導覽列（「商店 · 收藏庫 · 社群 · **收藏架**」）。
+將你的 Steam 數位遊戲庫化為一面**擬真 3D 實體藍光 / DVD / CD 收藏牆**，由純離線 Rust + Tauri 2 桌面伴侶驅動。
+
+> **免責聲明**：本專案為獨立開源作品，**與 Valve Corporation / Steam 無任何官方關聯**。我們無法在所有未來政策變動下承諾絕對不會封鎖帳號。
+
+## 雙模式架構對比（`v1.3.0`）
+
+| 特性 | Standalone 獨立模式（預設 · 推薦） | Steam 整合模式（可選） |
+| :--- | :--- | :--- |
+| **顯示方式** | 獨立 Tauri 桌面視窗（不修改 Steam 介面） | 於 Steam 頂欄嵌入「收藏架」頁籤 |
+| **CEF 除錯連接埠 (`127.0.0.1:8080`)** | **絕不開啟** | 僅本機回環開啟 `-cef-enable-debugging` |
+| **Steam 用戶端注入** | **無任何注入** | 最小化 DOM 頁籤（需主動確認風險） |
+| **SSA 協議風險** | **極低**（唯讀本機檔案 + 官方 URI） | **存在潛在協議風險**（可隨時一鍵還原） |
 
 ## 介面預覽
 
@@ -21,23 +32,11 @@
 | :---: | :---: | :---: |
 | ![3D Case Front](screenshots/case-front-3d.jpg) | ![3D Case Back](screenshots/case-back-3d.jpg) | ![Opened Blu-ray Case & Disc](screenshots/case-opened-disc.jpg) |
 
----
+## 安裝、還原與移除
 
-## 核心特色
-
-- **無縫融入 Steam 用戶端**：透過 Steam CEF 除錯連接埠原生複製導覽列節點，與原生頁籤字型、基線與底線完全一致。
-- **100% 純離線本機全量同步（免 API Key）**：直接讀取本機 Steam 自訂分類、遊玩時數、離線成就進度與本機封面快取，不向外部伺服器傳送任何資料。
-- **擬真 3D 藍光光碟盒互動**：支援「書背陳列 / 封面牆」與「全部遊戲牆 / 依分類顯示」切換；完整四階段物理狀態機，點擊光碟即可呼叫 `steam://rungameid/<appid>` 啟動遊戲。
-- **胡桃木桌面硬體擺飾 & 3D 個人銘牌**：左側 Steam Machine（大螢幕模式）+ Steam Frame & 雙 VR 控制器（SteamVR）；中央 10 槽位底座內嵌 3D 金屬個人銘牌；右側 Steam Deck + 三層控制器展示架（一鍵開啟 Steam 控制器設定）。
-- **5 語離線自動偵測（`v1.1.0`）**：3D 收藏室、Steam 頂欄按鈕與 `.exe` 設定視窗全面支援 **繁體中文 / 简体中文 / English / 日本語 / 한국어**。
-
----
-
-## 快速開始
-
-1. 前往 [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) 下載 `steam-3d-disc-shelf-windows-x64.zip` 並解壓縮；
-2. 執行 `steam-3d-disc-shelf.exe`，點擊 **「啟動 / 重啟附帶 3D 收藏架的 Steam」**；
-3. 在 Steam 頂部導覽列點擊 **「收藏架」** 即可開始使用。
+1. 前往 [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) 下載 `steam-3d-disc-shelf-windows-x64.zip` 並解壓縮，執行 `steam-3d-disc-shelf.exe` 預設以獨立視窗開啟；
+2. 若曾啟用整合模式，可在設定面板點擊 **🛡️ 一鍵解除注入、還原捷徑並關閉除錯連接埠** 徹底恢復 Steam；
+3. 移除時退出系統匣程式，刪除解壓目錄與 `%APPDATA%\steam-3d-disc-shelf\` 即可。
 
 ## License
 

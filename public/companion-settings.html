@@ -12,13 +12,14 @@
         --blue: #1a9fff;
         --green: #4ade80;
         --amber: #f5c542;
+        --red: #f87171;
         --text: #e5eef7;
         --muted: #8f98a0;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        padding: 20px;
+        padding: 18px 20px;
         min-height: 100vh;
         background: radial-gradient(600px 320px at 50% -10%, rgba(26,159,255,0.16), transparent 65%), linear-gradient(180deg, #171a21 0%, #10151e 100%);
         color: var(--text);
@@ -30,218 +31,191 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding-bottom: 14px;
+        padding-bottom: 12px;
         border-bottom: 1px solid rgba(26, 159, 255, 0.22);
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
+      .brand { display: flex; align-items: center; gap: 12px; }
       .brand-orb {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+        width: 38px; height: 38px; border-radius: 10px;
         background: linear-gradient(145deg, #1b2838, #0e141b);
         border: 1px solid rgba(26, 159, 255, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-weight: 800;
-        font-size: 16px;
-        box-shadow: 0 0 16px rgba(26, 159, 255, 0.25);
-        flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-weight: 800; font-size: 15px;
+        box-shadow: 0 0 16px rgba(26, 159, 255, 0.25); flex-shrink: 0;
       }
-      .brand h1 {
-        margin: 0;
-        font-size: 15.5px;
-        letter-spacing: 0.04em;
-      }
-      .brand p {
-        margin: 2px 0 0;
-        font-size: 11.5px;
-        color: var(--muted);
-      }
-      .header-right {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-      }
+      .brand h1 { margin: 0; font-size: 15px; letter-spacing: 0.04em; }
+      .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+      .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
       .lang-select {
-        height: 28px;
-        padding: 0 8px;
-        border-radius: 7px;
+        height: 28px; padding: 0 8px; border-radius: 7px;
         border: 1px solid rgba(26, 159, 255, 0.42);
-        background: rgba(15, 22, 33, 0.92);
-        color: #d7ebff;
-        font-size: 11.5px;
-        font-weight: 600;
-        outline: none;
-        cursor: pointer;
+        background: rgba(15, 22, 33, 0.92); color: #d7ebff;
+        font-size: 11.5px; font-weight: 600; outline: none; cursor: pointer;
       }
-      .lang-select:focus { border-color: var(--blue); }
       .version-pill {
-        font-size: 11px;
-        padding: 3px 9px;
-        border-radius: 999px;
+        font-size: 11px; padding: 3px 9px; border-radius: 999px;
         background: rgba(26, 159, 255, 0.14);
         border: 1px solid rgba(26, 159, 255, 0.4);
-        color: #7ccdff;
-        white-space: nowrap;
+        color: #7ccdff; white-space: nowrap;
       }
-      .status-grid {
+
+      /* Run Mode Selector */
+      .mode-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+      }
+      .mode-card {
+        position: relative;
+        text-align: left;
+        padding: 12px 13px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: rgba(20, 27, 37, 0.85);
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      }
+      .mode-card:hover {
+        border-color: rgba(102, 192, 244, 0.5);
+        background: rgba(27, 38, 54, 0.9);
+      }
+      .mode-card.is-active {
+        border-color: var(--blue);
+        background: rgba(26, 159, 255, 0.14);
+        box-shadow: 0 0 14px rgba(26, 159, 255, 0.22);
+      }
+      .mode-card.is-integrated.is-active {
+        border-color: var(--amber);
+        background: rgba(245, 197, 66, 0.1);
+        box-shadow: 0 0 14px rgba(245, 197, 66, 0.18);
+      }
+      .mode-head {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 6px; margin-bottom: 5px;
+      }
+      .mode-head strong { font-size: 13px; }
+      .mode-badge {
+        font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+        background: rgba(74, 222, 128, 0.16); color: var(--green);
+        border: 1px solid rgba(74, 222, 128, 0.35);
+      }
+      .mode-badge.warn {
+        background: rgba(245, 197, 66, 0.15); color: var(--amber);
+        border-color: rgba(245, 197, 66, 0.35);
+      }
+      .mode-desc {
+        font-size: 11px; color: var(--muted); line-height: 1.45; margin: 0;
+      }
+
+      .status-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
       }
       .status-card {
         background: rgba(20, 27, 37, 0.85);
         border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 9px;
-        padding: 11px 13px;
+        border-radius: 9px; padding: 10px 12px;
       }
-      .status-label {
-        font-size: 11px;
-        color: var(--muted);
-        margin-bottom: 4px;
-      }
-      .status-val {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #64748b;
-        flex-shrink: 0;
-      }
+      .status-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+      .status-val { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; flex-shrink: 0; }
       .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(74,222,128,0.7); }
       .dot.warn { background: var(--amber); box-shadow: 0 0 8px rgba(245,197,66,0.6); }
 
       .section {
         background: rgba(20, 27, 37, 0.8);
         border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 10px;
-        padding: 14px 16px;
-        margin-bottom: 14px;
+        border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
       }
       .section-title {
-        font-size: 12px;
-        font-weight: 700;
-        color: #7ccdff;
-        letter-spacing: 0.06em;
-        margin: 0 0 12px;
+        font-size: 11.5px; font-weight: 700; color: #7ccdff;
+        letter-spacing: 0.06em; margin: 0 0 10px;
       }
       .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 7px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       }
       .row:last-child { border-bottom: none; padding-bottom: 0; }
-      .row-info strong {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .row-info span {
-        font-size: 11px;
-        color: var(--muted);
-      }
+      .row.is-disabled { opacity: 0.45; pointer-events: none; }
+      .row-info strong { display: block; font-size: 12.5px; font-weight: 600; }
+      .row-info span { font-size: 11px; color: var(--muted); }
       input[type="text"] {
-        width: 100%;
-        margin-top: 6px;
-        height: 34px;
-        padding: 0 10px;
-        border-radius: 6px;
-        border: 1px solid rgba(143, 152, 160, 0.28);
-        background: rgba(12, 16, 23, 0.9);
-        color: #fff;
-        font-size: 12.5px;
-        outline: none;
+        width: 100%; margin-top: 6px; height: 32px; padding: 0 10px;
+        border-radius: 6px; border: 1px solid rgba(143, 152, 160, 0.28);
+        background: rgba(12, 16, 23, 0.9); color: #fff; font-size: 12px; outline: none;
       }
       input[type="text"]:focus { border-color: var(--blue); }
 
-      .switch {
-        position: relative;
-        width: 40px;
-        height: 22px;
-        flex-shrink: 0;
-      }
+      .switch { position: relative; width: 38px; height: 21px; flex-shrink: 0; }
       .switch input { opacity: 0; width: 0; height: 0; }
       .slider {
-        position: absolute;
-        inset: 0;
-        background: #2b3544;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: background 0.2s;
+        position: absolute; inset: 0; background: #2b3544; border-radius: 999px;
+        cursor: pointer; transition: background 0.2s;
       }
       .slider::before {
-        content: "";
-        position: absolute;
-        width: 16px;
-        height: 16px;
-        left: 3px;
-        top: 3px;
-        background: #fff;
-        border-radius: 50%;
-        transition: transform 0.2s;
+        content: ""; position: absolute; width: 15px; height: 15px; left: 3px; top: 3px;
+        background: #fff; border-radius: 50%; transition: transform 0.2s;
       }
       .switch input:checked + .slider { background: var(--blue); }
-      .switch input:checked + .slider::before { transform: translateX(18px); }
+      .switch input:checked + .slider::before { transform: translateX(17px); }
 
-      .actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .btn {
-        height: 38px;
-        border-radius: 8px;
+        height: 36px; border-radius: 8px;
         border: 1px solid rgba(143, 152, 160, 0.28);
-        background: rgba(27, 40, 56, 0.85);
-        color: #e5eef7;
-        font-size: 12.5px;
-        font-weight: 600;
-        cursor: pointer;
+        background: rgba(27, 40, 56, 0.85); color: #e5eef7;
+        font-size: 12px; font-weight: 600; cursor: pointer;
         transition: background 0.16s, border-color 0.16s, transform 0.12s;
       }
-      .btn:hover {
-        border-color: var(--blue);
-        background: rgba(42, 71, 94, 0.92);
-      }
-      .btn:active { transform: scale(0.98); }
+      .btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(42, 71, 94, 0.92); }
+      .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+      .btn:active:not(:disabled) { transform: scale(0.98); }
       .btn.primary {
         grid-column: span 2;
         background: linear-gradient(135deg, #1a9fff 0%, #0d6efd 100%);
-        border-color: rgba(26, 159, 255, 0.7);
-        color: #fff;
+        border-color: rgba(26, 159, 255, 0.7); color: #fff;
         box-shadow: 0 4px 16px rgba(26, 159, 255, 0.3);
       }
+      .btn.danger {
+        grid-column: span 2;
+        background: rgba(127, 29, 29, 0.45);
+        border-color: rgba(248, 113, 113, 0.45);
+        color: #fecaca;
+      }
+      .btn.danger:hover { background: rgba(153, 27, 27, 0.65); border-color: #f87171; }
       .toast {
-        margin-top: 10px;
-        min-height: 20px;
-        font-size: 12px;
-        color: #7ccdff;
-        text-align: center;
+        margin-top: 8px; min-height: 18px; font-size: 11.5px; color: #7ccdff; text-align: center;
       }
       .footer-note {
-        margin-top: 6px;
-        text-align: center;
-        font-size: 11px;
-        color: #6b7683;
+        margin-top: 4px; text-align: center; font-size: 10.5px; color: #6b7683;
       }
+
+      /* Risk Acknowledgment Modal */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(6, 9, 14, 0.82);
+        backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+        padding: 18px; z-index: 99;
+      }
+      .modal-backdrop.is-open { display: flex; }
+      .modal-box {
+        width: 100%; max-width: 480px; border-radius: 12px;
+        background: #141c27; border: 1px solid rgba(245, 197, 66, 0.55);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); padding: 18px;
+      }
+      .modal-box h2 { margin: 0 0 10px; font-size: 15px; color: var(--amber); }
+      .modal-list {
+        margin: 0 0 12px; padding-left: 18px; font-size: 12px; line-height: 1.55; color: #d1dde8;
+      }
+      .modal-list li { margin-bottom: 5px; }
+      .modal-check {
+        display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #fff;
+        margin-bottom: 14px; cursor: pointer;
+      }
+      .modal-check input { margin-top: 3px; }
+      .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+      .modal-actions .btn { padding: 0 14px; }
     </style>
   </head>
   <body>
@@ -250,7 +224,7 @@
         <div class="brand-orb">3D</div>
         <div>
           <h1>STEAM 3D DISC SHELF</h1>
-          <p id="lblBrandSub">原生 Steam 桌面伴侣 · 纯离线运行</p>
+          <p id="lblBrandSub">双模式桌面伴侣 · 100% 纯离线</p>
         </div>
       </div>
       <div class="header-right">
@@ -262,8 +236,26 @@
           <option value="ja">日本語</option>
           <option value="ko">한국어</option>
         </select>
-        <span class="version-pill">v1.2.0</span>
+        <span class="version-pill">v1.3.0</span>
       </div>
+    </div>
+
+    <!-- 运行模式选择卡片 -->
+    <div class="mode-grid">
+      <button type="button" class="mode-card" id="cardStandalone">
+        <div class="mode-head">
+          <strong id="lblModeStandalone">独立模式</strong>
+          <span class="mode-badge" id="badgeRecommended">推荐</span>
+        </div>
+        <p class="mode-desc" id="descModeStandalone">独立窗口运行 3D 收藏室，不启 CEF 调试端口，不修改 Steam 界面。</p>
+      </button>
+      <button type="button" class="mode-card is-integrated" id="cardIntegrated">
+        <div class="mode-head">
+          <strong id="lblModeIntegrated">Steam 集成模式</strong>
+          <span class="mode-badge warn" id="badgeOptional">可选</span>
+        </div>
+        <p class="mode-desc" id="descModeIntegrated">通过本机 CEF 端口在 Steam 顶栏嵌入 SHELF 标签（需确认风险）。</p>
+      </button>
     </div>
 
     <div class="status-grid">
@@ -275,9 +267,9 @@
         </div>
       </div>
       <div class="status-card">
-        <div class="status-label" id="lblCef">Steam CEF 导航栏注入</div>
+        <div class="status-label" id="lblCef">Steam 集成 / CEF 状态</div>
         <div class="status-val">
-          <span class="dot warn" id="dotCef"></span>
+          <span class="dot" id="dotCef"></span>
           <span id="txtCef">...</span>
         </div>
       </div>
@@ -302,17 +294,17 @@
       <div class="row">
         <div class="row-info">
           <strong id="lblAutoStart">开机自动静默启动</strong>
-          <span id="lblAutoStartDesc">随 Windows 登录收进系统托盘，自动等待并挂载到 Steam</span>
+          <span id="lblAutoStartDesc">随 Windows 登录收进系统托盘</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkAutoStart" />
           <span class="slider"></span>
         </label>
       </div>
-      <div class="row">
+      <div class="row" id="rowAutoSteam">
         <div class="row-info">
-          <strong id="lblAutoSteam">启动伴侣时自动拉起 Steam</strong>
-          <span id="lblAutoSteamDesc">自动带 -cef-enable-debugging 启动（如已运行则优雅重启）</span>
+          <strong id="lblAutoSteam">集成模式下自动带调试参数拉起 Steam</strong>
+          <span id="lblAutoSteamDesc">仅在 Steam 集成模式生效（独立模式不触碰 Steam）</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkAutoLaunchSteam" />
@@ -321,33 +313,50 @@
       </div>
       <div class="row">
         <div class="row-info">
-          <strong id="lblSyncStart">启动时自动同步最新 Steam 库</strong>
-          <span id="lblSyncStartDesc">自动读取本地自定义分类、游玩时长与封面缓存</span>
+          <strong id="lblSyncStart">启动时自动同步最新 Steam 库（只读）</strong>
+          <span id="lblSyncStartDesc">仅读取本地分类、游玩时长与封面缓存，不写入 Steam 目录</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkSyncOnStart" />
           <span class="slider"></span>
         </label>
       </div>
-      <div class="row" style="display: block; padding-top: 10px;">
+      <div class="row" style="display: block; padding-top: 8px;">
         <div class="row-info">
           <strong id="lblSteamPath">Steam 安装目录</strong>
-          <span id="lblSteamPathDesc">自动探测失败时可手动修改，修改后点击下方保存</span>
+          <span id="lblSteamPathDesc">自动探测失败时可手动修改，修改后点击保存</span>
         </div>
         <input type="text" id="inputSteamPath" placeholder="C:\Program Files (x86)\Steam" />
       </div>
     </div>
 
     <div class="actions">
-      <button class="btn primary" id="btnLaunchSteam">▶ 启动 / 重启带 3D 收藏架的 Steam</button>
+      <button class="btn primary" id="btnOpenShelf">🖥️ 打开 3D 收藏室（独立窗口）</button>
       <button class="btn" id="btnSyncNow">🔄 立即同步游戏库</button>
-      <button class="btn" id="btnPatchShortcut">⚡ 为桌面 Steam 快捷方式补调试参数</button>
-      <button class="btn" id="btnOpenBrowser">🌐 在浏览器中预览</button>
       <button class="btn" id="btnSaveSettings">💾 保存当前设置</button>
+      <button class="btn" id="btnLaunchSteam">▶ 启动调试模式 Steam（仅集成）</button>
+      <button class="btn" id="btnPatchShortcut">⚡ 为快捷方式补调试参数（仅集成）</button>
+      <button class="btn danger" id="btnRestoreSteam">🛡️ 一键解除注入、还原快捷方式并关闭调试端口</button>
     </div>
 
     <div class="toast" id="toastMsg"></div>
     <div class="footer-note" id="lblFooter">关闭本窗口后程序会最小化至右下角系统托盘持续运行</div>
+
+    <!-- 5 语集成模式风险确认弹窗 -->
+    <div class="modal-backdrop" id="riskModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h2 id="riskTitle">⚠️ 启用 Steam 集成模式前的安全与合规提示</h2>
+        <ul class="modal-list" id="riskList"></ul>
+        <label class="modal-check">
+          <input type="checkbox" id="chkRiskAccept" />
+          <span id="riskCheckText">我已阅读并理解上述说明，自愿启用 Steam 集成模式并承担相关风险。</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnRiskCancel">取消</button>
+          <button type="button" class="btn primary" style="grid-column:auto" id="btnRiskConfirm" disabled>确认启用</button>
+        </div>
+      </div>
+    </div>
 
     <script>
       const invoke = window.__TAURI__?.core?.invoke;
@@ -355,164 +364,264 @@
 
       const DICT = {
         'zh-CN': {
-          title: 'Steam 3D 实体光盘收藏室 · 桌面伴侣设置',
-          brandSub: '原生 Steam 桌面伴侣 · 纯离线运行',
+          title: 'Steam 3D 实体光盘收藏室 · 设置',
+          brandSub: '双模式桌面伴侣 · 100% 纯离线',
+          modeStandalone: '独立模式',
+          badgeRec: '默认推荐',
+          descStandalone: '独立窗口展示完整 3D 收藏室，不启 CEF 调试端口，不修改 Steam 界面。',
+          modeIntegrated: 'Steam 集成模式',
+          badgeOpt: '可选高级',
+          descIntegrated: '通过本机 CEF 端口在 Steam 顶栏嵌入「收藏架」标签（需确认风险）。',
           server: '本地 3D 收藏架服务',
-          cef: 'Steam CEF 导航栏注入',
+          cef: 'Steam 集成 / CEF 状态',
           lib: '已同步真实游戏库',
           uid: '当前 Steam 账号 UID',
           section: '启动与伴随设置',
           autoStart: '开机自动静默启动',
-          autoStartDesc: '随 Windows 登录收进系统托盘，自动等待并挂载到 Steam',
-          autoSteam: '启动伴侣时自动拉起 Steam',
-          autoSteamDesc: '自动带 -cef-enable-debugging 启动（如已运行则优雅重启）',
-          syncStart: '启动时自动同步最新 Steam 库',
-          syncStartDesc: '自动读取本地自定义分类、游玩时长与封面缓存',
+          autoStartDesc: '随 Windows 登录收进系统托盘',
+          autoSteam: '集成模式下自动带调试参数拉起 Steam',
+          autoSteamDesc: '仅在 Steam 集成模式生效（独立模式不触碰 Steam）',
+          syncStart: '启动时自动同步最新 Steam 库（只读）',
+          syncStartDesc: '仅读取本地分类、游玩时长与封面缓存，不写入 Steam 目录',
           steamPath: 'Steam 安装目录',
-          steamPathDesc: '自动探测失败时可手动修改，修改后点击下方保存',
-          btnLaunch: '▶ 启动 / 重启带 3D 收藏架的 Steam',
+          steamPathDesc: '自动探测失败时可手动修改，修改后点击保存',
+          btnShelf: '🖥️ 打开 3D 收藏室（独立窗口）',
           btnSync: '🔄 立即同步游戏库',
-          btnPatch: '⚡ 为桌面 Steam 快捷方式补调试参数',
-          btnBrowser: '🌐 在浏览器中预览',
           btnSave: '💾 保存当前设置',
+          btnLaunch: '▶ 启动调试模式 Steam（仅集成）',
+          btnPatch: '⚡ 为快捷方式补调试参数（仅集成）',
+          btnRestore: '🛡️ 一键解除注入、还原快捷方式并关闭调试端口',
           footer: '关闭本窗口后程序会最小化至右下角系统托盘持续运行',
-          cefInjected: '已注入「收藏架」按钮',
+          cefDisabled: '独立模式 · CEF 已关闭（推荐）',
+          cefInjected: '已注入「收藏架」标签',
           cefWaitingWin: '已连接 8080，等待主窗口...',
           cefWaitingSteam: '等待 Steam 带调试参数启动',
           libSummary: (g, c) => `${g} 款 · ${c} 分类`,
           uidMissing: '未检测到',
           saved: '✓ 设置已保存并即时生效',
-          launching: '正在启动 / 重启带 -cef-enable-debugging 的 Steam...',
-          syncing: '正在同步本地 Steam 游戏库与自定义分类...',
+          launching: '正在启动带 -cef-enable-debugging 的 Steam...',
+          syncing: '正在只读同步本地 Steam 游戏库...',
+          restoring: '正在卸载注入、还原快捷方式并关闭 Steam 调试端口...',
           failed: '操作失败: ',
+          riskTitle: '⚠️ 启用 Steam 集成模式前的安全与合规提示',
+          riskBullets: [
+            '本项目为开源第三方工具，与 Valve Corporation / Steam 无任何官方关联。',
+            '集成模式需开启 Steam 本机 CEF 调试端口（127.0.0.1:8080）并向客户端主界面注入「收藏架」标签 DOM。',
+            '虽然不修改核心文件、不接触游戏进程/内存/VAC、不读取登录凭证，但修改客户端界面仍可能存在潜在的 Steam 订户协议（SSA）合规风险。',
+            '我们无法承诺绝对不会封号；如追求最低风险，请保持使用默认的「独立模式」。',
+            '您随时可点击下方「一键解除注入并恢复 Steam」彻底移除注入并关闭调试端口。',
+          ],
+          riskCheck: '我已阅读并理解上述说明，自愿启用 Steam 集成模式。',
+          riskCancel: '取消（保持独立模式）',
+          riskConfirm: '确认启用集成模式',
         },
         'zh-TW': {
-          title: 'Steam 3D 實體光碟收藏室 · 桌面伴侶設定',
-          brandSub: '原生 Steam 桌面伴侶 · 純離線運作',
+          title: 'Steam 3D 實體光碟收藏室 · 設定',
+          brandSub: '雙模式桌面伴侶 · 100% 純離線',
+          modeStandalone: '獨立模式',
+          badgeRec: '預設推薦',
+          descStandalone: '獨立視窗展示完整 3D 收藏室，不開啟 CEF 除錯連接埠，不修改 Steam 介面。',
+          modeIntegrated: 'Steam 整合模式',
+          badgeOpt: '可選進階',
+          descIntegrated: '透過本機 CEF 連接埠在 Steam 頂欄嵌入「收藏架」頁籤（需確認風險）。',
           server: '本機 3D 收藏架服務',
-          cef: 'Steam CEF 導覽列注入',
+          cef: 'Steam 整合 / CEF 狀態',
           lib: '已同步真實遊戲庫',
           uid: '目前 Steam 帳號 UID',
           section: '啟動與伴隨設定',
           autoStart: '開機自動靜默啟動',
-          autoStartDesc: '隨 Windows 登入縮小至系統匣，自動等待並掛載至 Steam',
-          autoSteam: '啟動伴侶時自動啟動 Steam',
-          autoSteamDesc: '自動以 -cef-enable-debugging 啟動（若已執行則優雅重啟）',
-          syncStart: '啟動時自動同步最新 Steam 庫',
-          syncStartDesc: '自動讀取本機自訂分類、遊玩時數與封面快取',
+          autoStartDesc: '隨 Windows 登入縮小至系統匣',
+          autoSteam: '整合模式下自動帶除錯參數啟動 Steam',
+          autoSteamDesc: '僅在 Steam 整合模式生效（獨立模式不觸碰 Steam）',
+          syncStart: '啟動時自動同步最新 Steam 庫（唯讀）',
+          syncStartDesc: '僅讀取本機分類、遊玩時數與封面快取，不寫入 Steam 目錄',
           steamPath: 'Steam 安裝目錄',
-          steamPathDesc: '自動偵測失敗時可手動修改，修改後點擊下方儲存',
-          btnLaunch: '▶ 啟動 / 重啟附帶 3D 收藏架的 Steam',
+          steamPathDesc: '自動偵測失敗時可手動修改，修改後點擊儲存',
+          btnShelf: '🖥️ 開啟 3D 收藏室（獨立視窗）',
           btnSync: '🔄 立即同步遊戲庫',
-          btnPatch: '⚡ 為桌面 Steam 捷徑補齊除錯參數',
-          btnBrowser: '🌐 在瀏覽器中預覽',
           btnSave: '💾 儲存目前設定',
+          btnLaunch: '▶ 啟動除錯模式 Steam（僅整合）',
+          btnPatch: '⚡ 為捷徑補除錯參數（僅整合）',
+          btnRestore: '🛡️ 一鍵解除注入、還原捷徑並關閉除錯連接埠',
           footer: '關閉此視窗後程式將縮小至右下角系統匣持續執行',
-          cefInjected: '已注入「收藏架」按鈕',
+          cefDisabled: '獨立模式 · CEF 已關閉（推薦）',
+          cefInjected: '已注入「收藏架」頁籤',
           cefWaitingWin: '已連線 8080，等待主視窗...',
           cefWaitingSteam: '等待 Steam 以除錯參數啟動',
           libSummary: (g, c) => `${g} 款 · ${c} 分類`,
           uidMissing: '未偵測到',
           saved: '✓ 設定已儲存並即時生效',
-          launching: '正在啟動 / 重啟附帶 -cef-enable-debugging 的 Steam...',
-          syncing: '正在同步本機 Steam 遊戲庫與自訂分類...',
+          launching: '正在啟動附帶 -cef-enable-debugging 的 Steam...',
+          syncing: '正在唯讀同步本機 Steam 遊戲庫...',
+          restoring: '正在解除注入、還原捷徑並關閉 Steam 除錯連接埠...',
           failed: '操作失敗: ',
+          riskTitle: '⚠️ 啟用 Steam 整合模式前的安全與合規提示',
+          riskBullets: [
+            '本專案為開源第三方工具，與 Valve Corporation / Steam 無任何官方關聯。',
+            '整合模式需開啟 Steam 本機 CEF 除錯連接埠（127.0.0.1:8080）並向用戶端介面注入頁籤 DOM。',
+            '雖然不修改核心檔案、不接觸遊戲程序/記憶體/VAC、不讀取登入憑證，但修改用戶端介面仍可能存在潛在的 SSA 協議風險。',
+            '我們無法承諾絕對不會封鎖帳號；如追求最低風險，請維持使用預設的「獨立模式」。',
+            '您隨時可點擊下方「一鍵解除注入並還原 Steam」徹底移除注入並關閉除錯連接埠。',
+          ],
+          riskCheck: '我已閱讀並理解上述說明，自願啟用 Steam 整合模式。',
+          riskCancel: '取消（維持獨立模式）',
+          riskConfirm: '確認啟用整合模式',
         },
         en: {
-          title: 'Steam 3D Disc Shelf · Companion Settings',
-          brandSub: 'Native Steam Desktop Companion · 100% Offline',
+          title: 'Steam 3D Disc Shelf · Settings',
+          brandSub: 'Dual-Mode Desktop Companion · 100% Offline',
+          modeStandalone: 'Standalone Mode',
+          badgeRec: 'Default',
+          descStandalone: 'Dedicated Tauri window. Zero CEF debugging port, zero Steam client UI injection.',
+          modeIntegrated: 'Steam Integrated Mode',
+          badgeOpt: 'Optional',
+          descIntegrated: 'Embeds a SHELF tab into the Steam client navbar via local CEF (risk opt-in).',
           server: 'Local 3D Shelf Server',
-          cef: 'Steam CEF Navbar Injection',
+          cef: 'Steam Integration / CEF',
           lib: 'Synced Local Library',
           uid: 'Active Steam Account UID',
           section: 'Startup & Companion Settings',
           autoStart: 'Launch silently on Windows startup',
-          autoStartDesc: 'Starts minimized in system tray and waits for Steam',
-          autoSteam: 'Auto-launch Steam on companion start',
-          autoSteamDesc: 'Launches with -cef-enable-debugging (restarts gracefully if running)',
-          syncStart: 'Auto-sync Steam library on startup',
-          syncStartDesc: 'Reads local collections, playtime, achievements & cover cache',
+          autoStartDesc: 'Starts minimized in the system tray',
+          autoSteam: 'Auto-launch Steam with debug flag (Integrated only)',
+          autoSteamDesc: 'Only active in Integrated Mode (Standalone never touches Steam)',
+          syncStart: 'Auto-sync local Steam library on startup (Read-only)',
+          syncStartDesc: 'Reads local collections, playtime & cover cache; never writes to Steam',
           steamPath: 'Steam Install Directory',
           steamPathDesc: 'Override manually if auto-detection fails, then click Save',
-          btnLaunch: '▶ Launch / Restart Steam with 3D Shelf',
+          btnShelf: '🖥️ Open 3D Disc Shelf (Standalone Window)',
           btnSync: '🔄 Sync Library Now',
-          btnPatch: '⚡ Patch Desktop Steam Shortcut',
-          btnBrowser: '🌐 Preview in Browser',
           btnSave: '💾 Save Settings',
-          footer: 'Closing this window minimizes the companion to the system tray',
+          btnLaunch: '▶ Launch Debug Steam (Integrated)',
+          btnPatch: '⚡ Patch Steam Shortcut (Integrated)',
+          btnRestore: '🛡️ One-Click Unmount Injection, Restore Shortcut & Close CEF Port',
+          footer: 'Closing this window minimizes the app to the system tray',
+          cefDisabled: 'Standalone Mode · CEF Disabled',
           cefInjected: 'Injected "SHELF" tab',
-          cefWaitingWin: 'Port 8080 ready, waiting for main window...',
+          cefWaitingWin: 'Port 8080 ready, waiting for Steam window...',
           cefWaitingSteam: 'Waiting for Steam with CEF debug flag',
           libSummary: (g, c) => `${g} games · ${c} collections`,
           uidMissing: 'Not detected',
           saved: '✓ Settings saved & applied',
-          launching: 'Launching / restarting Steam with -cef-enable-debugging...',
-          syncing: 'Syncing local Steam library & collections...',
+          launching: 'Launching Steam with -cef-enable-debugging...',
+          syncing: 'Read-only syncing local Steam library...',
+          restoring: 'Unmounting injection, restoring shortcuts & closing CEF port...',
           failed: 'Failed: ',
+          riskTitle: '⚠️ Security & Compliance Notice — Steam Integrated Mode',
+          riskBullets: [
+            'This is an independent open-source project not affiliated with Valve Corporation or Steam.',
+            'Integrated Mode enables Steam’s local CEF debug port (127.0.0.1:8080) and injects a SHELF tab into the Steam client UI.',
+            'No game processes, memory, VAC, credentials, or core Steam files are modified; however, unofficial Steam UI modification may carry Steam Subscriber Agreement (SSA) compliance risk.',
+            'We cannot guarantee zero risk of account action. For minimal risk, stay on Standalone Mode (default).',
+            'You can use "One-Click Unmount & Restore Steam" at any time to remove injection, clean shortcuts, and close the debug port.',
+          ],
+          riskCheck: 'I have read and understood these risks and wish to enable Steam Integrated Mode.',
+          riskCancel: 'Cancel (Stay Standalone)',
+          riskConfirm: 'Enable Integrated Mode',
         },
         ja: {
-          title: 'Steam 3D Disc Shelf · コンパニオン設定',
-          brandSub: 'ネイティブ Steam コンパニオン · 完全オフライン',
+          title: 'Steam 3D Disc Shelf · 設定',
+          brandSub: 'デュアルモード・完全オフライン',
+          modeStandalone: 'スタンドアロンモード',
+          badgeRec: '推奨・標準',
+          descStandalone: '独立ウィンドウで起動。CEF デバッグ不使用・Steam クライアントへの注入なし。',
+          modeIntegrated: 'Steam 統合モード',
+          badgeOpt: '任意',
+          descIntegrated: 'ローカル CEF 経由で Steam 上部バーに「シェルフ」タブを埋め込みます。',
           server: 'ローカル 3D シェルフサーバー',
-          cef: 'Steam CEF ナビゲーション注入',
+          cef: 'Steam 統合 / CEF 状態',
           lib: '同期済みローカルライブラリ',
           uid: 'Steam アカウント UID',
           section: '起動とコンパニオン設定',
-          autoStart: 'Windows 起動時に自動起動（トレイ常駐）',
-          autoStartDesc: 'ログイン時にトレイへ常駐し Steam を自動待機します',
-          autoSteam: '起動時に Steam を自動で開く',
-          autoSteamDesc: '-cef-enable-debugging 付きで起動（起動中なら再起動）',
-          syncStart: '起動時に Steam ライブラリを自動同期',
-          syncStartDesc: 'ローカルのコレクション・プレイ時間・カバーを自動読込',
+          autoStart: 'Windows 起動時に自動起動',
+          autoStartDesc: 'ログイン時にシステムトレイへ常駐します',
+          autoSteam: '統合モード時に Steam をデバッグ起動',
+          autoSteamDesc: 'Steam 統合モード時のみ有効（スタンドアロン時は無効）',
+          syncStart: '起動時にローカル Steam ライブラリを同期（読取専用）',
+          syncStartDesc: 'Steam フォルダへは一切書き込みを行いません',
           steamPath: 'Steam インストール先フォルダ',
-          steamPathDesc: '自動検出できない場合は手動で指定して保存してください',
-          btnLaunch: '▶ 3D シェルフ付きで Steam を起動 / 再起動',
+          steamPathDesc: '自動検出できない場合は手動指定して保存してください',
+          btnShelf: '🖥️ 3D シェルフを開く（独立ウィンドウ）',
           btnSync: '🔄 今すぐライブラリ同期',
-          btnPatch: '⚡ Steam ショートカットにデバッグ引数を追加',
-          btnBrowser: '🌐 ブラウザでプレビュー',
           btnSave: '💾 設定を保存',
+          btnLaunch: '▶ デバッグ Steam を起動（統合のみ）',
+          btnPatch: '⚡ ショートカットに引数追加（統合のみ）',
+          btnRestore: '🛡️ ワンクリック注入解除・ショートカット復元・ポート閉鎖',
           footer: 'ウィンドウを閉じてもシステムトレイで常駐動作します',
-          cefInjected: '「シェルフ」ボタン注入済み',
-          cefWaitingWin: 'ポート 8080 接続済み・メイン画面待機中...',
-          cefWaitingSteam: 'Steam デバッグ起動待機中',
+          cefDisabled: 'スタンドアロン · CEF 無効（安全）',
+          cefInjected: '「シェルフ」タブ注入済み',
+          cefWaitingWin: 'ポート 8080 接続済み・待機中...',
+          cefWaitingSteam: 'デバッグ Steam の起動待機中',
           libSummary: (g, c) => `${g} 本 · ${c} コレクション`,
           uidMissing: '未検出',
           saved: '✓ 設定を保存しました',
           launching: '-cef-enable-debugging 付きで Steam を起動中...',
-          syncing: 'ローカル Steam ライブラリを同期中...',
+          syncing: 'ローカル Steam ライブラリを読取専用で同期中...',
+          restoring: '注入解除・ショートカット復元・Steam 再起動中...',
           failed: '失敗: ',
+          riskTitle: '⚠️ Steam 統合モードのセキュリティ・規約に関する注意',
+          riskBullets: [
+            '本ツールは Valve Corporation / Steam とは無関係の非公式オープンソースプロジェクトです。',
+            '統合モードはローカル CEF デバッグポート（127.0.0.1:8080）を有効にし、Steam UI にタブを挿入します。',
+            'ゲームプロセス・メモリ・VAC・認証情報には一切触れませんが、非公式な UI 変更は Steam 利用規約（SSA）上のリスクを伴う可能性があります。',
+            'アカウント制限が絶対に起きない保証はできません。リスクを抑えたい場合は標準のスタンドアロンモードをご利用ください。',
+            'いつでも「ワンクリック注入解除・復元」で元の状態に戻せます。',
+          ],
+          riskCheck: '上記のリスクを理解し、自己責任で Steam 統合モードを有効にします。',
+          riskCancel: 'キャンセル',
+          riskConfirm: '統合モードを有効化',
         },
         ko: {
-          title: 'Steam 3D Disc Shelf · 컴패니언 설정',
-          brandSub: '네이티브 Steam 컴패니언 · 100% 오프라인',
+          title: 'Steam 3D Disc Shelf · 설정',
+          brandSub: '듀얼 모드 컴패니언 · 100% 오프라인',
+          modeStandalone: '독립 실행 모드',
+          badgeRec: '기본 권장',
+          descStandalone: '별도 Tauri 창으로 실행. CEF 디버그 포트 미사용, Steam UI 주입 없음.',
+          modeIntegrated: 'Steam 통합 모드',
+          badgeOpt: '선택 사항',
+          descIntegrated: '로컬 CEF 포트를 통해 Steam 상단바에 「선반」 탭을 통합합니다.',
           server: '로컬 3D 선반 서버',
-          cef: 'Steam CEF 상단바 연동',
+          cef: 'Steam 통합 / CEF 상태',
           lib: '동기화된 로컬 라이브러리',
           uid: '현재 Steam 계정 UID',
           section: '시작 및 컴패니언 설정',
           autoStart: 'Windows 시작 시 자동 실행',
-          autoStartDesc: '트레이에 조용히 상주하며 Steam을 자동 감지합니다',
-          autoSteam: '컴패니언 실행 시 Steam 자동 시작',
-          autoSteamDesc: '-cef-enable-debugging 옵션으로 실행 (실행 중이면 재시작)',
-          syncStart: '시작 시 Steam 라이브러리 자동 동기화',
-          syncStartDesc: '로컬 컬렉션, 플레이 시간, 도전과제 및 커버 캐시 읽기',
+          autoStartDesc: '트레이에 조용히 상주합니다',
+          autoSteam: '통합 모드 시 디버그 옵션으로 Steam 자동 실행',
+          autoSteamDesc: 'Steam 통합 모드에서만 동작 (독립 모드에서는 미사용)',
+          syncStart: '시작 시 로컬 Steam 라이브러리 동기화 (읽기 전용)',
+          syncStartDesc: 'Steam 폴더에 어떠한 파일도 쓰지 않습니다',
           steamPath: 'Steam 설치 경로',
           steamPathDesc: '자동 감지 실패 시 직접 입력 후 저장하세요',
-          btnLaunch: '▶ 3D 선반 포함 Steam 시작 / 재시작',
+          btnShelf: '🖥️ 3D 선반 열기 (독립 창)',
           btnSync: '🔄 지금 라이브러리 동기화',
-          btnPatch: '⚡ 바탕화면 Steam 바로가기 디버그 옵션 추가',
-          btnBrowser: '🌐 브라우저에서 미리보기',
-          btnSave: '💾 현재 설정 저장',
+          btnSave: '💾 설정 저장',
+          btnLaunch: '▶ 디버그 Steam 실행 (통합 전용)',
+          btnPatch: '⚡ 바로가기 디버그 옵션 추가 (통합 전용)',
+          btnRestore: '🛡️ 원클릭 주입 해제 · 바로가기 복원 · 디버그 포트 닫기',
           footer: '창을 닫아도 우측 하단 시스템 트레이에서 계속 실행됩니다',
-          cefInjected: '「선반」 버튼 적용 완료',
+          cefDisabled: '독립 모드 · CEF 꺼짐 (권장)',
+          cefInjected: '「선반」 탭 적용 완료',
           cefWaitingWin: '8080 포트 연결됨, 메인 창 대기 중...',
           cefWaitingSteam: '디버그 옵션 Steam 실행 대기 중',
           libSummary: (g, c) => `${g}개 게임 · ${c}개 컬렉션`,
           uidMissing: '감지되지 않음',
           saved: '✓ 설정이 저장되었습니다',
           launching: '-cef-enable-debugging 옵션으로 Steam 시작 중...',
-          syncing: '로컬 Steam 라이브러리 동기화 중...',
+          syncing: '로컬 Steam 라이브러리 읽기 전용 동기화 중...',
+          restoring: '주입 해제, 바로가기 복원 및 Steam 재시작 중...',
           failed: '오류: ',
+          riskTitle: '⚠️ Steam 통합 모드 보안 및 약관 안내',
+          riskBullets: [
+            '본 프로젝트는 Valve Corporation / Steam과 무관한 비공식 오픈소스 도구입니다.',
+            '통합 모드는 로컬 CEF 디버그 포트(127.0.0.1:8080)를 열고 Steam 클라이언트에 탭 DOM을 삽입합니다.',
+            '게임 프로세스, 메모리, VAC, 로그인 정보 및 핵심 파일은 건드리지 않으나, 비공식 UI 수정은 Steam 이용약관(SSA) 위험이 있을 수 있습니다.',
+            '계정 제재가 절대 발생하지 않는다고 보장할 수 없습니다. 최저 위험을 원하시면 기본 독립 실행 모드를 사용하세요.',
+            '언제든 아래 「원클릭 주입 해제 및 복원」 버튼으로 즉시 원상 복구할 수 있습니다.',
+          ],
+          riskCheck: '위 위험 안내를 모두 읽고 이해했으며 Steam 통합 모드를 활성화합니다.',
+          riskCancel: '취소 (독립 모드 유지)',
+          riskConfirm: '통합 모드 활성화',
         },
       };
 
@@ -526,6 +635,8 @@
       }
 
       let currentLangSetting = 'auto';
+      let currentRunMode = 'standalone';
+      let integratedRiskAccepted = false;
       let lastStatus = null;
 
       function getT() {
@@ -538,6 +649,12 @@
         document.documentElement.lang = eff;
         document.title = t.title;
         $('lblBrandSub').textContent = t.brandSub;
+        $('lblModeStandalone').textContent = t.modeStandalone;
+        $('badgeRecommended').textContent = t.badgeRec;
+        $('descModeStandalone').textContent = t.descStandalone;
+        $('lblModeIntegrated').textContent = t.modeIntegrated;
+        $('badgeOptional').textContent = t.badgeOpt;
+        $('descModeIntegrated').textContent = t.descIntegrated;
         $('lblServer').textContent = t.server;
         $('lblCef').textContent = t.cef;
         $('lblLib').textContent = t.lib;
@@ -551,13 +668,29 @@
         $('lblSyncStartDesc').textContent = t.syncStartDesc;
         $('lblSteamPath').textContent = t.steamPath;
         $('lblSteamPathDesc').textContent = t.steamPathDesc;
-        $('btnLaunchSteam').textContent = t.btnLaunch;
+        $('btnOpenShelf').textContent = t.btnShelf;
         $('btnSyncNow').textContent = t.btnSync;
-        $('btnPatchShortcut').textContent = t.btnPatch;
-        $('btnOpenBrowser').textContent = t.btnBrowser;
         $('btnSaveSettings').textContent = t.btnSave;
+        $('btnLaunchSteam').textContent = t.btnLaunch;
+        $('btnPatchShortcut').textContent = t.btnPatch;
+        $('btnRestoreSteam').textContent = t.btnRestore;
         $('lblFooter').textContent = t.footer;
+        $('riskTitle').textContent = t.riskTitle;
+        $('riskList').innerHTML = t.riskBullets.map((b) => `<li>${b}</li>`).join('');
+        $('riskCheckText').textContent = t.riskCheck;
+        $('btnRiskCancel').textContent = t.riskCancel;
+        $('btnRiskConfirm').textContent = t.riskConfirm;
+        renderModeState();
         if (lastStatus) renderStatus(lastStatus);
+      }
+
+      function renderModeState() {
+        const isInt = currentRunMode === 'integrated' && integratedRiskAccepted;
+        $('cardStandalone').classList.toggle('is-active', !isInt);
+        $('cardIntegrated').classList.toggle('is-active', isInt);
+        $('rowAutoSteam').classList.toggle('is-disabled', !isInt);
+        $('btnLaunchSteam').disabled = !isInt;
+        $('btnPatchShortcut').disabled = !isInt;
       }
 
       function showToast(msg) {
@@ -568,7 +701,10 @@
         const t = getT();
         $('txtServer').textContent = `127.0.0.1:${st.server_port}`;
         $('dotServer').className = st.server_running ? 'dot ok' : 'dot warn';
-        if (st.injected) {
+        if (st.run_mode !== 'integrated') {
+          $('dotCef').className = 'dot ok';
+          $('txtCef').textContent = t.cefDisabled;
+        } else if (st.injected) {
           $('dotCef').className = 'dot ok';
           $('txtCef').textContent = t.cefInjected;
         } else if (st.cef_ready) {
@@ -590,6 +726,8 @@
         $('chkSyncOnStart').checked = !!cfg.sync_on_start;
         $('inputSteamPath').value = cfg.steam_path || '';
         currentLangSetting = cfg.language || 'auto';
+        currentRunMode = cfg.run_mode === 'integrated' && cfg.integrated_risk_accepted ? 'integrated' : 'standalone';
+        integratedRiskAccepted = !!cfg.integrated_risk_accepted;
         $('selectLang').value = currentLangSetting;
         applyI18n();
       }
@@ -614,19 +752,54 @@
           server_port: 15173,
           cef_port: 8080,
           auto_start_with_windows: $('chkAutoStart').checked,
-          auto_launch_steam: $('chkAutoLaunchSteam').checked,
+          auto_launch_steam: currentRunMode === 'integrated' ? $('chkAutoLaunchSteam').checked : false,
           sync_on_start: $('chkSyncOnStart').checked,
           language: currentLangSetting,
+          run_mode: currentRunMode,
+          integrated_risk_accepted: integratedRiskAccepted,
         };
         await invoke('save_config', { config: cfg });
         showToast(getT().saved);
+        refreshStatus();
       }
+
+      $('cardStandalone').addEventListener('click', () => {
+        if (currentRunMode === 'standalone') return;
+        currentRunMode = 'standalone';
+        saveCurrentConfig();
+      });
+
+      $('cardIntegrated').addEventListener('click', () => {
+        if (currentRunMode === 'integrated' && integratedRiskAccepted) return;
+        $('chkRiskAccept').checked = false;
+        $('btnRiskConfirm').disabled = true;
+        $('riskModal').classList.add('is-open');
+      });
+
+      $('chkRiskAccept').addEventListener('change', (e) => {
+        $('btnRiskConfirm').disabled = !e.target.checked;
+      });
+
+      $('btnRiskCancel').addEventListener('click', () => {
+        $('riskModal').classList.remove('is-open');
+      });
+
+      $('btnRiskConfirm').addEventListener('click', () => {
+        integratedRiskAccepted = true;
+        currentRunMode = 'integrated';
+        $('riskModal').classList.remove('is-open');
+        saveCurrentConfig();
+      });
 
       $('selectLang').addEventListener('change', saveCurrentConfig);
       $('btnSaveSettings').addEventListener('click', saveCurrentConfig);
       $('chkAutoStart').addEventListener('change', saveCurrentConfig);
       $('chkAutoLaunchSteam').addEventListener('change', saveCurrentConfig);
       $('chkSyncOnStart').addEventListener('change', saveCurrentConfig);
+
+      $('btnOpenShelf').addEventListener('click', async () => {
+        if (invoke) await invoke('open_shelf_window');
+      });
 
       $('btnLaunchSteam').addEventListener('click', async () => {
         showToast(getT().launching);
@@ -659,8 +832,18 @@
         }
       });
 
-      $('btnOpenBrowser').addEventListener('click', async () => {
-        await invoke('open_in_browser');
+      $('btnRestoreSteam').addEventListener('click', async () => {
+        showToast(getT().restoring);
+        try {
+          const msg = await invoke('disable_and_restore_steam');
+          currentRunMode = 'standalone';
+          $('chkAutoLaunchSteam').checked = false;
+          renderModeState();
+          showToast(msg);
+          setTimeout(refreshStatus, 1800);
+        } catch (e) {
+          showToast(getT().failed + e);
+        }
       });
 
       applyI18n();

@@ -11,7 +11,9 @@
 
 ![Steam 3D Disc Shelf Demo](docs/screenshots/demo.gif)
 
-Turn your Steam digital library into a tactile **3D physical Blu-ray disc collection wall**, natively integrated into the Steam desktop client top navigation bar via a lightweight Rust + Tauri 2 companion app.
+Turn your Steam digital library into a tactile **3D physical Blu-ray / DVD / CD collection wall**, powered by a lightweight **100% offline** Rust + Tauri 2 desktop companion.
+
+> **Disclaimer**: Steam 3D Disc Shelf is an independent open-source project and is **not affiliated with, endorsed by, or associated with Valve Corporation or Steam**. We cannot guarantee zero risk of account action under all future Steam policy changes.
 
 ## Preview
 
@@ -23,52 +25,53 @@ Turn your Steam digital library into a tactile **3D physical Blu-ray disc collec
 
 ---
 
-## Features
+## Dual-Mode Architecture (`v1.3.0`)
 
-- **Native Steam Client Integration**: Clones Steam's native top navigation tab style via Steam CEF debugging port (`STORE · LIBRARY · COMMUNITY · SHELF`), automatically matching font, weight, baseline, and active underline.
-- **100% Offline Local Library Sync (No API Key Required)**: Directly parses local Steam files (`cloud-storage-namespace-1.json`, `localconfig.vdf`, `appinfo.vdf`, `appmanifest_*.acf`, and binary `UserGameStats_*.bin`) for real custom collections, playtime, last-played timestamps, and offline achievement progress. Serves local `librarycache` covers zero-copy.
-- **Tactile 3D Blu-ray Case Physics**:
-  - Switch seamlessly between **Spines / Covers** and **All Games Wall / By Collection**;
-  - 4-stage physical state machine (Slotted → Hover Peek → 360° Fly-out Inspection → Hinged Open Case with archive manual & holographic optical disc). Click the disc to spin up and launch via `steam://rungameid/<appid>`.
-- **Walnut Tabletop Hardware Props & 3D Profile Plaque**:
-  - Left: **Steam Machine** (enters Steam Big Picture Mode) + **Steam Frame & VR Controllers** (launches SteamVR);
-  - Center: 10-slot **Recently Played** desktop stand with a 3D machined-metal inlaid Steam Profile Plaque (local avatar & Steam ID);
-  - Right: **Steam Deck** (Big Picture Mode) + 3-tier vertical controller stand (**Steam Controller / Xbox Elite Series 2 / DualSense Edge** → opens Steam Controller Settings).
-- **Multi-language & 100% Offline (`v1.1.0`)**: Built-in **English / 简体中文 / 繁體中文 / 日本語 / 한국어** across the 3D Shelf UI, Steam navbar tab, and `.exe` companion settings window, with automatic locale detection and zero outbound network calls.
+Both modes share the exact same 3D rendering engine, physical sound FX, room materials/lighting, multi-format cases (`Blu-ray / DVD / CD`), edition skins (`Standard / SteelBook / Deluxe / Collector's`), and read-only local library sync:
+
+| Feature | Standalone Mode (Default · Recommended) | Steam Integrated Mode (Optional) |
+| :--- | :--- | :--- |
+| **Window** | Dedicated Tauri desktop window (`1440×900`) | Embedded `SHELF` tab inside Steam client navbar |
+| **Steam CEF Debug Port (`127.0.0.1:8080`)** | **Never enabled** | Enabled locally (`-cef-enable-debugging`) |
+| **Steam Client UI Injection** | **None** | Minimal DOM tab + `<iframe>` overlay (opt-in) |
+| **Game Launching** | Official `steam://rungameid/<appid>` URI | Official `steam://rungameid/<appid>` URI |
+| **Steam Subscriber Agreement (SSA) Risk** | **Minimal** (read-only local files + URI launch) | **Potential SSA risk** (unofficial UI modification; requires explicit risk acknowledgment) |
 
 ---
 
-## Quick Start
+## Security & Privacy Principles
 
-### Option 1: Prebuilt Windows Release (Recommended)
+- **100% Offline**: Zero outbound network calls, zero telemetry, zero API keys.
+- **Strictly Read-Only on Steam Files**: Never modifies Steam binaries, game files, achievements, playtime, inventory, or account data. Never reads login cookies, `ssfn` files, or auth tokens.
+- **Zero Game / Anti-Cheat Interference**: No DLL injection, no game process attachment, no memory reading/writing, no VAC/anti-cheat interference, no process hiding.
+- **Strict Localhost Isolation**: Local HTTP server binds strictly to `127.0.0.1:15173` with strict `Origin` allowlisting and `steam://` protocol allowlisting.
+
+---
+
+## Installation, Mode Switching & Uninstallation
+
+### Install & Run (Default Standalone Mode)
 1. Download `steam-3d-disc-shelf-windows-x64.zip` from [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) and extract it;
-2. Run `steam-3d-disc-shelf.exe` and click **"Patch Desktop Steam Shortcut"** or **"Launch / Restart Steam with 3D Shelf"**;
-3. Open Steam and click the new **"SHELF"** tab in the top navigation bar.
+2. Run `steam-3d-disc-shelf.exe` — the standalone 3D Disc Shelf window opens directly with zero modification to Steam;
+3. Click the **⚙** icon in the top toolbar (or tray icon) anytime to open Settings.
 
-### Option 2: Build from Source
+### Optional: Enable / Disable Steam Integrated Mode
+- **Enable**: Open Settings → select **Steam Integrated Mode** → read and confirm the risk notice → click **Launch Debug Steam**.
+- **One-Click Restore**: Open Settings → click **🛡️ One-Click Unmount Injection, Restore Shortcut & Close CEF Port**. This immediately removes injected DOM, strips `-cef-enable-debugging` from Desktop/Start Menu Steam shortcuts, restarts Steam cleanly, and switches back to Standalone Mode.
+
+### Complete Uninstallation
+1. If you used Integrated Mode, click **🛡️ One-Click Unmount & Restore Steam** first (and disable Windows autostart if enabled);
+2. Exit `steam-3d-disc-shelf.exe` from the system tray;
+3. Delete the extracted folder and `%APPDATA%\steam-3d-disc-shelf\`.
+
+### Build from Source
 
 ```bash
-# 1. Install frontend dependencies
 npm install
-
-# 2. (Optional) Sync local Steam library for standalone browser dev
-npm run sync:steam
-npm run dev
-
-# 3. Build frontend dist
 npm run build
-
-# 4. Build Tauri 2 Rust Windows companion (requires Rust toolchain)
 cd src-tauri
 cargo build --release
 ```
-
----
-
-## Privacy & Security
-
-- All Steam library parsing, achievement reading, avatar loading, and language switching run **100% offline on your local machine** with zero outbound telemetry or network calls.
-- `.gitignore` strictly excludes `src/data/mySteamLibrary.json` and local caches; the repository only ships a 3-game public Valve demo fallback (`src/data/demoLibrary.json`).
 
 ## License
 

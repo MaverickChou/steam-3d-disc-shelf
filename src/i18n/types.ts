@@ -125,4 +125,5 @@ export interface I18nMessages {
   editionDeluxe: string;
   editionCollector: string;
   appearanceResetAuto: string;
+  openSettingsTitle: string;
 }

@@ -114,4 +114,5 @@ export const zhCN: I18nMessages = {
   editionDeluxe: '豪华金',
   editionCollector: '典藏版',
   appearanceResetAuto: '自动',
+  openSettingsTitle: '打开伴侣设置（运行模式 / 同步 / 恢复）',
 };

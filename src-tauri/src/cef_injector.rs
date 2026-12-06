@@ -5,10 +5,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
-use tiny_http::{Header, Response, Server};
+use tiny_http::{Header, Method, Response, Server};
 use tungstenite::{connect, Message};
 
 #[derive(Debug, Clone, Default)]
@@ -54,7 +55,30 @@ fn mime_for(path: &Path) -> &'static str {
     }
 }
 
-/// 启动内嵌本地静态 + Steam 封面缓存 HTTP 服务（纯离线 127.0.0.1）
+fn is_allowed_origin(origin: &str, port: u16) -> bool {
+    let o = origin.trim().trim_end_matches('/');
+    o == format!("http://127.0.0.1:{port}")
+        || o == format!("http://localhost:{port}")
+        || o == "https://steamloopback.host"
+        || o == "http://tauri.localhost"
+        || o == "tauri://localhost"
+}
+
+fn is_allowed_steam_protocol(url: &str) -> bool {
+    if let Some(id) = url.strip_prefix("steam://rungameid/") {
+        return !id.is_empty() && id.len() <= 12 && id.chars().all(|c| c.is_ascii_digit());
+    }
+    matches!(
+        url,
+        "steam://run/250820"
+            | "steam://open/bigpicture"
+            | "steam://settings/controller"
+            | "steam://url/SteamIDMyProfile"
+            | "steam://open/library"
+    )
+}
+
+/// 启动内嵌本地静态 + Steam 封面缓存 HTTP 服务（纯离线 127.0.0.1，严格 Origin 白名单）
 pub fn spawn_local_http_server(
     port: u16,
     dist_dir: PathBuf,
@@ -63,6 +87,7 @@ pub fn spawn_local_http_server(
     config_path: PathBuf,
     shared_lang: Arc<Mutex<String>>,
     status: Arc<Mutex<RuntimeStatus>>,
+    on_open_settings: Arc<dyn Fn() + Send + Sync>,
 ) {
     thread::spawn(move || {
         let addr = format!("127.0.0.1:{port}");
@@ -87,10 +112,76 @@ pub fn spawn_local_http_server(
         for request in server.incoming_requests() {
             let raw_url = request.url().to_string();
             let clean = raw_url.split('?').next().unwrap_or("/");
+            let req_origin = request
+                .headers()
+                .iter()
+                .find(|h| h.field.equiv("Origin"))
+                .map(|h| h.value.as_str().to_string());
 
-            let cors = Header::from_bytes("Access-Control-Allow-Origin", "*").unwrap();
+            let origin_ok = match &req_origin {
+                Some(o) => is_allowed_origin(o, port),
+                None => true,
+            };
+
+            let cors_origin = match &req_origin {
+                Some(o) if is_allowed_origin(o, port) => o.clone(),
+                _ => format!("http://127.0.0.1:{port}"),
+            };
+            let cors = Header::from_bytes("Access-Control-Allow-Origin", cors_origin.as_bytes()).unwrap();
+
+            if request.method() == &Method::Options {
+                if !origin_ok {
+                    let _ = request.respond(Response::from_string("Forbidden").with_status_code(403));
+                    continue;
+                }
+                let resp = Response::from_string("")
+                    .with_status_code(204)
+                    .with_header(cors)
+                    .with_header(
+                        Header::from_bytes("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+                            .unwrap(),
+                    );
+                let _ = request.respond(resp);
+                continue;
+            }
+
+            if clean.starts_with("/__") && !origin_ok {
+                let _ = request.respond(
+                    Response::from_string(r#"{"ok":false,"error":"forbidden_origin"}"#)
+                        .with_status_code(403),
+                );
+                continue;
+            }
+
+            if clean == "/__open_settings__" {
+                if request.method() != &Method::Post {
+                    let _ = request.respond(
+                        Response::from_string(r#"{"ok":false,"error":"method_not_allowed"}"#)
+                            .with_status_code(405)
+                            .with_header(cors),
+                    );
+                    continue;
+                }
+                (on_open_settings)();
+                let resp = Response::from_string(r#"{"ok":true}"#)
+                    .with_header(cors)
+                    .with_header(
+                        Header::from_bytes("Content-Type", "application/json; charset=utf-8")
+                            .unwrap(),
+                    );
+                let _ = request.respond(resp);
+                continue;
+            }
 
             if clean == "/__steam_open__" {
+                if request.method() != &Method::Post {
+                    let _ = request.respond(
+                        Response::from_string(r#"{"ok":false,"error":"method_not_allowed"}"#)
+                            .with_status_code(405)
+                            .with_header(cors),
+                    );
+                    continue;
+                }
                 let query = raw_url.splitn(2, '?').nth(1).unwrap_or("");
                 let mut target_url = String::new();
                 for pair in query.split('&') {
@@ -99,13 +190,7 @@ pub fn spawn_local_http_server(
                         break;
                     }
                 }
-                let is_safe = target_url.starts_with("steam://")
-                    && target_url.len() <= 256
-                    && target_url.chars().all(|c| {
-                        c.is_ascii_alphanumeric()
-                            || matches!(c, ':' | '/' | '.' | '_' | '-' | '?' | '=' | '&')
-                    });
-                if is_safe {
+                if is_allowed_steam_protocol(&target_url) {
                     #[cfg(windows)]
                     {
                         const CREATE_NO_WINDOW: u32 = 0x08000000;
@@ -320,14 +405,19 @@ fn build_injection_js(app_url: &str) -> String {
   const BTN_ID = 'steam-3d-disc-shelf-nav-btn';
   const OVERLAY_ID = 'steam-3d-disc-shelf-overlay';
   const STYLE_ID = 'steam-3d-disc-shelf-style';
-  if (window.__STEAM_SHELF_NAV_VERSION__ !== 6) {{
+  if (window.__STEAM_SHELF_NAV_VERSION__ !== 7) {{
+    window.__STEAM_3D_SHELF_UNMOUNT__?.();
+    window.__STEAM_SHELF_NAV_VERSION__ = 7;
+  }}
+
+  window.__STEAM_3D_SHELF_UNMOUNT__ = () => {{
     window.__STEAM_3D_SHELF_OBSERVER__?.disconnect();
     window.__STEAM_3D_SHELF_OBSERVER__ = null;
     document.getElementById(BTN_ID)?.remove();
     document.getElementById(STYLE_ID)?.remove();
-    document.getElementById(OVERLAY_ID)?.classList.remove('is-visible');
-    window.__STEAM_SHELF_NAV_VERSION__ = 6;
-  }}
+    document.getElementById(OVERLAY_ID)?.remove();
+    window.__STEAM_SHELF_NAV_VERSION__ = 0;
+  }};
 
   function resolveShelfNavLabel(overrideLang) {{
     const raw = (overrideLang && overrideLang !== 'auto'
@@ -597,10 +687,56 @@ fn evaluate_cdp(ws_url: &str, js: &str) -> Result<bool, String> {
     Ok(false)
 }
 
-/// 后台轮询 Steam CEF 8080 端口并自动注入顶部导航栏「收藏架」按钮
+/// 一键从 Steam 主窗口卸载所有注入 DOM、样式与观察器（安全退出集成模式）
+pub fn unmount_cef_injection(cef_port: u16) -> bool {
+    let endpoint = format!("http://127.0.0.1:{cef_port}/json");
+    let resp = match ureq::get(&endpoint).timeout(Duration::from_secs(2)).call() {
+        Ok(r) => r,
+        Err(_) => return false,
+    };
+    let targets = match resp.into_json::<Vec<CdpTarget>>() {
+        Ok(t) => t,
+        Err(_) => return false,
+    };
+    let unmount_js = r#"(() => {
+        if (typeof window.__STEAM_3D_SHELF_UNMOUNT__ === 'function') {
+            window.__STEAM_3D_SHELF_UNMOUNT__();
+        } else {
+            window.__STEAM_3D_SHELF_OBSERVER__?.disconnect();
+            window.__STEAM_3D_SHELF_OBSERVER__ = null;
+            document.getElementById('steam-3d-disc-shelf-nav-btn')?.remove();
+            document.getElementById('steam-3d-disc-shelf-style')?.remove();
+            document.getElementById('steam-3d-disc-shelf-overlay')?.remove();
+            window.__STEAM_SHELF_NAV_VERSION__ = 0;
+        }
+        return true;
+    })()"#;
+    let mut unmounted = false;
+    for t in &targets {
+        if t.target_type != "page" {
+            continue;
+        }
+        let title = t.title.as_deref().unwrap_or("");
+        let url = t.url.as_deref().unwrap_or("");
+        if title == "SharedJSContext" || title.contains("Popup") {
+            continue;
+        }
+        if title == "Steam" || url.contains("steamloopback.host") {
+            if let Some(ws) = &t.ws_url {
+                if let Ok(true) = evaluate_cdp(ws, unmount_js) {
+                    unmounted = true;
+                }
+            }
+        }
+    }
+    unmounted
+}
+
+/// 后台轮询 Steam CEF 8080 端口（仅在用户主动启用 Integrated Mode 时运行；Standalone Mode 下完全休眠不访问 8080）
 pub fn spawn_cef_injector_loop(
     server_port: u16,
     cef_port: u16,
+    cef_enabled: Arc<AtomicBool>,
     status: Arc<Mutex<RuntimeStatus>>,
 ) {
     thread::spawn(move || {
@@ -609,6 +745,17 @@ pub fn spawn_cef_injector_loop(
         let mut injected_ids: HashSet<String> = HashSet::new();
 
         loop {
+            if !cef_enabled.load(Ordering::Relaxed) {
+                if !injected_ids.is_empty() {
+                    injected_ids.clear();
+                }
+                if let Ok(mut st) = status.lock() {
+                    st.cef_ready = false;
+                    st.injected = false;
+                }
+                thread::sleep(Duration::from_millis(1200));
+                continue;
+            }
             let endpoint = format!("http://127.0.0.1:{cef_port}/json");
             let resp = ureq::get(&endpoint).timeout(Duration::from_secs(2)).call();
             match resp {

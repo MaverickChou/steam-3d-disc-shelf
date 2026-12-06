@@ -11,7 +11,17 @@
 
 ![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
 
-Steam のデジタルライブラリを**リアルな 3D 物理 Blu-ray パッケージ棚**として再現し、Rust + Tauri 2 製ネイティブコンパニオンによって Steam クライアント上部ナビゲーションバーへシームレスに統合します。
+Steam のデジタルライブラリを**リアルな 3D 物理 Blu-ray / DVD / CD パッケージ棚**として再現する、完全オフラインの Rust + Tauri 2 デスクトップアプリです。
+
+> **免責事項**：本プロジェクトは非公式のオープンソース作品であり、**Valve Corporation / Steam とは一切関係ありません**。アカウント制限が絶対に発生しないことは保証できません。
+
+## デュアルモード構成（`v1.3.0`）
+
+| 項目 | スタンドアロンモード（標準・推奨） | Steam 統合モード（任意） |
+| :--- | :--- | :--- |
+| **表示方式** | 独立 Tauri ウィンドウ（Steam UI 無変更） | Steam 上部バーに「シェルフ」タブを埋め込み |
+| **CEF デバッグポート (`127.0.0.1:8080`)** | **使用しない** | ローカルのみ `-cef-enable-debugging` 有効化 |
+| **Steam 利用規約（SSA）リスク** | **極めて低い**（読取専用 + 公式 URI 起動） | **潜在的な規約リスクあり**（同意必須・ワンクリック復元可） |
 
 ## プレビュー
 
@@ -21,23 +31,11 @@ Steam のデジタルライブラリを**リアルな 3D 物理 Blu-ray パッ�
 | :---: | :---: | :---: |
 | ![3D Case Front](screenshots/case-front-3d.jpg) | ![3D Case Back](screenshots/case-back-3d.jpg) | ![Opened Blu-ray Case & Disc](screenshots/case-opened-disc.jpg) |
 
----
+## インストール・復元・アンインストール
 
-## 主な機能
-
-- **Steam クライアントへ自然に統合**：Steam CEF デバッグポート経由で上部ナビゲーションバーへ「シェルフ」タブをネイティブスタイルで追加。
-- **完全オフライン・API キー不要**：ローカルの Steam 設定・カスタムコレクション・プレイ時間・オフライン実績・ローカルカバーキャッシュを直接読み込みます。外部ネットワーク通信は一切行いません。
-- **3D Blu-ray ケース物理インタラクション**：「背表紙表示 / パッケージ表示」「全ゲームウォール / コレクション別」切替に対応。ケースを開いてホログラムディスクをクリックすると `steam://rungameid/<appid>` で直接起動できます。
-- **デスク上ハードウェア＆ 3D プロフィールプレート**：Steam Machine / Steam Deck（Big Picture モード）、Steam Frame（SteamVR）、3 段コントローラースタンド（Steam コントローラー設定）をワンクリック起動。
-- **5 言語オフライン自動検出（`v1.1.0`）**：3D シェルフ画面、Steam 上部タブ、`.exe` 設定ウィンドウすべてで **日本語 / English / 简体中文 / 繁體中文 / 한국어** に対応。
-
----
-
-## クイックスタート
-
-1. [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) から `steam-3d-disc-shelf-windows-x64.zip` をダウンロードして解凍します。
-2. `steam-3d-disc-shelf.exe` を起動し、**「3D シェルフ付きで Steam を起動 / 再起動」** をクリックします。
-3. Steam 上部ナビゲーションバーに追加された **「シェルフ」** タブを開いてお楽しみください。
+1. [Releases](https://github.com/MaverickChou/steam-3d-disc-shelf/releases) から `steam-3d-disc-shelf-windows-x64.zip` を展開し、`steam-3d-disc-shelf.exe` を実行すると標準のスタンドアロンモードで起動します。
+2. 統合モードを解除するには、設定画面の **「🛡️ ワンクリック注入解除・ショートカット復元・ポート閉鎖」** を押してください。
+3. アンインストール時はトレイから終了し、展開フォルダと `%APPDATA%\steam-3d-disc-shelf\` を削除します。
 
 ## License
 

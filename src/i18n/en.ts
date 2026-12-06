@@ -116,4 +116,5 @@ export const en: I18nMessages = {
   editionDeluxe: 'Deluxe',
   editionCollector: "Collector's",
   appearanceResetAuto: 'Auto',
+  openSettingsTitle: 'Companion Settings (Run Mode / Sync / Restore)',
 };

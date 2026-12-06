@@ -114,4 +114,5 @@ export const ja: I18nMessages = {
   editionDeluxe: 'デラックス',
   editionCollector: 'コレクターズ',
   appearanceResetAuto: '自動',
+  openSettingsTitle: 'コンパニオン設定（実行モード / 同期 / 復元）',
 };

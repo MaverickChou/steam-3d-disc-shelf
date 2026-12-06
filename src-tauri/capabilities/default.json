@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Default capability for Steam 3D Disc Shelf Companion",
-  "windows": ["settings"],
+  "windows": ["settings", "shelf"],
   "permissions": [
     "core:default"
   ]

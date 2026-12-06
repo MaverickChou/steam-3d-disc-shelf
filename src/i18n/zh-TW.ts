@@ -114,4 +114,5 @@ export const zhTW: I18nMessages = {
   editionDeluxe: '豪華金',
   editionCollector: '典藏版',
   appearanceResetAuto: '自動',
+  openSettingsTitle: '開啟伴侶設定（執行模式 / 同步 / 還原）',
 };

@@ -21,6 +21,10 @@ use winreg::RegKey;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const AUTOSTART_REG_NAME: &str = "Steam3DDiscShelf";
 
+fn default_language() -> String {
+    "auto".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CompanionConfig {
     pub steam_path: String,
@@ -29,6 +33,8 @@ pub struct CompanionConfig {
     pub auto_start_with_windows: bool,
     pub auto_launch_steam: bool,
     pub sync_on_start: bool,
+    #[serde(default = "default_language")]
+    pub language: String,
 }
 
 impl Default for CompanionConfig {
@@ -43,6 +49,7 @@ impl Default for CompanionConfig {
             auto_start_with_windows: false,
             auto_launch_steam: true,
             sync_on_start: true,
+            language: default_language(),
         }
     }
 }
@@ -51,6 +58,7 @@ struct AppState {
     config: Arc<Mutex<CompanionConfig>>,
     status: Arc<Mutex<RuntimeStatus>>,
     steam_cache_dir: Arc<Mutex<PathBuf>>,
+    shared_lang: Arc<Mutex<String>>,
     config_path: PathBuf,
     library_json_path: PathBuf,
 }
@@ -168,6 +176,7 @@ fn save_config(config: CompanionConfig, state: State<'_, AppState>) -> Result<()
     *state.steam_cache_dir.lock().unwrap() = PathBuf::from(&config.steam_path)
         .join("appcache")
         .join("librarycache");
+    *state.shared_lang.lock().unwrap() = config.language.clone();
     let json = serde_json::to_string_pretty(&config).map_err(|e| e.to_string())?;
     fs::write(&state.config_path, json).map_err(|e| e.to_string())?;
     *state.config.lock().unwrap() = config;
@@ -311,6 +320,7 @@ fn main() {
         ..Default::default()
     }));
     let config_arc = Arc::new(Mutex::new(config.clone()));
+    let shared_lang = Arc::new(Mutex::new(config.language.clone()));
 
     let start_minimized = std::env::args().any(|a| a == "--minimized");
 
@@ -318,7 +328,8 @@ fn main() {
         config: config_arc.clone(),
         status: status.clone(),
         steam_cache_dir: steam_cache_dir.clone(),
-        config_path,
+        shared_lang: shared_lang.clone(),
+        config_path: config_path.clone(),
         library_json_path: library_json_path.clone(),
     };
 
@@ -343,13 +354,15 @@ fn main() {
                 }
             }
 
-            // 1. 启动本地 HTTP 静态与 Steam 缓存直出服务
+            // 1. 启动本地 HTTP 静态与 Steam 缓存直出服务（纯离线）
             let dist_dir = resolve_dist_dir(&handle);
             cef_injector::spawn_local_http_server(
                 config.server_port,
                 dist_dir,
                 steam_cache_dir.clone(),
                 library_json_path.clone(),
+                config_path.clone(),
+                shared_lang.clone(),
                 status.clone(),
             );
 

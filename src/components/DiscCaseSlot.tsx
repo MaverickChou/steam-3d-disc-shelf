@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { OriginRect, ShelfViewMode, SteamGame } from '../types/steam';
 import { isPerfectGame } from '../services/steamDataService';
+import { getDisplayTitle, useI18n } from '../i18n';
 import { SteamDiscBox3D } from './SteamDiscBox3D';
 
 interface DiscCaseSlotProps {
@@ -35,9 +36,11 @@ export const DiscCaseSlot: React.FC<DiscCaseSlotProps> = React.memo(
     viewMode = 'spine',
     onSelect,
   }) => {
+    const { lang, t } = useI18n();
     const [hovered, setHovered] = useState(false);
     const [hasPreviewed, setHasPreviewed] = useState(false);
 
+    const displayTitle = getDisplayTitle(game, lang);
     const flatSpine = viewMode === 'spine' && !hasPreviewed && !forcePeek;
     const perfect = isPerfectGame(game);
     const isPeeking = (hovered || forcePeek) && !isSelected;
@@ -68,14 +71,14 @@ export const DiscCaseSlot: React.FC<DiscCaseSlotProps> = React.memo(
         onClick={(e) => handleTriggerSelect(e.currentTarget)}
         role="button"
         tabIndex={0}
-        aria-label={`${game.title} (${game.playtimeHours} 小时)`}
+        aria-label={t.slotAria(displayTitle, game.playtimeHours)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             handleTriggerSelect(e.currentTarget);
           }
         }}
-        title={`${game.title} · ${game.playtimeHours}H`}
+        title={`${displayTitle} · ${game.playtimeHours}H`}
       >
         <div className="disc-slot-3d-anchor" onTransitionEnd={(e) => {
           if (e.target === e.currentTarget && !hovered && !forcePeek) setHasPreviewed(false);
@@ -89,7 +92,7 @@ export const DiscCaseSlot: React.FC<DiscCaseSlotProps> = React.memo(
         {/* 悬停/命中时的浮标提示 */}
         {isPeeking && (
           <div className="disc-peek-tooltip">
-            <div className="peek-tooltip-title">{game.title}</div>
+            <div className="peek-tooltip-title">{displayTitle}</div>
             <div className="peek-tooltip-meta">
               <span>{game.playtimeHours}H</span>
               {perfect && <span className="peek-perfect-pill">100%</span>}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { triggerSteamProtocol } from '../services/steamDataService';
+import { useI18n } from '../i18n';
 
 export interface HardwareActionToast {
   label: string;
@@ -20,6 +21,8 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
   side,
   onAction,
 }) => {
+  const { t } = useI18n();
+
   const fireProtocol = (protocolUrl: string, label: string) => {
     triggerSteamProtocol(protocolUrl);
     onAction?.({ label, protocolUrl });
@@ -29,16 +32,16 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
     return (
       <div
         className="hardware-wing hardware-wing-left"
-        aria-label="主机与 VR 硬件摆件"
+        aria-label={t.hwLeftAria}
       >
         {/* Steam Machine -> Steam 大屏模式 */}
         <button
           type="button"
           className="hardware-item hw-steam-machine"
           onClick={() =>
-            fireProtocol('steam://open/bigpicture', '正在进入 Steam 大屏模式')
+            fireProtocol('steam://open/bigpicture', t.hwMachineToast)
           }
-          title="Steam Machine · 点击进入 Steam 大屏模式"
+          title={t.hwMachineTitle}
         >
           <div className="hw-visual hw-visual-machine">
             <img
@@ -56,9 +59,9 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
           type="button"
           className="hardware-item hw-steam-frame"
           onClick={() =>
-            fireProtocol('steam://run/250820', '正在启动 SteamVR')
+            fireProtocol('steam://run/250820', t.hwFrameToast)
           }
-          title="Steam Frame · 点击启动 SteamVR"
+          title={t.hwFrameTitle}
         >
           <div className="hw-visual hw-visual-vr">
             <img
@@ -77,26 +80,23 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
   const openControllerSettings = (controllerName: string) => {
     fireProtocol(
       'steam://settings/controller',
-      `${controllerName} · 正在打开 Steam 手柄设置`,
+      t.hwControllerToast(controllerName),
     );
   };
 
   return (
     <div
       className="hardware-wing hardware-wing-right"
-      aria-label="Steam Deck 与三层立式专业手柄展示架"
+      aria-label={t.hwRightAria}
     >
       {/* Steam Deck -> Steam 大屏模式 */}
       <button
         type="button"
         className="hardware-item hw-steam-deck"
         onClick={() =>
-          fireProtocol(
-            'steam://open/bigpicture',
-            'Steam Deck · 正在进入 Steam 大屏模式',
-          )
+          fireProtocol('steam://open/bigpicture', t.hwDeckToast)
         }
-        title="Steam Deck · 点击进入 Steam 大屏模式"
+        title={t.hwDeckTitle}
       >
         <div className="hw-visual hw-visual-deck">
           <img
@@ -110,7 +110,7 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
       </button>
 
       {/* 三层立式专业手柄展示架 */}
-      <div className="controller-tower-rack" aria-label="三层立式专业手柄展示架">
+      <div className="controller-tower-rack" aria-label={t.hwRightAria}>
         <div className="rack-spine-pole" aria-hidden="true" />
 
         <div className="rack-tiers">
@@ -119,7 +119,7 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
             type="button"
             className="rack-slot-btn hw-steam-ctrl"
             onClick={() => openControllerSettings('Steam Controller')}
-            title="Steam Controller · 点击进入 Steam 手柄设置"
+            title={t.hwControllerTitle('Steam Controller')}
           >
             <div className="rack-cradle-arm" aria-hidden="true" />
             <div className="rack-ctrl-visual">
@@ -136,14 +136,14 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
           <button
             type="button"
             className="rack-slot-btn hw-xbox-elite"
-            onClick={() => openControllerSettings('Xbox 精英 2')}
-            title="Xbox 精英 2 · 点击进入 Steam 手柄设置"
+            onClick={() => openControllerSettings(t.hwXboxName)}
+            title={t.hwControllerTitle(t.hwXboxName)}
           >
             <div className="rack-cradle-arm" aria-hidden="true" />
             <div className="rack-ctrl-visual">
               <img
                 src="/hardware/ctrl-xbox-elite2.png"
-                alt="Xbox 精英 2"
+                alt={t.hwXboxName}
                 className="hw-photo-img"
                 draggable={false}
               />
@@ -155,7 +155,7 @@ export const DesktopHardwareWing: React.FC<DesktopHardwareWingProps> = ({
             type="button"
             className="rack-slot-btn hw-dse"
             onClick={() => openControllerSettings('DualSense Edge')}
-            title="DualSense Edge · 点击进入 Steam 手柄设置"
+            title={t.hwControllerTitle('DualSense Edge')}
           >
             <div className="rack-cradle-arm" aria-hidden="true" />
             <div className="rack-ctrl-visual">

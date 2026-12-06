@@ -22,8 +22,10 @@ import { AllGamesWall } from './components/AllGamesWall';
 import { VirtualShelfRow } from './components/VirtualShelfRow';
 import { InspectStage } from './components/InspectStage';
 import { LaunchToast } from './components/LaunchToast';
+import { useI18n } from './i18n';
 
 export const App: React.FC = () => {
+  const { t } = useI18n();
   const [library, setLibrary] = useState<SteamGame[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -272,7 +274,7 @@ export const App: React.FC = () => {
         {loading ? (
           <div className="room-loading-state">
             <div className="loading-spinner" />
-            <p>正在从 Steam 档案库加载 3D 实体光盘收藏室...</p>
+            <p>{t.loadingLibrary}</p>
           </div>
         ) : (
           <>
@@ -292,7 +294,7 @@ export const App: React.FC = () => {
                 <div className="shelves-wall">
                   {filteredGames.length === 0 ? (
                     <div className="empty-wall-state">
-                      <p>当前筛选条件下没有找到对应的实体光盘盒。</p>
+                      <p>{t.emptyWall}</p>
                       <button
                         type="button"
                         className="reset-filter-btn"
@@ -302,7 +304,7 @@ export const App: React.FC = () => {
                           setSearchQuery('');
                         }}
                       >
-                        重置全部筛选
+                        {t.resetFilters}
                       </button>
                     </div>
                   ) : (
@@ -323,11 +325,11 @@ export const App: React.FC = () => {
               <div className="collections-page">
                 <nav
                   className="collections-jump-nav"
-                  aria-label="Steam 自定义分类快速跳转"
+                  aria-label={t.collectionsJumpAria}
                 >
                   <div className="jump-nav-header">
-                    <span>Steam 自定义分类目录</span>
-                    <strong>{shelfSections.length} 个展柜</strong>
+                    <span>{t.collectionsCatalog}</span>
+                    <strong>{t.collectionsCount(shelfSections.length)}</strong>
                   </div>
                   <div className="jump-nav-pills">
                     {shelfSections.map((sec) => (
@@ -350,7 +352,7 @@ export const App: React.FC = () => {
                 <div className="shelves-wall">
                   {shelfSections.length === 0 ? (
                     <div className="empty-wall-state">
-                      <p>当前筛选条件下没有对应的分类光盘柜。</p>
+                      <p>{t.emptyCollections}</p>
                       <button
                         type="button"
                         className="reset-filter-btn"
@@ -359,7 +361,7 @@ export const App: React.FC = () => {
                           setSearchQuery('');
                         }}
                       >
-                        重置全部筛选
+                        {t.resetFilters}
                       </button>
                     </div>
                   ) : (

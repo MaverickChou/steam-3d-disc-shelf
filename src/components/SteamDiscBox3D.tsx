@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { SteamGame } from '../types/steam';
 import { isPerfectGame } from '../services/steamDataService';
+import { getDisplayTitle, getSecondaryTitle, useI18n } from '../i18n';
 import { SteamIcon } from './SteamIcon';
 
 interface LogoBounds {
@@ -104,6 +105,7 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
     style,
     onClick,
   }) => {
+    const { lang, t } = useI18n();
     const [failedCoverUrl, setFailedCoverUrl] = useState<string>();
     const [failedHeaderUrl, setFailedHeaderUrl] = useState<string>();
     const [logoWithoutCors, setLogoWithoutCors] = useState<string>();
@@ -116,7 +118,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
     const [failedDiscArt, setFailedDiscArt] = useState<string>();
     const discArt = game.assets.screenshots[1];
     const perfect = isPerfectGame(game);
-    const title = game.title.trim() || game.englishTitle?.trim() || `App ${game.appid}`;
+    const title = getDisplayTitle(game, lang);
+    const secondaryTitle = getSecondaryTitle(game, lang);
     const spineTitle = title.split(' · ')[0];
     const spineTitleLength = Array.from(spineTitle).reduce(
       (length, character) => length + (/[^\u0000-\u00ff]/u.test(character) ? 1.7 : 1),
@@ -196,7 +199,7 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                     className={`laser-disc ${discSpinningFast ? 'spin-fast' : ''}`}
                     onClick={onTriggerLaunch}
                     tabIndex={isOpened ? 0 : -1}
-                    aria-label={`启动 ${title}`}
+                    aria-label={t.discLaunchAria(title)}
                   >
                     <span className="disc-art-layer">
                       {isOpened && discArt && discArt !== failedDiscArt && (
@@ -228,9 +231,7 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                     className={discSpinningFast ? 'spin-icon' : ''}
                   />
                   <span>
-                    {discSpinningFast
-                      ? '光驱高速读取中 · 正在唤醒 Steam 客户端...'
-                      : '点击光盘启动游戏'}
+                    {discSpinningFast ? t.discReading : t.discClickHint}
                   </span>
                 </div>
               </div>
@@ -246,8 +247,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                 </div>
 
                 <div className="back-cover-body">
-                  <h3 className="back-title">{game.title}</h3>
-                  <p className="back-subtitle">{game.englishTitle}</p>
+                  <h3 className="back-title">{title}</h3>
+                  {secondaryTitle && <p className="back-subtitle">{secondaryTitle}</p>}
 
                   <div className="back-screenshots">
                     {game.assets.screenshots.slice(0, 2).map((src, idx) => (
@@ -257,7 +258,7 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                       >
                         <img
                           src={src}
-                          alt={`${game.title} 截图 ${idx + 1}`}
+                          alt={`${title} #${idx + 1}`}
                           loading="lazy"
                           onError={(e) => {
                             (
@@ -273,11 +274,11 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
 
                   <div className="back-meta-grid">
                     <div>
-                      <span className="meta-label">发行商 PUBLISHER</span>
+                      <span className="meta-label">{t.backPublisher}</span>
                       <span className="meta-value">{game.publisher}</span>
                     </div>
                     <div>
-                      <span className="meta-label">开发商 DEVELOPER</span>
+                      <span className="meta-label">{t.backDeveloper}</span>
                       <span className="meta-value">{game.developer}</span>
                     </div>
                   </div>
@@ -445,8 +446,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
               }}
               role="button"
               tabIndex={isOpened ? 0 : -1}
-              aria-label="点击左内页合上盒盖"
-              title="点击合上盒盖"
+              aria-label={t.manualCloseAria}
+              title={t.manualCloseTitle}
               onKeyDown={(e) => {
                 if (
                   isOpened &&
@@ -469,18 +470,18 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                 </div>
 
                 <div className="manual-title-block">
-                  <h2>{game.title}</h2>
-                  <p>{game.englishTitle}</p>
+                  <h2>{title}</h2>
+                  {secondaryTitle && <p>{secondaryTitle}</p>}
                 </div>
 
                 <div className="manual-playtime-box">
                   <div className="playtime-label">
                     <Clock size={14} />
-                    <span>累计游玩时长 · TOTAL PLAYTIME</span>
+                    <span>{t.manualPlaytime}</span>
                   </div>
                   <div className="playtime-figure">
                     <strong>{game.playtimeHours.toFixed(1)}</strong>
-                    <span>HOURS</span>
+                    <span>{t.manualHoursUnit}</span>
                   </div>
                 </div>
 
@@ -491,7 +492,7 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                         size={14}
                         className={perfect ? 'gold-trophy' : 'blue-trophy'}
                       />
-                      成就解锁进度
+                      {t.manualAchievements}
                     </span>
                     <span
                       className={`achievement-count ${perfect ? 'is-perfect' : ''}`}
@@ -511,8 +512,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                 <div className="manual-meta-row">
                   <div className="manual-date">
                     <Calendar size={13} />
-                    <span>最后运行：</span>
-                    <strong>{game.lastPlayed ?? '从未启封 (0H)'}</strong>
+                    <span>{t.manualLastPlayed}</span>
+                    <strong>{game.lastPlayed ?? t.manualNeverPlayed}</strong>
                   </div>
                   <div className="manual-tags">
                     {game.collections.slice(0, 2).map((tag) => (
@@ -530,9 +531,7 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                 >
                   <Play size={16} fill="currentColor" />
                   <span>
-                    {discSpinningFast
-                      ? '正在放入光驱启动...'
-                      : '放入光驱并启动游戏'}
+                    {discSpinningFast ? t.manualLaunching : t.manualLaunchBtn}
                   </span>
                 </button>
               </div>

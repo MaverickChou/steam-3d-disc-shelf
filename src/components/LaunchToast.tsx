@@ -1,6 +1,7 @@
 import React from 'react';
 import { Disc3, ExternalLink, CheckCircle2 } from 'lucide-react';
 import type { SteamGame } from '../types/steam';
+import { getDisplayTitle, useI18n } from '../i18n';
 
 interface LaunchToastProps {
   launchInfo: {
@@ -17,7 +18,10 @@ export const LaunchToast: React.FC<LaunchToastProps> = ({
   launchInfo,
   onDismiss,
 }) => {
+  const { lang, t } = useI18n();
   if (!launchInfo) return null;
+
+  const displayTitle = getDisplayTitle(launchInfo.game, lang);
 
   return (
     <div className="launch-toast" role="status" aria-live="polite">
@@ -27,17 +31,17 @@ export const LaunchToast: React.FC<LaunchToastProps> = ({
       <div className="launch-toast-body">
         <div className="launch-toast-title">
           <CheckCircle2 size={14} className="toast-ok-icon" />
-          <span>光盘已吸入光驱 · 正在启动《{launchInfo.game.title}》</span>
+          <span>{t.toastLaunching(displayTitle)}</span>
         </div>
         <div className="launch-toast-protocol">
           <code>{launchInfo.protocolUrl}</code>
           <a
             href={launchInfo.protocolUrl}
             className="toast-protocol-link"
-            title="再次调用 Steam 协议"
+            title={t.toastProtocolTitle}
           >
             <ExternalLink size={12} />
-            调用 Steam
+            {t.toastCallSteam}
           </a>
         </div>
       </div>
@@ -45,7 +49,7 @@ export const LaunchToast: React.FC<LaunchToastProps> = ({
         type="button"
         className="launch-toast-close"
         onClick={onDismiss}
-        aria-label="关闭提示"
+        aria-label={t.toastClose}
       >
         ✕
       </button>

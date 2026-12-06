@@ -7,6 +7,7 @@ import type {
 } from '../types/steam';
 import { SteamIcon } from './SteamIcon';
 import { SteamDiscBox3D } from './SteamDiscBox3D';
+import { getDisplayTitle, useI18n } from '../i18n';
 
 interface InspectStageProps {
   game: SteamGame | null;
@@ -33,6 +34,7 @@ export const InspectStage: React.FC<InspectStageProps> = ({
   onClose,
   onLaunchGame,
 }) => {
+  const { lang, t } = useI18n();
   const [flightPhase, setFlightPhase] = useState<FlightPhase>('pulling-out');
   const [rotY, setRotY] = useState(85);
   const [rotX, setRotX] = useState(0);
@@ -229,13 +231,14 @@ export const InspectStage: React.FC<InspectStageProps> = ({
 
   const normRotY = ((rotY % 360) + 360) % 360;
   const isViewingBack = normRotY > 90 && normRotY < 270;
+  const displayTitle = getDisplayTitle(game, lang);
 
   return (
     <div
       className={`inspect-overlay ${isOpened ? 'state-opened' : 'state-inspect'} phase-${flightPhase}`}
       role="dialog"
       aria-modal="true"
-      aria-label={`${game.title} 3D 光盘盒详情`}
+      aria-label={t.inspectDialogAria(displayTitle)}
     >
       <div
         className={`inspect-backdrop ${isAtOrigin ? 'is-hidden' : ''}`}
@@ -249,7 +252,7 @@ export const InspectStage: React.FC<InspectStageProps> = ({
       >
         <div className="inspect-breadcrumb">
           <SteamIcon size={16} className="text-steam-blue" />
-          <span className="inspect-crumb-title">{game.title}</span>
+          <span className="inspect-crumb-title">{displayTitle}</span>
           <span className="inspect-crumb-appid">APPID {game.appid}</span>
         </div>
 
@@ -264,7 +267,7 @@ export const InspectStage: React.FC<InspectStageProps> = ({
                   setRotX(isViewingBack ? 2 : 0);
                 }}
               >
-                {isViewingBack ? '查看正面' : '查看背面'}
+                {isViewingBack ? t.inspectViewFront : t.inspectViewBack}
               </button>
               <button
                 type="button"
@@ -273,10 +276,10 @@ export const InspectStage: React.FC<InspectStageProps> = ({
                   setRotY(0);
                   setRotX(2);
                 }}
-                title="重置视角"
+                title={t.inspectResetTitle}
               >
                 <RotateCcw size={14} />
-                回正
+                {t.inspectReset}
               </button>
               <button
                 type="button"
@@ -284,7 +287,7 @@ export const InspectStage: React.FC<InspectStageProps> = ({
                 onClick={onToggleOpen}
               >
                 <BookOpen size={14} />
-                翻盖开盒
+                {t.inspectOpenCase}
               </button>
             </>
           ) : (
@@ -293,17 +296,17 @@ export const InspectStage: React.FC<InspectStageProps> = ({
               className="inspect-mini-btn"
               onClick={onToggleOpen}
             >
-              合上盒子
+              {t.inspectCloseCase}
             </button>
           )}
           <button
             type="button"
             className="inspect-mini-btn close-btn"
             onClick={handlePutBack}
-            aria-label="放回架子"
+            aria-label={t.inspectPutBackAria}
           >
             <X size={15} />
-            放回
+            {t.inspectPutBack}
           </button>
         </div>
       </div>
@@ -354,13 +357,9 @@ export const InspectStage: React.FC<InspectStageProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {!isOpened ? (
-          <span>
-            点击盒子打开 · 左右拖拽 360° 旋转查看书脊与封底 · 点击空白处放回
-          </span>
+          <span>{t.inspectHintClosed}</span>
         ) : (
-          <span>
-            点击左内页合盖 · 点击右侧光盘或启动按钮运行游戏 · 点击空白处放回架子
-          </span>
+          <span>{t.inspectHintOpened}</span>
         )}
       </div>
     </div>

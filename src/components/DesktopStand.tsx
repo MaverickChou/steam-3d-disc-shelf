@@ -10,6 +10,7 @@ import {
   DesktopHardwareWing,
   type HardwareActionToast,
 } from './DesktopHardwareProps';
+import { useI18n } from '../i18n';
 
 interface DesktopStandProps {
   pinnedGames: SteamGame[];
@@ -49,6 +50,7 @@ export const DesktopStand: React.FC<DesktopStandProps> = ({
   selectedGameId,
   onSelectGame,
 }) => {
+  const { t } = useI18n();
   const [hwToast, setHwToast] = useState<HardwareActionToast | null>(null);
   const [profile, setProfile] = useState<SteamUserProfile | null>(null);
   const [avatarSrc, setAvatarSrc] = useState<string>('/__steam_avatar__');
@@ -84,9 +86,9 @@ export const DesktopStand: React.FC<DesktopStandProps> = ({
       <div className="stand-header-meta">
         <div className="stand-title-group">
           <span className="stand-live-dot" />
-          <h2>最近在玩 · DESKTOP 10-SLOT STAND</h2>
+          <h2>{t.standTitle}</h2>
           <span className="stand-slot-counter">
-            {Math.min(pinnedGames.length, TOTAL_SLOTS)} / {TOTAL_SLOTS} 槽位已入列
+            {t.standSlots(Math.min(pinnedGames.length, TOTAL_SLOTS), TOTAL_SLOTS)}
           </span>
           {hwToast && (
             <span className="hw-action-pill">
@@ -94,9 +96,7 @@ export const DesktopStand: React.FC<DesktopStandProps> = ({
             </span>
           )}
         </div>
-        <span className="stand-hint">
-          左侧点击主机/VR 快捷启动 · 右侧点击手柄进入控制器设置
-        </span>
+        <span className="stand-hint">{t.standHint}</span>
       </div>
 
       {/* 三段式木柜桌面陈列舞台：左（主机+VR） · 中（10槽底座） · 右（三款手柄） */}
@@ -130,7 +130,7 @@ export const DesktopStand: React.FC<DesktopStandProps> = ({
                         ) : (
                           <div
                             className="empty-slot-groove"
-                            aria-label={`空槽位 ${idx + 1}`}
+                            aria-label={t.emptySlotAria(idx + 1)}
                           >
                             <span className="empty-slot-num">
                               {String(idx + 1).padStart(2, '0')}
@@ -159,11 +159,11 @@ export const DesktopStand: React.FC<DesktopStandProps> = ({
                     onClick={() => {
                       triggerSteamProtocol('steam://url/SteamIDMyProfile');
                       handleHardwareAction({
-                        label: `正在打开 ${profile.personaName} 的 Steam 个人资料`,
+                        label: t.profileToast(profile.personaName),
                         protocolUrl: 'steam://url/SteamIDMyProfile',
                       });
                     }}
-                    title={`${profile.personaName}${profile.level !== null ? ` · Steam 等级 ${profile.level}` : ''} · 点击打开个人资料`}
+                    title={t.profileTitle(profile.personaName, profile.level)}
                   >
                     <span className="plaque-rivet plaque-rivet-tl" aria-hidden="true" />
                     <span className="plaque-rivet plaque-rivet-br" aria-hidden="true" />
@@ -190,7 +190,7 @@ export const DesktopStand: React.FC<DesktopStandProps> = ({
                     {profile.level !== null && (
                       <span
                         className={`plaque-level-badge ${getSteamLevelTierClass(profile.level)}`}
-                        aria-label={`Steam 等级 ${profile.level}`}
+                        aria-label={t.profileLevelAria(profile.level)}
                       >
                         <span className="plaque-level-num">{profile.level}</span>
                       </span>

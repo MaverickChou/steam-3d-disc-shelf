@@ -1,0 +1,100 @@
+export type Lang = 'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko';
+
+export interface LangOption {
+  code: Lang;
+  nativeName: string;
+  shortLabel: string;
+}
+
+export const LANG_OPTIONS: LangOption[] = [
+  { code: 'zh-CN', nativeName: '简体中文', shortLabel: '简中' },
+  { code: 'zh-TW', nativeName: '繁體中文', shortLabel: '繁中' },
+  { code: 'en', nativeName: 'English', shortLabel: 'EN' },
+  { code: 'ja', nativeName: '日本語', shortLabel: '日本語' },
+  { code: 'ko', nativeName: '한국어', shortLabel: '한국어' },
+];
+
+export interface I18nMessages {
+  brandPrefix: string;
+  brandUnit: string;
+  searchPlaceholder: string;
+  searchAria: string;
+  searchMatch: (n: number) => string;
+  clearSearch: string;
+  randomRolling: string;
+  randomPick: string;
+  filtersAria: string;
+  filterAll: string;
+  filterRecent: string;
+  filterPerfect: string;
+  filterHardcore: string;
+  filterUnplayed: string;
+  layoutSwitchAria: string;
+  layoutWall: string;
+  layoutCollections: string;
+  collectionSelectAria: string;
+  collectionAll: string;
+  viewSwitchAria: string;
+  viewSpine: string;
+  viewCover: string;
+  loadingLibrary: string;
+  emptyWall: string;
+  emptyCollections: string;
+  resetFilters: string;
+  collectionsJumpAria: string;
+  collectionsCatalog: string;
+  collectionsCount: (n: number) => string;
+  standTitle: string;
+  standSlots: (filled: number, total: number) => string;
+  standHint: string;
+  emptySlotAria: (n: number) => string;
+  hwLeftAria: string;
+  hwRightAria: string;
+  hwMachineToast: string;
+  hwMachineTitle: string;
+  hwFrameToast: string;
+  hwFrameTitle: string;
+  hwDeckToast: string;
+  hwDeckTitle: string;
+  hwControllerToast: (name: string) => string;
+  hwControllerTitle: (name: string) => string;
+  hwXboxName: string;
+  profileToast: (name: string) => string;
+  profileTitle: (name: string, level: number | null) => string;
+  profileLevelAria: (level: number) => string;
+  shelfCasesCount: (n: number) => string;
+  shelfPageIndicator: (page: number, total: number, size: number) => string;
+  shelfPrevPage: string;
+  shelfNextPage: string;
+  inspectDialogAria: (title: string) => string;
+  inspectViewFront: string;
+  inspectViewBack: string;
+  inspectResetTitle: string;
+  inspectReset: string;
+  inspectOpenCase: string;
+  inspectCloseCase: string;
+  inspectPutBackAria: string;
+  inspectPutBack: string;
+  inspectHintClosed: string;
+  inspectHintOpened: string;
+  discLaunchAria: (title: string) => string;
+  discReading: string;
+  discClickHint: string;
+  backPublisher: string;
+  backDeveloper: string;
+  manualCloseAria: string;
+  manualCloseTitle: string;
+  manualPlaytime: string;
+  manualHoursUnit: string;
+  manualAchievements: string;
+  manualLastPlayed: string;
+  manualNeverPlayed: string;
+  manualLaunching: string;
+  manualLaunchBtn: string;
+  slotAria: (title: string, hours: number) => string;
+  toastLaunching: (title: string) => string;
+  toastProtocolTitle: string;
+  toastCallSteam: string;
+  toastClose: string;
+  langMenuAria: string;
+}

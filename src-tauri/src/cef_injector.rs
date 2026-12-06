@@ -54,12 +54,14 @@ fn mime_for(path: &Path) -> &'static str {
     }
 }
 
-/// 启动内嵌本地静态 + Steam 封面缓存 HTTP 服务
+/// 启动内嵌本地静态 + Steam 封面缓存 HTTP 服务（纯离线 127.0.0.1）
 pub fn spawn_local_http_server(
     port: u16,
     dist_dir: PathBuf,
     steam_cache_dir: Arc<Mutex<PathBuf>>,
     library_json_path: PathBuf,
+    config_path: PathBuf,
+    shared_lang: Arc<Mutex<String>>,
     status: Arc<Mutex<RuntimeStatus>>,
 ) {
     thread::spawn(move || {
@@ -137,6 +139,55 @@ pub fn spawn_local_http_server(
                         .with_header(cors);
                     let _ = request.respond(resp);
                 }
+                continue;
+            }
+
+            if clean == "/__steam_lang__" {
+                let query = raw_url.splitn(2, '?').nth(1).unwrap_or("");
+                let mut requested_lang = None;
+                for pair in query.split('&') {
+                    if let Some(val) = pair.strip_prefix("lang=") {
+                        let decoded = percent_decode(val);
+                        if matches!(
+                            decoded.as_str(),
+                            "auto" | "zh-CN" | "zh-TW" | "en" | "ja" | "ko"
+                        ) {
+                            requested_lang = Some(decoded);
+                        }
+                        break;
+                    }
+                }
+                if let Some(new_lang) = requested_lang {
+                    if let Ok(mut g) = shared_lang.lock() {
+                        *g = new_lang.clone();
+                    }
+                    if let Ok(text) = fs::read_to_string(&config_path) {
+                        if let Ok(mut val) = serde_json::from_str::<serde_json::Value>(&text) {
+                            if let Some(obj) = val.as_object_mut() {
+                                obj.insert(
+                                    "language".to_string(),
+                                    serde_json::Value::String(new_lang),
+                                );
+                                if let Ok(out) = serde_json::to_string_pretty(&val) {
+                                    let _ = fs::write(&config_path, out);
+                                }
+                            }
+                        }
+                    }
+                }
+                let cur_lang = shared_lang
+                    .lock()
+                    .map(|g| g.clone())
+                    .unwrap_or_else(|_| "auto".to_string());
+                let body = serde_json::json!({ "language": cur_lang }).to_string();
+                let resp = Response::from_string(body)
+                    .with_header(cors)
+                    .with_header(
+                        Header::from_bytes("Content-Type", "application/json; charset=utf-8")
+                            .unwrap(),
+                    )
+                    .with_header(Header::from_bytes("Cache-Control", "no-store").unwrap());
+                let _ = request.respond(resp);
                 continue;
             }
 
@@ -269,13 +320,33 @@ fn build_injection_js(app_url: &str) -> String {
   const BTN_ID = 'steam-3d-disc-shelf-nav-btn';
   const OVERLAY_ID = 'steam-3d-disc-shelf-overlay';
   const STYLE_ID = 'steam-3d-disc-shelf-style';
-  if (window.__STEAM_SHELF_NAV_VERSION__ !== 5) {{
+  if (window.__STEAM_SHELF_NAV_VERSION__ !== 6) {{
     window.__STEAM_3D_SHELF_OBSERVER__?.disconnect();
     window.__STEAM_3D_SHELF_OBSERVER__ = null;
     document.getElementById(BTN_ID)?.remove();
     document.getElementById(STYLE_ID)?.remove();
     document.getElementById(OVERLAY_ID)?.classList.remove('is-visible');
-    window.__STEAM_SHELF_NAV_VERSION__ = 5;
+    window.__STEAM_SHELF_NAV_VERSION__ = 6;
+  }}
+
+  function resolveShelfNavLabel(overrideLang) {{
+    const raw = (overrideLang && overrideLang !== 'auto'
+      ? overrideLang
+      : (document.documentElement.lang || navigator.language || 'en')
+    ).toLowerCase().replace('_', '-');
+    if (raw.startsWith('zh') || raw === 'schinese' || raw === 'tchinese') return {{ text: '收藏架', title: '打开 Steam 3D 实体光盘收藏室', lang: raw.includes('tw') || raw.includes('hk') ? 'zh-TW' : 'zh-CN' }};
+    if (raw.startsWith('ja') || raw === 'japanese') return {{ text: 'シェルフ', title: 'Steam 3D パッケージ棚を開く', lang: 'ja' }};
+    if (raw.startsWith('ko') || raw === 'korean') return {{ text: '선반', title: 'Steam 3D 블루레이 선반 열기', lang: 'ko' }};
+    return {{ text: 'SHELF', title: 'Open Steam 3D Disc Shelf', lang: 'en' }};
+  }}
+
+  function applyShelfNavLabel(btn, overrideLang) {{
+    if (!btn) return;
+    const info = resolveShelfNavLabel(overrideLang);
+    const inner = btn.querySelector('div, span') || btn;
+    if (inner.textContent !== info.text) inner.textContent = info.text;
+    btn.title = info.title;
+    btn.setAttribute('lang', info.lang);
   }}
 
   if (!document.getElementById(STYLE_ID)) {{
@@ -445,23 +516,23 @@ fn build_injection_js(app_url: &str) -> String {
     if (!btn) {{
       // 直接克隆原生「商店 / 社区」导航节点，100% 复用 Steam 原生字重、基线、行高、下划线样式
       const sample = Array.from(nav.children).find((ch) =>
-        /^(商店|store|社区|community)$/i.test((ch.textContent || '').trim())
+        /^(商店|store|社区|community|ストア|コミュニティ|상점|커뮤니티)$/i.test((ch.textContent || '').trim())
       );
       if (sample) {{
         btn = sample.cloneNode(true);
         btn.classList.remove('_1gqEjB5QsKT_NftD1dEsdZ', 'is-active');
-        const inner = btn.querySelector('div, span') || btn;
-        inner.textContent = '收藏架';
       }} else {{
         btn = document.createElement('div');
         btn.className = 'is-fallback-nav';
-        btn.textContent = '收藏架';
       }}
       btn.id = BTN_ID;
-      btn.setAttribute('lang', 'zh-CN');
       btn.setAttribute('role', 'button');
       btn.setAttribute('tabindex', '0');
-      btn.title = '打开 Steam 3D 实体光盘收藏室';
+      applyShelfNavLabel(btn, null);
+      fetch(APP_URL.replace(/\/+$/, '') + '/__steam_lang__', {{ cache: 'no-store' }})
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {{ if (d && d.language) applyShelfNavLabel(btn, d.language); }})
+        .catch(() => {{}});
       btn.addEventListener('click', (e) => {{
         e.stopPropagation();
         const ov = document.getElementById(OVERLAY_ID);
@@ -653,48 +724,18 @@ fn resolve_steam_profile_json(steam_dir: Option<&Path>, uid_str: &str) -> String
         String::new()
     };
 
-    let mut persona_name = steam_dir
+    let persona_name = steam_dir
         .and_then(|sd| read_persona_from_loginusers(sd, &steam_id64))
         .unwrap_or_else(|| "Steam Collector".to_string());
-    let mut level: Option<u64> = None;
-    let mut avatar_fallback: Option<String> = None;
 
-    if uid_num > 0 {
-        #[cfg(windows)]
-        {
-            const CREATE_NO_WINDOW: u32 = 0x08000000;
-            let url = format!("https://steamcommunity.com/miniprofile/{uid_num}/json");
-            if let Ok(out) = Command::new("curl.exe")
-                .args(["-s", "--max-time", "4", &url])
-                .creation_flags(CREATE_NO_WINDOW)
-                .output()
-            {
-                if out.status.success() {
-                    if let Ok(v) = serde_json::from_slice::<serde_json::Value>(&out.stdout) {
-                        if let Some(lv) = v.get("level").and_then(|x| x.as_u64()) {
-                            level = Some(lv);
-                        }
-                        if let Some(pn) = v.get("persona_name").and_then(|x| x.as_str()) {
-                            if !pn.trim().is_empty() {
-                                persona_name = pn.to_string();
-                            }
-                        }
-                        if let Some(av) = v.get("avatar_url").and_then(|x| x.as_str()) {
-                            avatar_fallback = Some(av.to_string());
-                        }
-                    }
-                }
-            }
-        }
-    }
-
+    // 纯离线模式：不向外部网络发起请求，仅读取本地 loginusers.vdf 与 avatarcache
     let payload = serde_json::json!({
         "personaName": persona_name,
         "steamId64": steam_id64,
         "accountUid": uid_str,
-        "level": level,
+        "level": serde_json::Value::Null,
         "avatarUrl": "/__steam_avatar__",
-        "avatarFallbackUrl": avatar_fallback,
+        "avatarFallbackUrl": serde_json::Value::Null,
     })
     .to_string();
 

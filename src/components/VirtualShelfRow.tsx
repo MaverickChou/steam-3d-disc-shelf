@@ -7,6 +7,7 @@ import type {
   SteamGame,
 } from '../types/steam';
 import { DiscCaseSlot } from './DiscCaseSlot';
+import { useI18n } from '../i18n';
 
 interface VirtualShelfRowProps {
   section: ShelfSection;
@@ -34,6 +35,7 @@ export const VirtualShelfRow: React.FC<VirtualShelfRowProps> = React.memo(
     selectedGameId,
     onSelectGame,
   }) => {
+    const { t } = useI18n();
     const rowRef = useRef<HTMLElement | null>(null);
     const wheelCooldownRef = useRef(0);
 
@@ -153,22 +155,22 @@ export const VirtualShelfRow: React.FC<VirtualShelfRowProps> = React.memo(
               <h3>{section.title}</h3>
               <p>{section.subtitle}</p>
             </div>
-            <span className="shelf-count-badge">{totalGames} 盒</span>
+            <span className="shelf-count-badge">{t.shelfCasesCount(totalGames)}</span>
             {hasSearch && matchCountInRow > 0 && (
-              <span className="shelf-match-badge">命中 {matchCountInRow}</span>
+              <span className="shelf-match-badge">{t.searchMatch(matchCountInRow)}</span>
             )}
           </div>
 
           <div className="shelf-pagination">
             <span className="page-indicator">
-              第 {pageIndex + 1} / {totalPages} 组 · 每页 {pageSize} 盒
+              {t.shelfPageIndicator(pageIndex + 1, totalPages, pageSize)}
             </span>
             <button
               type="button"
               className="shelf-nav-btn"
               onClick={() => handlePageStep(-1)}
               disabled={pageIndex === 0}
-              aria-label="上一组"
+              aria-label={t.shelfPrevPage}
             >
               <ChevronLeft size={16} />
             </button>
@@ -177,7 +179,7 @@ export const VirtualShelfRow: React.FC<VirtualShelfRowProps> = React.memo(
               className="shelf-nav-btn"
               onClick={() => handlePageStep(1)}
               disabled={pageIndex >= totalPages - 1}
-              aria-label="下一组"
+              aria-label={t.shelfNextPage}
             >
               <ChevronRight size={16} />
             </button>

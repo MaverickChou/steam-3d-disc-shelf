@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Steam 3D 实体光盘收藏室 · 桌面伴侣设置</title>
+    <title>Steam 3D Disc Shelf · Companion Settings</title>
     <style>
       :root {
         color-scheme: dark;
@@ -22,13 +22,14 @@
         min-height: 100vh;
         background: radial-gradient(600px 320px at 50% -10%, rgba(26,159,255,0.16), transparent 65%), linear-gradient(180deg, #171a21 0%, #10151e 100%);
         color: var(--text);
-        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-family: "Microsoft YaHei", "Segoe UI", "Hiragino Sans", "Malgun Gothic", sans-serif;
         user-select: none;
       }
       .header {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 10px;
         padding-bottom: 14px;
         border-bottom: 1px solid rgba(26, 159, 255, 0.22);
         margin-bottom: 16px;
@@ -51,10 +52,11 @@
         font-weight: 800;
         font-size: 16px;
         box-shadow: 0 0 16px rgba(26, 159, 255, 0.25);
+        flex-shrink: 0;
       }
       .brand h1 {
         margin: 0;
-        font-size: 16px;
+        font-size: 15.5px;
         letter-spacing: 0.04em;
       }
       .brand p {
@@ -62,6 +64,25 @@
         font-size: 11.5px;
         color: var(--muted);
       }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .lang-select {
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 7px;
+        border: 1px solid rgba(26, 159, 255, 0.42);
+        background: rgba(15, 22, 33, 0.92);
+        color: #d7ebff;
+        font-size: 11.5px;
+        font-weight: 600;
+        outline: none;
+        cursor: pointer;
+      }
+      .lang-select:focus { border-color: var(--blue); }
       .version-pill {
         font-size: 11px;
         padding: 3px 9px;
@@ -69,6 +90,7 @@
         background: rgba(26, 159, 255, 0.14);
         border: 1px solid rgba(26, 159, 255, 0.4);
         color: #7ccdff;
+        white-space: nowrap;
       }
       .status-grid {
         display: grid;
@@ -150,7 +172,6 @@
       }
       input[type="text"]:focus { border-color: var(--blue); }
 
-      /* Toggle Switch */
       .switch {
         position: relative;
         width: 40px;
@@ -229,36 +250,46 @@
         <div class="brand-orb">3D</div>
         <div>
           <h1>STEAM 3D DISC SHELF</h1>
-          <p>原生 Steam 桌面伴侣 · 零插件依赖</p>
+          <p id="lblBrandSub">原生 Steam 桌面伴侣 · 纯离线运行</p>
         </div>
       </div>
-      <span class="version-pill">v1.0.0 · Tauri 2</span>
+      <div class="header-right">
+        <select id="selectLang" class="lang-select" aria-label="Language">
+          <option value="auto">🌐 Auto</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <span class="version-pill">v1.1.0</span>
+      </div>
     </div>
 
     <div class="status-grid">
       <div class="status-card">
-        <div class="status-label">本地 3D 收藏架服务</div>
+        <div class="status-label" id="lblServer">本地 3D 收藏架服务</div>
         <div class="status-val">
           <span class="dot ok" id="dotServer"></span>
           <span id="txtServer">127.0.0.1:15173</span>
         </div>
       </div>
       <div class="status-card">
-        <div class="status-label">Steam CEF 导航栏注入</div>
+        <div class="status-label" id="lblCef">Steam CEF 导航栏注入</div>
         <div class="status-val">
           <span class="dot warn" id="dotCef"></span>
-          <span id="txtCef">等待 Steam 调试端口...</span>
+          <span id="txtCef">...</span>
         </div>
       </div>
       <div class="status-card">
-        <div class="status-label">已同步真实游戏库</div>
+        <div class="status-label" id="lblLib">已同步真实游戏库</div>
         <div class="status-val">
           <span class="dot ok" id="dotLib"></span>
-          <span id="txtLib">读取中...</span>
+          <span id="txtLib">...</span>
         </div>
       </div>
       <div class="status-card">
-        <div class="status-label">当前 Steam 账号 UID</div>
+        <div class="status-label" id="lblUid">当前 Steam 账号 UID</div>
         <div class="status-val">
           <span class="dot ok"></span>
           <span id="txtUid">--</span>
@@ -267,11 +298,11 @@
     </div>
 
     <div class="section">
-      <div class="section-title">启动与伴随设置</div>
+      <div class="section-title" id="lblSectionTitle">启动与伴随设置</div>
       <div class="row">
         <div class="row-info">
-          <strong>开机自动静默启动</strong>
-          <span>随 Windows 登录收进系统托盘，自动等待并挂载到 Steam</span>
+          <strong id="lblAutoStart">开机自动静默启动</strong>
+          <span id="lblAutoStartDesc">随 Windows 登录收进系统托盘，自动等待并挂载到 Steam</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkAutoStart" />
@@ -280,8 +311,8 @@
       </div>
       <div class="row">
         <div class="row-info">
-          <strong>启动伴侣时自动拉起 Steam</strong>
-          <span>自动带 -cef-enable-debugging 启动（如已运行则优雅重启）</span>
+          <strong id="lblAutoSteam">启动伴侣时自动拉起 Steam</strong>
+          <span id="lblAutoSteamDesc">自动带 -cef-enable-debugging 启动（如已运行则优雅重启）</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkAutoLaunchSteam" />
@@ -290,8 +321,8 @@
       </div>
       <div class="row">
         <div class="row-info">
-          <strong>启动时自动同步最新 Steam 库</strong>
-          <span>自动读取本地自定义分类、游玩时长与封面缓存</span>
+          <strong id="lblSyncStart">启动时自动同步最新 Steam 库</strong>
+          <span id="lblSyncStartDesc">自动读取本地自定义分类、游玩时长与封面缓存</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkSyncOnStart" />
@@ -300,8 +331,8 @@
       </div>
       <div class="row" style="display: block; padding-top: 10px;">
         <div class="row-info">
-          <strong>Steam 安装目录</strong>
-          <span>自动探测失败时可手动修改，修改后点击下方保存</span>
+          <strong id="lblSteamPath">Steam 安装目录</strong>
+          <span id="lblSteamPathDesc">自动探测失败时可手动修改，修改后点击下方保存</span>
         </div>
         <input type="text" id="inputSteamPath" placeholder="C:\Program Files (x86)\Steam" />
       </div>
@@ -316,14 +347,239 @@
     </div>
 
     <div class="toast" id="toastMsg"></div>
-    <div class="footer-note">关闭本窗口后程序会最小化至右下角系统托盘持续运行</div>
+    <div class="footer-note" id="lblFooter">关闭本窗口后程序会最小化至右下角系统托盘持续运行</div>
 
     <script>
       const invoke = window.__TAURI__?.core?.invoke;
       const $ = (id) => document.getElementById(id);
 
+      const DICT = {
+        'zh-CN': {
+          title: 'Steam 3D 实体光盘收藏室 · 桌面伴侣设置',
+          brandSub: '原生 Steam 桌面伴侣 · 纯离线运行',
+          server: '本地 3D 收藏架服务',
+          cef: 'Steam CEF 导航栏注入',
+          lib: '已同步真实游戏库',
+          uid: '当前 Steam 账号 UID',
+          section: '启动与伴随设置',
+          autoStart: '开机自动静默启动',
+          autoStartDesc: '随 Windows 登录收进系统托盘，自动等待并挂载到 Steam',
+          autoSteam: '启动伴侣时自动拉起 Steam',
+          autoSteamDesc: '自动带 -cef-enable-debugging 启动（如已运行则优雅重启）',
+          syncStart: '启动时自动同步最新 Steam 库',
+          syncStartDesc: '自动读取本地自定义分类、游玩时长与封面缓存',
+          steamPath: 'Steam 安装目录',
+          steamPathDesc: '自动探测失败时可手动修改，修改后点击下方保存',
+          btnLaunch: '▶ 启动 / 重启带 3D 收藏架的 Steam',
+          btnSync: '🔄 立即同步游戏库',
+          btnPatch: '⚡ 为桌面 Steam 快捷方式补调试参数',
+          btnBrowser: '🌐 在浏览器中预览',
+          btnSave: '💾 保存当前设置',
+          footer: '关闭本窗口后程序会最小化至右下角系统托盘持续运行',
+          cefInjected: '已注入「收藏架」按钮',
+          cefWaitingWin: '已连接 8080，等待主窗口...',
+          cefWaitingSteam: '等待 Steam 带调试参数启动',
+          libSummary: (g, c) => `${g} 款 · ${c} 分类`,
+          uidMissing: '未检测到',
+          saved: '✓ 设置已保存并即时生效',
+          launching: '正在启动 / 重启带 -cef-enable-debugging 的 Steam...',
+          syncing: '正在同步本地 Steam 游戏库与自定义分类...',
+          failed: '操作失败: ',
+        },
+        'zh-TW': {
+          title: 'Steam 3D 實體光碟收藏室 · 桌面伴侶設定',
+          brandSub: '原生 Steam 桌面伴侶 · 純離線運作',
+          server: '本機 3D 收藏架服務',
+          cef: 'Steam CEF 導覽列注入',
+          lib: '已同步真實遊戲庫',
+          uid: '目前 Steam 帳號 UID',
+          section: '啟動與伴隨設定',
+          autoStart: '開機自動靜默啟動',
+          autoStartDesc: '隨 Windows 登入縮小至系統匣，自動等待並掛載至 Steam',
+          autoSteam: '啟動伴侶時自動啟動 Steam',
+          autoSteamDesc: '自動以 -cef-enable-debugging 啟動（若已執行則優雅重啟）',
+          syncStart: '啟動時自動同步最新 Steam 庫',
+          syncStartDesc: '自動讀取本機自訂分類、遊玩時數與封面快取',
+          steamPath: 'Steam 安裝目錄',
+          steamPathDesc: '自動偵測失敗時可手動修改，修改後點擊下方儲存',
+          btnLaunch: '▶ 啟動 / 重啟附帶 3D 收藏架的 Steam',
+          btnSync: '🔄 立即同步遊戲庫',
+          btnPatch: '⚡ 為桌面 Steam 捷徑補齊除錯參數',
+          btnBrowser: '🌐 在瀏覽器中預覽',
+          btnSave: '💾 儲存目前設定',
+          footer: '關閉此視窗後程式將縮小至右下角系統匣持續執行',
+          cefInjected: '已注入「收藏架」按鈕',
+          cefWaitingWin: '已連線 8080，等待主視窗...',
+          cefWaitingSteam: '等待 Steam 以除錯參數啟動',
+          libSummary: (g, c) => `${g} 款 · ${c} 分類`,
+          uidMissing: '未偵測到',
+          saved: '✓ 設定已儲存並即時生效',
+          launching: '正在啟動 / 重啟附帶 -cef-enable-debugging 的 Steam...',
+          syncing: '正在同步本機 Steam 遊戲庫與自訂分類...',
+          failed: '操作失敗: ',
+        },
+        en: {
+          title: 'Steam 3D Disc Shelf · Companion Settings',
+          brandSub: 'Native Steam Desktop Companion · 100% Offline',
+          server: 'Local 3D Shelf Server',
+          cef: 'Steam CEF Navbar Injection',
+          lib: 'Synced Local Library',
+          uid: 'Active Steam Account UID',
+          section: 'Startup & Companion Settings',
+          autoStart: 'Launch silently on Windows startup',
+          autoStartDesc: 'Starts minimized in system tray and waits for Steam',
+          autoSteam: 'Auto-launch Steam on companion start',
+          autoSteamDesc: 'Launches with -cef-enable-debugging (restarts gracefully if running)',
+          syncStart: 'Auto-sync Steam library on startup',
+          syncStartDesc: 'Reads local collections, playtime, achievements & cover cache',
+          steamPath: 'Steam Install Directory',
+          steamPathDesc: 'Override manually if auto-detection fails, then click Save',
+          btnLaunch: '▶ Launch / Restart Steam with 3D Shelf',
+          btnSync: '🔄 Sync Library Now',
+          btnPatch: '⚡ Patch Desktop Steam Shortcut',
+          btnBrowser: '🌐 Preview in Browser',
+          btnSave: '💾 Save Settings',
+          footer: 'Closing this window minimizes the companion to the system tray',
+          cefInjected: 'Injected "SHELF" tab',
+          cefWaitingWin: 'Port 8080 ready, waiting for main window...',
+          cefWaitingSteam: 'Waiting for Steam with CEF debug flag',
+          libSummary: (g, c) => `${g} games · ${c} collections`,
+          uidMissing: 'Not detected',
+          saved: '✓ Settings saved & applied',
+          launching: 'Launching / restarting Steam with -cef-enable-debugging...',
+          syncing: 'Syncing local Steam library & collections...',
+          failed: 'Failed: ',
+        },
+        ja: {
+          title: 'Steam 3D Disc Shelf · コンパニオン設定',
+          brandSub: 'ネイティブ Steam コンパニオン · 完全オフライン',
+          server: 'ローカル 3D シェルフサーバー',
+          cef: 'Steam CEF ナビゲーション注入',
+          lib: '同期済みローカルライブラリ',
+          uid: 'Steam アカウント UID',
+          section: '起動とコンパニオン設定',
+          autoStart: 'Windows 起動時に自動起動（トレイ常駐）',
+          autoStartDesc: 'ログイン時にトレイへ常駐し Steam を自動待機します',
+          autoSteam: '起動時に Steam を自動で開く',
+          autoSteamDesc: '-cef-enable-debugging 付きで起動（起動中なら再起動）',
+          syncStart: '起動時に Steam ライブラリを自動同期',
+          syncStartDesc: 'ローカルのコレクション・プレイ時間・カバーを自動読込',
+          steamPath: 'Steam インストール先フォルダ',
+          steamPathDesc: '自動検出できない場合は手動で指定して保存してください',
+          btnLaunch: '▶ 3D シェルフ付きで Steam を起動 / 再起動',
+          btnSync: '🔄 今すぐライブラリ同期',
+          btnPatch: '⚡ Steam ショートカットにデバッグ引数を追加',
+          btnBrowser: '🌐 ブラウザでプレビュー',
+          btnSave: '💾 設定を保存',
+          footer: 'ウィンドウを閉じてもシステムトレイで常駐動作します',
+          cefInjected: '「シェルフ」ボタン注入済み',
+          cefWaitingWin: 'ポート 8080 接続済み・メイン画面待機中...',
+          cefWaitingSteam: 'Steam デバッグ起動待機中',
+          libSummary: (g, c) => `${g} 本 · ${c} コレクション`,
+          uidMissing: '未検出',
+          saved: '✓ 設定を保存しました',
+          launching: '-cef-enable-debugging 付きで Steam を起動中...',
+          syncing: 'ローカル Steam ライブラリを同期中...',
+          failed: '失敗: ',
+        },
+        ko: {
+          title: 'Steam 3D Disc Shelf · 컴패니언 설정',
+          brandSub: '네이티브 Steam 컴패니언 · 100% 오프라인',
+          server: '로컬 3D 선반 서버',
+          cef: 'Steam CEF 상단바 연동',
+          lib: '동기화된 로컬 라이브러리',
+          uid: '현재 Steam 계정 UID',
+          section: '시작 및 컴패니언 설정',
+          autoStart: 'Windows 시작 시 자동 실행',
+          autoStartDesc: '트레이에 조용히 상주하며 Steam을 자동 감지합니다',
+          autoSteam: '컴패니언 실행 시 Steam 자동 시작',
+          autoSteamDesc: '-cef-enable-debugging 옵션으로 실행 (실행 중이면 재시작)',
+          syncStart: '시작 시 Steam 라이브러리 자동 동기화',
+          syncStartDesc: '로컬 컬렉션, 플레이 시간, 도전과제 및 커버 캐시 읽기',
+          steamPath: 'Steam 설치 경로',
+          steamPathDesc: '자동 감지 실패 시 직접 입력 후 저장하세요',
+          btnLaunch: '▶ 3D 선반 포함 Steam 시작 / 재시작',
+          btnSync: '🔄 지금 라이브러리 동기화',
+          btnPatch: '⚡ 바탕화면 Steam 바로가기 디버그 옵션 추가',
+          btnBrowser: '🌐 브라우저에서 미리보기',
+          btnSave: '💾 현재 설정 저장',
+          footer: '창을 닫아도 우측 하단 시스템 트레이에서 계속 실행됩니다',
+          cefInjected: '「선반」 버튼 적용 완료',
+          cefWaitingWin: '8080 포트 연결됨, 메인 창 대기 중...',
+          cefWaitingSteam: '디버그 옵션 Steam 실행 대기 중',
+          libSummary: (g, c) => `${g}개 게임 · ${c}개 컬렉션`,
+          uidMissing: '감지되지 않음',
+          saved: '✓ 설정이 저장되었습니다',
+          launching: '-cef-enable-debugging 옵션으로 Steam 시작 중...',
+          syncing: '로컬 Steam 라이브러리 동기화 중...',
+          failed: '오류: ',
+        },
+      };
+
+      function resolveEffectiveLang(raw) {
+        const val = (raw && raw !== 'auto' ? raw : (navigator.language || 'en')).toLowerCase().replace('_', '-');
+        if (val === 'zh-tw' || val === 'zh-hk' || val === 'zh-hant') return 'zh-TW';
+        if (val.startsWith('zh')) return 'zh-CN';
+        if (val.startsWith('ja')) return 'ja';
+        if (val.startsWith('ko')) return 'ko';
+        return 'en';
+      }
+
+      let currentLangSetting = 'auto';
+      let lastStatus = null;
+
+      function getT() {
+        return DICT[resolveEffectiveLang(currentLangSetting)] || DICT.en;
+      }
+
+      function applyI18n() {
+        const eff = resolveEffectiveLang(currentLangSetting);
+        const t = DICT[eff] || DICT.en;
+        document.documentElement.lang = eff;
+        document.title = t.title;
+        $('lblBrandSub').textContent = t.brandSub;
+        $('lblServer').textContent = t.server;
+        $('lblCef').textContent = t.cef;
+        $('lblLib').textContent = t.lib;
+        $('lblUid').textContent = t.uid;
+        $('lblSectionTitle').textContent = t.section;
+        $('lblAutoStart').textContent = t.autoStart;
+        $('lblAutoStartDesc').textContent = t.autoStartDesc;
+        $('lblAutoSteam').textContent = t.autoSteam;
+        $('lblAutoSteamDesc').textContent = t.autoSteamDesc;
+        $('lblSyncStart').textContent = t.syncStart;
+        $('lblSyncStartDesc').textContent = t.syncStartDesc;
+        $('lblSteamPath').textContent = t.steamPath;
+        $('lblSteamPathDesc').textContent = t.steamPathDesc;
+        $('btnLaunchSteam').textContent = t.btnLaunch;
+        $('btnSyncNow').textContent = t.btnSync;
+        $('btnPatchShortcut').textContent = t.btnPatch;
+        $('btnOpenBrowser').textContent = t.btnBrowser;
+        $('btnSaveSettings').textContent = t.btnSave;
+        $('lblFooter').textContent = t.footer;
+        if (lastStatus) renderStatus(lastStatus);
+      }
+
       function showToast(msg) {
         $('toastMsg').textContent = msg;
+      }
+
+      function renderStatus(st) {
+        const t = getT();
+        $('txtServer').textContent = `127.0.0.1:${st.server_port}`;
+        $('dotServer').className = st.server_running ? 'dot ok' : 'dot warn';
+        if (st.injected) {
+          $('dotCef').className = 'dot ok';
+          $('txtCef').textContent = t.cefInjected;
+        } else if (st.cef_ready) {
+          $('dotCef').className = 'dot warn';
+          $('txtCef').textContent = t.cefWaitingWin;
+        } else {
+          $('dotCef').className = 'dot warn';
+          $('txtCef').textContent = t.cefWaitingSteam;
+        }
+        $('txtLib').textContent = t.libSummary(st.total_games, st.total_collections);
+        $('txtUid').textContent = st.account_uid || t.uidMissing;
       }
 
       async function loadConfig() {
@@ -333,26 +589,17 @@
         $('chkAutoLaunchSteam').checked = !!cfg.auto_launch_steam;
         $('chkSyncOnStart').checked = !!cfg.sync_on_start;
         $('inputSteamPath').value = cfg.steam_path || '';
+        currentLangSetting = cfg.language || 'auto';
+        $('selectLang').value = currentLangSetting;
+        applyI18n();
       }
 
       async function refreshStatus() {
         if (!invoke) return;
         try {
           const st = await invoke('get_status');
-          $('txtServer').textContent = `127.0.0.1:${st.server_port}`;
-          $('dotServer').className = st.server_running ? 'dot ok' : 'dot warn';
-          if (st.injected) {
-            $('dotCef').className = 'dot ok';
-            $('txtCef').textContent = '已注入「收藏架」按钮';
-          } else if (st.cef_ready) {
-            $('dotCef').className = 'dot warn';
-            $('txtCef').textContent = '已连接 8080，等待主窗口...';
-          } else {
-            $('dotCef').className = 'dot warn';
-            $('txtCef').textContent = '等待 Steam 带调试参数启动';
-          }
-          $('txtLib').textContent = `${st.total_games} 款 · ${st.total_collections} 分类`;
-          $('txtUid').textContent = st.account_uid || '未检测到';
+          lastStatus = st;
+          renderStatus(st);
         } catch (e) {
           console.error(e);
         }
@@ -360,6 +607,8 @@
 
       async function saveCurrentConfig() {
         if (!invoke) return;
+        currentLangSetting = $('selectLang').value || 'auto';
+        applyI18n();
         const cfg = {
           steam_path: $('inputSteamPath').value.trim(),
           server_port: 15173,
@@ -367,35 +616,37 @@
           auto_start_with_windows: $('chkAutoStart').checked,
           auto_launch_steam: $('chkAutoLaunchSteam').checked,
           sync_on_start: $('chkSyncOnStart').checked,
+          language: currentLangSetting,
         };
         await invoke('save_config', { config: cfg });
-        showToast('✓ 设置已保存并即时生效');
+        showToast(getT().saved);
       }
 
+      $('selectLang').addEventListener('change', saveCurrentConfig);
       $('btnSaveSettings').addEventListener('click', saveCurrentConfig);
       $('chkAutoStart').addEventListener('change', saveCurrentConfig);
       $('chkAutoLaunchSteam').addEventListener('change', saveCurrentConfig);
       $('chkSyncOnStart').addEventListener('change', saveCurrentConfig);
 
       $('btnLaunchSteam').addEventListener('click', async () => {
-        showToast('正在启动 / 重启带 -cef-enable-debugging 的 Steam...');
+        showToast(getT().launching);
         try {
           const msg = await invoke('launch_steam_with_debug');
           showToast(msg);
           setTimeout(refreshStatus, 2500);
         } catch (e) {
-          showToast('启动失败: ' + e);
+          showToast(getT().failed + e);
         }
       });
 
       $('btnSyncNow').addEventListener('click', async () => {
-        showToast('正在同步本地 Steam 游戏库与自定义分类...');
+        showToast(getT().syncing);
         try {
           const msg = await invoke('sync_library_now');
           showToast(msg);
           refreshStatus();
         } catch (e) {
-          showToast('同步失败: ' + e);
+          showToast(getT().failed + e);
         }
       });
 
@@ -404,7 +655,7 @@
           const msg = await invoke('patch_steam_shortcut');
           showToast(msg);
         } catch (e) {
-          showToast('操作失败: ' + e);
+          showToast(getT().failed + e);
         }
       });
 
@@ -412,6 +663,7 @@
         await invoke('open_in_browser');
       });
 
+      applyI18n();
       loadConfig();
       refreshStatus();
       setInterval(refreshStatus, 2500);

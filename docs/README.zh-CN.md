@@ -1,4 +1,15 @@
 <p align="center">
+  <img src="brand-logo.png" alt="SHELF Logo" width="110" style="border-radius: 22px;" />
+</p>
+
+<h1 align="center">S H E L F</h1>
+
+<p align="center">
+  <strong>STEAM 3D 实体光盘收藏室 (STEAM 3D DISC SHELF)</strong><br/>
+  <em>Your digital games. Your physical collection.</em>
+</p>
+
+<p align="center">
   <a href="../README.md">English</a> ·
   <strong>简体中文</strong> ·
   <a href="README.zh-TW.md">繁體中文</a> ·
@@ -6,8 +17,6 @@
   <a href="README.ko.md">한국어</a> ·
   <a href="README.ru.md">Русский</a>
 </p>
-
-# Steam 3D 实体光盘收藏室 (Steam 3D Disc Shelf)
 
 ![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
 
@@ -25,7 +34,18 @@
 
 ---
 
-## 双模式架构对比（`v1.3.0`）
+## `v1.4.0` 更新亮点
+
+- **全新 SHELF 独立品牌视觉**：升级独立图标与完整字标排版（*Your digital games. Your physical collection.*）。
+- **3D 检视页鼠标滚轮缩放**：支持 `0.65x – 1.9x` 平滑缩放，点击「回正」一键还原。
+- **自定义封面 / 侧脊 / 背面贴图**：在 3D 检视页直接上传本地图片替换单款游戏封面/侧脊/背面，纯离线持久化至 `%APPDATA%\steam-3d-disc-shelf\custom-art\`。
+- **绝版（Delisted）游戏识别与印章**：内置离线经典绝版 Steam 名单并支持手动标记，自动在封面与书脊加盖绯红烫金 `绝版 / OUT OF PRINT` 印章。
+- **游戏收藏统计展板**：纯离线展示总收藏数、总时长、吃灰率（0H）、发行年份柱状图、时长/发行商排行、100% 全成就奖杯墙与可选自定义均价估值。
+- **一键导出 2K / 4K 高清海报 PNG**：离屏 Canvas 原生渲染 `2560×1440 (2K)` 与 `3840×2160 (4K)` 个人收藏墙高清海报。
+
+---
+
+## 双模式架构对比（`v1.3.0+`）
 
 两种模式共享同一套 3D 渲染核心、物理音效、5 书架材质 × 5 房间灯光、多盒型（蓝光 / DVD / CD）与版本皮肤（标准 / 铁盒 / 豪华 / 典藏）：
 

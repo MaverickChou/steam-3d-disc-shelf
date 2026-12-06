@@ -34,7 +34,18 @@ Turn your Steam digital library into a tactile **3D physical Blu-ray / DVD / CD 
 
 ---
 
-## Dual-Mode Architecture (`v1.3.0`)
+## What's New in `v1.4.0`
+
+- **SHELF Brand Identity**: Brand-new standalone **SHELF** icon and wordmark (`Your digital games. Your physical collection.`).
+- **3D Wheel Zoom**: Smooth mouse-wheel zoom (`0.65x – 1.9x`) in the 3D case inspection & opened-case views.
+- **Custom Cover / Spine / Back Art**: Upload local PNG/JPG/WebP artwork per game in the 3D inspection drawer, persisted offline in `%APPDATA%\steam-3d-disc-shelf\custom-art\`.
+- **Offline Delisted (`OUT OF PRINT`) Recognition**: Built-in offline catalog of classic delisted Steam titles plus one-click manual toggle, stamping a crimson-gold `OUT OF PRINT` seal on covers and spines.
+- **Collection Statistics Dashboard**: Offline analytics for total cases, total playtime, backlog rate (`0H`), release year distribution chart, Top Played & Top Publishers, 100% Perfect Trophy Wall, and optional offline custom value estimate.
+- **One-Click 2K / 4K HD Poster Export**: Offscreen Canvas renderer exports crisp `2560×1440 (2K)` and `3840×2160 (4K)` PNG collector wall posters with your current room lighting, shelf material, avatar, and stats.
+
+---
+
+## Dual-Mode Architecture (`v1.3.0+`)
 
 Both modes share the exact same 3D rendering engine, physical sound FX, room materials/lighting, multi-format cases (`Blu-ray / DVD / CD`), edition skins (`Standard / SteelBook / Deluxe / Collector's`), and read-only local library sync:
 

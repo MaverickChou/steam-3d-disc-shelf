@@ -1,4 +1,15 @@
 <p align="center">
+  <img src="brand-logo.png" alt="SHELF Logo" width="110" style="border-radius: 22px;" />
+</p>
+
+<h1 align="center">S H E L F</h1>
+
+<p align="center">
+  <strong>STEAM 3D 實體光碟收藏室 (STEAM 3D DISC SHELF)</strong><br/>
+  <em>Your digital games. Your physical collection.</em>
+</p>
+
+<p align="center">
   <a href="../README.md">English</a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
   <strong>繁體中文</strong> ·
@@ -7,15 +18,21 @@
   <a href="README.ru.md">Русский</a>
 </p>
 
-# Steam 3D 實體光碟收藏室 (Steam 3D Disc Shelf)
-
 ![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
 
 將你的 Steam 數位遊戲庫化為一面**擬真 3D 實體藍光 / DVD / CD 收藏牆**，由純離線 Rust + Tauri 2 桌面伴侶驅動。
 
 > **免責聲明**：本專案為獨立開源作品，**與 Valve Corporation / Steam 無任何官方關聯**。我們無法在所有未來政策變動下承諾絕對不會封鎖帳號。
 
-## 雙模式架構對比（`v1.3.0`）
+## `v1.4.0` 更新亮點
+
+- **全新 SHELF 獨立品牌視覺**：升級專屬圖示與字標排版。
+- **3D 檢視頁滑鼠滾輪縮放**：支援 `0.65x – 1.9x` 平滑縮放。
+- **自訂封面 / 書背 / 背面貼圖**：本機持久化儲存至 `%APPDATA%\steam-3d-disc-shelf\custom-art\`。
+- **絕版（Delisted）遊戲辨識與印章**：內建離線經典絕版名單並支援手動標記 `絕版 / OUT OF PRINT` 印章。
+- **遊戲收藏統計展板 & 一鍵匯出 2K/4K 高畫質海報 PNG**：純離線分析遊玩時數、吃灰率、年份分佈、全成就獎盃牆與可選自訂估值，並支援 2K/4K 海報無損輸出。
+
+## 雙模式架構對比（`v1.3.0+`）
 
 | 特性 | Standalone 獨立模式（預設 · 推薦） | Steam 整合模式（可選） |
 | :--- | :--- | :--- |

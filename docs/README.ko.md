@@ -1,4 +1,15 @@
 <p align="center">
+  <img src="brand-logo.png" alt="SHELF Logo" width="110" style="border-radius: 22px;" />
+</p>
+
+<h1 align="center">S H E L F</h1>
+
+<p align="center">
+  <strong>STEAM 3D DISC SHELF</strong><br/>
+  <em>Your digital games. Your physical collection.</em>
+</p>
+
+<p align="center">
   <a href="../README.md">English</a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="README.zh-TW.md">繁體中文</a> ·
@@ -7,15 +18,21 @@
   <a href="README.ru.md">Русский</a>
 </p>
 
-# Steam 3D Disc Shelf
-
 ![Steam 3D Disc Shelf Demo](screenshots/demo.gif)
 
 Steam 디지털 라이브러리를 **입체 3D 실물 블루레이 / DVD / CD 컬렉션 월**로 구현하는 100% 오프라인 Rust + Tauri 2 데스크톱 앱입니다.
 
 > **면책 조항**: 본 프로젝트는 비공식 오픈소스 프로젝트이며 **Valve Corporation / Steam과 아무런 공식 관련이 없습니다**. 어떠한 경우에도 계정 제재가 절대 발생하지 않는다고 보장할 수 없습니다.
 
-## 듀얼 모드 아키텍처 (`v1.3.0`)
+## `v1.4.0` 새로운 기능
+
+- **새로운 SHELF 브랜드 로고**: 독립 아이콘 및 워드마크 적용.
+- **3D 케이스 마우스 휠 확대/축소**: `0.65x – 1.9x` 부드러운 줌 지원.
+- **사용자 지정 앞면 / 책등 / 뒷면 커버**: `%APPDATA%\steam-3d-disc-shelf\custom-art\`에 오프라인 영구 저장.
+- **절판(Delisted) 게임 인식 및 스탬프**: 오프라인 목록 + 수동 지정으로 `절판 / OUT OF PRINT` 스탬프 표시.
+- **컬렉션 통계 보드 & 2K/4K 포스터 PNG 내보내기**: 플레이 시간, 미플레이율, 출시 연도 분포, 100% 도전과제 트로피 월, 사용자 지정 예상 가치 및 고화질 포스터 내보내기 지원.
+
+## 듀얼 모드 아키텍처 (`v1.3.0+`)
 
 | 항목 | 독립 실행 모드 (기본 · 권장) | Steam 통합 모드 (선택 사항) |
 | :--- | :--- | :--- |

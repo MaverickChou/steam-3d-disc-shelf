@@ -97,4 +97,32 @@ export interface I18nMessages {
   toastCallSteam: string;
   toastClose: string;
   langMenuAria: string;
+  // v1.2.0 Room Studio, SFX, Case Formats & Edition Skins
+  studioBtn: string;
+  studioTitle: string;
+  studioMaterialLabel: string;
+  matWalnut: string;
+  matCherry: string;
+  matOak: string;
+  matGunmetal: string;
+  matAcrylic: string;
+  studioLightLabel: string;
+  lightSteam: string;
+  lightGallery: string;
+  lightDaylight: string;
+  lightCyber: string;
+  lightCinema: string;
+  sfxToggleLabel: string;
+  sfxOn: string;
+  sfxOff: string;
+  caseFormatLabel: string;
+  formatBluray: string;
+  formatDvd: string;
+  formatCd: string;
+  editionSkinLabel: string;
+  editionStandard: string;
+  editionSteelbook: string;
+  editionDeluxe: string;
+  editionCollector: string;
+  appearanceResetAuto: string;
 }

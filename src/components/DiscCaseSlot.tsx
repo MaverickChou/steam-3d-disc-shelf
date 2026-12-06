@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { OriginRect, ShelfViewMode, SteamGame } from '../types/steam';
 import { isPerfectGame } from '../services/steamDataService';
 import { getDisplayTitle, useI18n } from '../i18n';
+import { soundEffects } from '../services/soundEffects';
 import { SteamDiscBox3D } from './SteamDiscBox3D';
 
 interface DiscCaseSlotProps {
@@ -66,6 +67,7 @@ export const DiscCaseSlot: React.FC<DiscCaseSlotProps> = React.memo(
         onMouseEnter={() => {
           setHovered(true);
           setHasPreviewed(true);
+          soundEffects.playSlideOut();
         }}
         onMouseLeave={() => setHovered(false)}
         onClick={(e) => handleTriggerSelect(e.currentTarget)}

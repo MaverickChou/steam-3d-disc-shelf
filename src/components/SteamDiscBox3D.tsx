@@ -9,6 +9,8 @@ import {
 import type { SteamGame } from '../types/steam';
 import { isPerfectGame } from '../services/steamDataService';
 import { getDisplayTitle, getSecondaryTitle, useI18n } from '../i18n';
+import { useCustomization } from '../contexts/CustomizationContext';
+import { resolveCaseAppearance } from '../services/customizationStore';
 import { SteamIcon } from './SteamIcon';
 
 interface LogoBounds {
@@ -106,6 +108,11 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
     onClick,
   }) => {
     const { lang, t } = useI18n();
+    const { caseOverrides } = useCustomization();
+    const { caseFormat, editionSkin } = resolveCaseAppearance(
+      game,
+      caseOverrides,
+    );
     const [failedCoverUrl, setFailedCoverUrl] = useState<string>();
     const [failedHeaderUrl, setFailedHeaderUrl] = useState<string>();
     const [logoWithoutCors, setLogoWithoutCors] = useState<string>();
@@ -172,9 +179,20 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
         ? Math.round((game.achievementsUnlocked / game.achievementsTotal) * 100)
         : 0;
 
+    const editionBadgeText = (() => {
+      if (editionSkin === 'steelbook') return 'STEELBOOK EDITION';
+      if (editionSkin === 'collector') return "COLLECTOR'S EDITION";
+      if (editionSkin === 'deluxe') return 'DELUXE GOLD EDITION';
+      if (caseFormat === 'dvd') return 'PC DVD-ROM';
+      if (caseFormat === 'cd') return 'CD-ROM JEWEL';
+      return game.editionLabel ?? 'BLU-RAY EDITION';
+    })();
+
+    const collectorSerial = String((game.appid % 997) + 1).padStart(3, '0');
+
     return (
       <div
-        className={`hero-case-assembly mode-${mode} ${
+        className={`hero-case-assembly mode-${mode} case-format-${caseFormat} edition-${editionSkin} ${
           isOpened ? 'is-opened' : ''
         } ${className}`}
         style={
@@ -396,12 +414,18 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                 <SteamIcon size={17} />
                 <span>STEAM</span>
               </div>
-              <span className="front-header-edition">
-                {game.editionLabel ?? 'BLU-RAY EDITION'}
-              </span>
+              <span className="front-header-edition">{editionBadgeText}</span>
             </div>
 
             <div className="front-cover-art">
+              {caseFormat === 'cd' && (
+                <div className="cd-jewel-ribbed-strip" aria-hidden="true" />
+              )}
+              {editionSkin === 'collector' && (
+                <div className="collector-serial-badge" aria-hidden="true">
+                  NO. {collectorSerial} / 1000
+                </div>
+              )}
               {sleeveUrl && (
                 <img
                   key={sleeveUrl}

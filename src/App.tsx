@@ -23,9 +23,12 @@ import { VirtualShelfRow } from './components/VirtualShelfRow';
 import { InspectStage } from './components/InspectStage';
 import { LaunchToast } from './components/LaunchToast';
 import { useI18n } from './i18n';
+import { useCustomization } from './contexts/CustomizationContext';
+import { soundEffects } from './services/soundEffects';
 
 export const App: React.FC = () => {
   const { t } = useI18n();
+  const { roomTheme } = useCustomization();
   const [library, setLibrary] = useState<SteamGame[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -133,6 +136,7 @@ export const App: React.FC = () => {
   }, []);
   const handleSelectGame = useCallback(
     (game: SteamGame, originRect: OriginRect) => {
+      soundEffects.playSlideOut();
       setSelectedOriginRect(originRect);
       setSelectedGame(game);
       setStageState('inspect');
@@ -142,16 +146,23 @@ export const App: React.FC = () => {
 
   // 第二次点击盒子：inspect <-> opened（前盖绕左侧合页轴翻开 -135deg）
   const handleToggleOpen = useCallback(() => {
-    setStageState((prev) => (prev === 'inspect' ? 'opened' : 'inspect'));
+    setStageState((prev) => {
+      const next = prev === 'inspect' ? 'opened' : 'inspect';
+      if (next === 'opened') soundEffects.playCaseOpen();
+      else soundEffects.playCaseClose();
+      return next;
+    });
   }, []);
 
   // 仅合上盖子回到 inspect（供放回流程先合盖使用）
   const handleSetInspect = useCallback(() => {
+    soundEffects.playCaseClose();
     setStageState('inspect');
   }, []);
 
   // 飞回原卡槽动画完成后销毁舞台并恢复架上卡槽显示
   const handleCloseStage = useCallback(() => {
+    soundEffects.playSlotThud();
     setSelectedGame(null);
     setSelectedOriginRect(null);
     setStageState('inspect');
@@ -159,6 +170,7 @@ export const App: React.FC = () => {
 
   // 启动游戏反馈（调用预留的 steam://rungameid/{appid} 接口）
   const handleLaunchGame = useCallback((game: SteamGame) => {
+    soundEffects.playDiscSpin();
     const res = steamDataService.launchGame(game);
     setLaunchInfo({ game, protocolUrl: res.protocolUrl });
     if (toastTimerRef.current) {
@@ -246,7 +258,11 @@ export const App: React.FC = () => {
   }, [filteredGames, isRandomizing, pinnedStandGames]);
 
   return (
-    <div className="steam-room-app">
+    <div
+      className="steam-room-app"
+      data-shelf-material={roomTheme.shelfMaterial}
+      data-room-light={roomTheme.roomLight}
+    >
       {/* 环境深海蓝微光背景 */}
       <div className="room-ambient-backdrop" aria-hidden="true" />
 

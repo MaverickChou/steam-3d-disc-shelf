@@ -8,6 +8,12 @@ import type {
 import { SteamIcon } from './SteamIcon';
 import { SteamDiscBox3D } from './SteamDiscBox3D';
 import { getDisplayTitle, useI18n } from '../i18n';
+import { useCustomization } from '../contexts/CustomizationContext';
+import {
+  resolveCaseAppearance,
+  type CaseFormat,
+  type EditionSkin,
+} from '../services/customizationStore';
 
 interface InspectStageProps {
   game: SteamGame | null;
@@ -35,6 +41,8 @@ export const InspectStage: React.FC<InspectStageProps> = ({
   onLaunchGame,
 }) => {
   const { lang, t } = useI18n();
+  const { caseOverrides, updateCaseOverride, resetCaseOverride } =
+    useCustomization();
   const [flightPhase, setFlightPhase] = useState<FlightPhase>('pulling-out');
   const [rotY, setRotY] = useState(85);
   const [rotX, setRotX] = useState(0);
@@ -232,6 +240,21 @@ export const InspectStage: React.FC<InspectStageProps> = ({
   const normRotY = ((rotY % 360) + 360) % 360;
   const isViewingBack = normRotY > 90 && normRotY < 270;
   const displayTitle = getDisplayTitle(game, lang);
+  const { caseFormat, editionSkin } = resolveCaseAppearance(game, caseOverrides);
+  const hasCustomOverride = Boolean(caseOverrides[game.appid]);
+
+  const formatOptions: Array<{ id: CaseFormat; label: string }> = [
+    { id: 'bluray', label: t.formatBluray },
+    { id: 'dvd', label: t.formatDvd },
+    { id: 'cd', label: t.formatCd },
+  ];
+
+  const editionOptions: Array<{ id: EditionSkin; label: string }> = [
+    { id: 'standard', label: t.editionStandard },
+    { id: 'steelbook', label: t.editionSteelbook },
+    { id: 'deluxe', label: t.editionDeluxe },
+    { id: 'collector', label: t.editionCollector },
+  ];
 
   return (
     <div
@@ -356,6 +379,46 @@ export const InspectStage: React.FC<InspectStageProps> = ({
         className={`inspect-bottom-hint ${isAtOrigin ? 'is-fading' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="inspect-appearance-bar">
+          <div className="appearance-pill-group">
+            <span className="appearance-group-tag">{t.caseFormatLabel}</span>
+            {formatOptions.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`appearance-chip ${caseFormat === opt.id ? 'is-active' : ''}`}
+                onClick={() => updateCaseOverride(game.appid, { caseFormat: opt.id })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="appearance-pill-group">
+            <span className="appearance-group-tag">{t.editionSkinLabel}</span>
+            {editionOptions.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`appearance-chip ${editionSkin === opt.id ? 'is-active' : ''}`}
+                onClick={() => updateCaseOverride(game.appid, { editionSkin: opt.id })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          {hasCustomOverride && (
+            <button
+              type="button"
+              className="appearance-chip is-reset"
+              onClick={() => resetCaseOverride(game.appid)}
+            >
+              {t.appearanceResetAuto}
+            </button>
+          )}
+        </div>
+
         {!isOpened ? (
           <span>{t.inspectHintClosed}</span>
         ) : (

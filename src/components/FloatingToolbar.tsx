@@ -11,9 +11,17 @@ import {
   Globe,
   ChevronDown,
   Check,
+  Palette,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import type { QuickFilterTag, ShelfViewMode } from '../types/steam';
 import { LANG_OPTIONS, useI18n } from '../i18n';
+import { useCustomization } from '../contexts/CustomizationContext';
+import type {
+  RoomLightTheme,
+  ShelfMaterialTheme,
+} from '../services/customizationStore';
 import { SteamIcon } from './SteamIcon';
 
 export type ShelfLayoutMode = 'wall' | 'collections';
@@ -56,20 +64,56 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
   onRandomPick,
 }) => {
   const { lang, setLang, t } = useI18n();
+  const {
+    roomTheme,
+    setShelfMaterial,
+    setRoomLight,
+    sfxEnabled,
+    toggleSfx,
+  } = useCustomization();
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const studioRef = useRef<HTMLDivElement | null>(null);
   const hasQuery = searchQuery.trim().length > 0;
 
   useEffect(() => {
-    if (!langMenuOpen) return;
+    if (!langMenuOpen && !studioOpen) return;
     const handleOutside = (e: MouseEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
         setLangMenuOpen(false);
       }
+      if (studioRef.current && !studioRef.current.contains(e.target as Node)) {
+        setStudioOpen(false);
+      }
     };
     window.addEventListener('mousedown', handleOutside);
     return () => window.removeEventListener('mousedown', handleOutside);
-  }, [langMenuOpen]);
+  }, [langMenuOpen, studioOpen]);
+
+  const materialOptions: Array<{
+    id: ShelfMaterialTheme;
+    label: string;
+    swatch: string;
+  }> = [
+    { id: 'walnut', label: t.matWalnut, swatch: '#4a2e1b' },
+    { id: 'cherry', label: t.matCherry, swatch: '#6b281c' },
+    { id: 'oak', label: t.matOak, swatch: '#a88459' },
+    { id: 'gunmetal', label: t.matGunmetal, swatch: '#2b3340' },
+    { id: 'acrylic', label: t.matAcrylic, swatch: 'linear-gradient(135deg,#7dd3fc,#1e3a5f)' },
+  ];
+
+  const lightOptions: Array<{
+    id: RoomLightTheme;
+    label: string;
+    swatch: string;
+  }> = [
+    { id: 'steam', label: t.lightSteam, swatch: '#1a9fff' },
+    { id: 'gallery', label: t.lightGallery, swatch: '#f5b855' },
+    { id: 'daylight', label: t.lightDaylight, swatch: '#e2eefc' },
+    { id: 'cyber', label: t.lightCyber, swatch: 'linear-gradient(135deg,#ec4899,#22d3ee)' },
+    { id: 'cinema', label: t.lightCinema, swatch: '#18202c' },
+  ];
 
   const currentLangOption =
     LANG_OPTIONS.find((opt) => opt.code === lang) ?? LANG_OPTIONS[0];
@@ -127,13 +171,81 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
           )}
         </div>
 
-        {/* 右侧：语言切换胶囊 + 随机抽一盒趣味按钮 */}
+        {/* 右侧：音效开关 + 展厅装潢 + 语言切换胶囊 + 随机抽一盒趣味按钮 */}
         <div className="toolbar-top-actions">
+          <button
+            type="button"
+            className={`icon-pill-btn ${sfxEnabled ? 'is-on' : 'is-muted'}`}
+            onClick={toggleSfx}
+            title={sfxEnabled ? t.sfxOn : t.sfxOff}
+            aria-label={sfxEnabled ? t.sfxOn : t.sfxOff}
+          >
+            {sfxEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          </button>
+
+          <div className="studio-popover-wrap" ref={studioRef}>
+            <button
+              type="button"
+              className={`lang-switcher-btn ${studioOpen ? 'is-open' : ''}`}
+              onClick={() => {
+                setStudioOpen((v) => !v);
+                setLangMenuOpen(false);
+              }}
+              aria-expanded={studioOpen}
+              title={t.studioTitle}
+            >
+              <Palette size={14} />
+              <span>{t.studioBtn}</span>
+              <ChevronDown size={13} className="lang-chevron" />
+            </button>
+
+            {studioOpen && (
+              <div className="studio-dropdown-panel" role="dialog" aria-label={t.studioTitle}>
+                <div className="studio-group">
+                  <div className="studio-group-label">{t.studioMaterialLabel}</div>
+                  <div className="studio-swatch-grid">
+                    {materialOptions.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        className={`studio-swatch-btn ${roomTheme.shelfMaterial === m.id ? 'is-active' : ''}`}
+                        onClick={() => setShelfMaterial(m.id)}
+                      >
+                        <span className="studio-dot" style={{ background: m.swatch }} />
+                        <span>{m.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="studio-group">
+                  <div className="studio-group-label">{t.studioLightLabel}</div>
+                  <div className="studio-swatch-grid">
+                    {lightOptions.map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        className={`studio-swatch-btn ${roomTheme.roomLight === l.id ? 'is-active' : ''}`}
+                        onClick={() => setRoomLight(l.id)}
+                      >
+                        <span className="studio-dot" style={{ background: l.swatch }} />
+                        <span>{l.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
           <div className="lang-switcher" ref={langMenuRef}>
             <button
               type="button"
               className={`lang-switcher-btn ${langMenuOpen ? 'is-open' : ''}`}
-              onClick={() => setLangMenuOpen((v) => !v)}
+              onClick={() => {
+                setLangMenuOpen((v) => !v);
+                setStudioOpen(false);
+              }}
               aria-haspopup="listbox"
               aria-expanded={langMenuOpen}
               aria-label={t.langMenuAria}

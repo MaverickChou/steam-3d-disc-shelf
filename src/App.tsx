@@ -22,6 +22,7 @@ import { AllGamesWall } from './components/AllGamesWall';
 import { VirtualShelfRow } from './components/VirtualShelfRow';
 import { InspectStage } from './components/InspectStage';
 import { LaunchToast } from './components/LaunchToast';
+import { CollectionStatsModal } from './components/CollectionStatsModal';
 import { useI18n } from './i18n';
 import { useCustomization } from './contexts/CustomizationContext';
 import { soundEffects } from './services/soundEffects';
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
   const [layoutMode, setLayoutMode] = useState<ShelfLayoutMode>('wall');
   const [selectedCollection, setSelectedCollection] = useState('');
   const [shelfViewMode, setShelfViewMode] = useState<ShelfViewMode>('spine');
+  const [statsOpen, setStatsOpen] = useState(false);
 
   // 四段式状态机中的活跃特写对象、起始卡槽坐标（FLIP）与阶段
   const [selectedGame, setSelectedGame] = useState<SteamGame | null>(null);
@@ -284,6 +286,7 @@ export const App: React.FC = () => {
         searchMatchCount={matchedIds.size}
         isRandomizing={isRandomizing}
         onRandomPick={handleRandomPick}
+        onOpenStats={() => setStatsOpen(true)}
       />
 
       <main className="room-main-content">
@@ -410,6 +413,13 @@ export const App: React.FC = () => {
         onSetInspect={handleSetInspect}
         onClose={handleCloseStage}
         onLaunchGame={handleLaunchGame}
+      />
+
+      {/* 收藏统计展板 + 2K/4K 高清海报导出 */}
+      <CollectionStatsModal
+        open={statsOpen}
+        games={library}
+        onClose={() => setStatsOpen(false)}
       />
 
       {/* 光驱启动反馈条 */}

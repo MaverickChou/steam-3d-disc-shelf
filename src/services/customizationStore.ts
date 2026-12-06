@@ -1,4 +1,5 @@
 import type { SteamGame } from '../types/steam';
+import { OFFLINE_DELISTED_APPIDS } from '../data/delistedAppIds';
 
 export type ShelfMaterialTheme =
   | 'walnut'
@@ -17,9 +18,19 @@ export type RoomLightTheme =
 export type CaseFormat = 'bluray' | 'dvd' | 'cd';
 export type EditionSkin = 'standard' | 'steelbook' | 'deluxe' | 'collector';
 
+export type CustomArtSlot = 'front' | 'spine' | 'back';
+
+export interface CustomArtUrls {
+  front?: string;
+  spine?: string;
+  back?: string;
+}
+
 export interface GameCaseOverride {
   caseFormat?: CaseFormat;
   editionSkin?: EditionSkin;
+  isDelisted?: boolean;
+  customArt?: CustomArtUrls;
 }
 
 export interface RoomThemeState {
@@ -102,7 +113,12 @@ export function clearCaseOverride(
 export function resolveCaseAppearance(
   game: SteamGame,
   overrides?: Record<number, GameCaseOverride>,
-): { caseFormat: CaseFormat; editionSkin: EditionSkin } {
+): {
+  caseFormat: CaseFormat;
+  editionSkin: EditionSkin;
+  isDelisted: boolean;
+  customArt: CustomArtUrls;
+} {
   const ov = overrides?.[game.appid];
 
   let caseFormat: CaseFormat = 'bluray';
@@ -128,5 +144,15 @@ export function resolveCaseAppearance(
     }
   }
 
-  return { caseFormat, editionSkin };
+  const isDelisted =
+    typeof ov?.isDelisted === 'boolean'
+      ? ov.isDelisted
+      : OFFLINE_DELISTED_APPIDS.has(game.appid);
+
+  return {
+    caseFormat,
+    editionSkin,
+    isDelisted,
+    customArt: ov?.customArt ?? {},
+  };
 }

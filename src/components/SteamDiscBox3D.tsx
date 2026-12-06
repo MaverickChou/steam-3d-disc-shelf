@@ -109,10 +109,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
   }) => {
     const { lang, t } = useI18n();
     const { caseOverrides } = useCustomization();
-    const { caseFormat, editionSkin } = resolveCaseAppearance(
-      game,
-      caseOverrides,
-    );
+    const { caseFormat, editionSkin, isDelisted, customArt } =
+      resolveCaseAppearance(game, caseOverrides);
     const [failedCoverUrl, setFailedCoverUrl] = useState<string>();
     const [failedHeaderUrl, setFailedHeaderUrl] = useState<string>();
     const [logoWithoutCors, setLogoWithoutCors] = useState<string>();
@@ -256,6 +254,15 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
 
               {/* 背面封底（360° 旋转可见） */}
               <div className="hero-back-cover">
+                {customArt.back ? (
+                  <img
+                    src={customArt.back}
+                    alt={`${title} Back`}
+                    className="custom-back-art-img"
+                    draggable={false}
+                  />
+                ) : (
+                  <>
                 <div className="back-cover-banner">
                   <div className="back-banner-left">
                     <SteamIcon size={15} />
@@ -313,6 +320,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                     </div>
                   </div>
                 </div>
+                  </>
+                )}
                 <div className="case-plastic-sheen" />
               </div>
             </>
@@ -325,6 +334,15 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
               <SteamIcon size={28} />
             </div>
             <div className="hero-spine-visual">
+              {customArt.spine ? (
+                <img
+                  src={customArt.spine}
+                  alt=""
+                  draggable={false}
+                  className="custom-spine-art-img"
+                />
+              ) : (
+                <>
               {sleeveUrl && (
                 <img
                   key={sleeveUrl}
@@ -367,7 +385,12 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
               >
                 {spineTitle}
               </span>
+                </>
+              )}
               <div className="hero-spine-imprint">
+                {isDelisted && (
+                  <span className="spine-delisted-pip" title={t.delistedStamp} />
+                )}
                 {perfect && <Trophy size={13} />}
                 {publisher && publisher.length <= 12 && (
                   <span>{publisher}</span>
@@ -421,11 +444,25 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
               {caseFormat === 'cd' && (
                 <div className="cd-jewel-ribbed-strip" aria-hidden="true" />
               )}
+              {isDelisted && (
+                <div className="delisted-cover-stamp" aria-label={t.delistedStamp}>
+                  <span>{t.delistedStamp}</span>
+                </div>
+              )}
               {editionSkin === 'collector' && (
                 <div className="collector-serial-badge" aria-hidden="true">
                   NO. {collectorSerial} / 1000
                 </div>
               )}
+              {customArt.front ? (
+                <img
+                  src={customArt.front}
+                  alt={title}
+                  draggable={false}
+                  className="custom-front-art-img"
+                />
+              ) : (
+                <>
               {sleeveUrl && (
                 <img
                   key={sleeveUrl}
@@ -443,6 +480,8 @@ export const SteamDiscBox3D: React.FC<SteamDiscBox3DProps> = React.memo(
                 <div className={`front-cover-fallback ${sleeveUrl ? 'has-sleeve-art' : ''}`}>
                   <span>{title}</span>
                 </div>
+              )}
+                </>
               )}
               {game.assets.developerLogoUrl && (
                 <img

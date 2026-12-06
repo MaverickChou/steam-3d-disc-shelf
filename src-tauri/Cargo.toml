@@ -1,6 +1,6 @@
 [package]
 name = "steam-3d-disc-shelf"
-version = "1.3.0"
+version = "1.4.0"
 description = "Steam 3D Disc Shelf — Native Steam Desktop Companion"
 authors = ["MaverickChou"]
 license = "MIT"

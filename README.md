@@ -1,4 +1,15 @@
 <p align="center">
+  <img src="docs/brand-logo.png" alt="SHELF Logo" width="110" style="border-radius: 22px;" />
+</p>
+
+<h1 align="center">S H E L F</h1>
+
+<p align="center">
+  <strong>STEAM 3D DISC SHELF</strong><br/>
+  <em>Your digital games. Your physical collection.</em>
+</p>
+
+<p align="center">
   <strong>English</strong> ·
   <a href="docs/README.zh-CN.md">简体中文</a> ·
   <a href="docs/README.zh-TW.md">繁體中文</a> ·
@@ -6,8 +17,6 @@
   <a href="docs/README.ko.md">한국어</a> ·
   <a href="docs/README.ru.md">Русский</a>
 </p>
-
-# Steam 3D Disc Shelf
 
 ![Steam 3D Disc Shelf Demo](docs/screenshots/demo.gif)
 

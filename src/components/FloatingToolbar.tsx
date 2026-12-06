@@ -15,6 +15,7 @@ import {
   Volume2,
   VolumeX,
   Settings,
+  BarChart3,
 } from 'lucide-react';
 import type { QuickFilterTag, ShelfViewMode } from '../types/steam';
 import { LANG_OPTIONS, useI18n } from '../i18n';
@@ -23,7 +24,6 @@ import type {
   RoomLightTheme,
   ShelfMaterialTheme,
 } from '../services/customizationStore';
-import { SteamIcon } from './SteamIcon';
 
 export type ShelfLayoutMode = 'wall' | 'collections';
 
@@ -44,6 +44,7 @@ interface FloatingToolbarProps {
   searchMatchCount: number;
   isRandomizing: boolean;
   onRandomPick: () => void;
+  onOpenStats: () => void;
 }
 
 export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
@@ -63,6 +64,7 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
   searchMatchCount,
   isRandomizing,
   onRandomPick,
+  onOpenStats,
 }) => {
   const { lang, setLang, t } = useI18n();
   const {
@@ -130,16 +132,20 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
   return (
     <header className="floating-toolbar">
       <div className="toolbar-inner">
-        {/* 左侧品牌标识 */}
+        {/* 左侧完整 SHELF 品牌标识 */}
         <div className="toolbar-brand">
           <div className="brand-logo-orb">
-            <SteamIcon size={20} />
+            <img
+              src="/logo-icon.png"
+              alt="SHELF"
+              className="brand-logo-img"
+              draggable={false}
+            />
           </div>
           <div className="brand-text">
-            <h1>STEAM 3D DISC SHELF</h1>
+            <h1 className="brand-wordmark">S H E L F</h1>
             <span className="brand-stats">
-              {t.brandPrefix}
-              <strong>{filteredCount}</strong> / {totalCount} {t.brandUnit}
+              STEAM 3D DISC SHELF · <strong>{filteredCount}</strong> / {totalCount} {t.brandUnit}
             </span>
           </div>
         </div>
@@ -194,6 +200,16 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = ({
             aria-label={sfxEnabled ? t.sfxOn : t.sfxOff}
           >
             {sfxEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          </button>
+
+          <button
+            type="button"
+            className="lang-switcher-btn"
+            onClick={onOpenStats}
+            title={t.statsTitle}
+          >
+            <BarChart3 size={14} />
+            <span>{t.statsBtn}</span>
           </button>
 
           <div className="studio-popover-wrap" ref={studioRef}>

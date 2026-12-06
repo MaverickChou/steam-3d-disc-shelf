@@ -109,7 +109,7 @@ pub fn spawn_local_http_server(
             }
         };
 
-        for request in server.incoming_requests() {
+        for mut request in server.incoming_requests() {
             let raw_url = request.url().to_string();
             let clean = raw_url.split('?').next().unwrap_or("/");
             let req_origin = request
@@ -138,7 +138,7 @@ pub fn spawn_local_http_server(
                     .with_status_code(204)
                     .with_header(cors)
                     .with_header(
-                        Header::from_bytes("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+                        Header::from_bytes("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
                             .unwrap(),
                     );
                 let _ = request.respond(resp);
@@ -150,6 +150,88 @@ pub fn spawn_local_http_server(
                     Response::from_string(r#"{"ok":false,"error":"forbidden_origin"}"#)
                         .with_status_code(403),
                 );
+                continue;
+            }
+
+            if let Some(rest) = clean.strip_prefix("/__custom_art__/") {
+                let parts: Vec<&str> = rest.split('/').collect();
+                let valid = parts.len() == 2
+                    && !parts[0].is_empty()
+                    && parts[0].len() <= 12
+                    && parts[0].chars().all(|c| c.is_ascii_digit())
+                    && matches!(parts[1], "front" | "spine" | "back");
+                if !valid {
+                    let _ = request.respond(
+                        Response::from_string(r#"{"ok":false,"error":"invalid_slot"}"#)
+                            .with_status_code(400)
+                            .with_header(cors),
+                    );
+                    continue;
+                }
+                let custom_dir = config_path
+                    .parent()
+                    .unwrap_or_else(|| Path::new("."))
+                    .join("custom-art")
+                    .join(parts[0]);
+                let file_path = custom_dir.join(format!("{}.img", parts[1]));
+
+                match request.method() {
+                    Method::Get => {
+                        if let Ok(file) = fs::File::open(&file_path) {
+                            let resp = Response::from_file(file)
+                                .with_header(cors)
+                                .with_header(Header::from_bytes("Content-Type", "image/png").unwrap())
+                                .with_header(Header::from_bytes("Cache-Control", "no-cache").unwrap());
+                            let _ = request.respond(resp);
+                        } else {
+                            let _ = request.respond(
+                                Response::from_string("Not Found")
+                                    .with_status_code(404)
+                                    .with_header(cors),
+                            );
+                        }
+                    }
+                    Method::Post => {
+                        let mut bytes: Vec<u8> = Vec::new();
+                        let reader = request.as_reader();
+                        let mut limited = std::io::Read::take(reader, 10 * 1024 * 1024);
+                        if std::io::Read::read_to_end(&mut limited, &mut bytes).is_ok() && !bytes.is_empty() {
+                            let _ = fs::create_dir_all(&custom_dir);
+                            if fs::write(&file_path, &bytes).is_ok() {
+                                let resp = Response::from_string(r#"{"ok":true}"#)
+                                    .with_header(cors)
+                                    .with_header(
+                                        Header::from_bytes("Content-Type", "application/json; charset=utf-8")
+                                            .unwrap(),
+                                    );
+                                let _ = request.respond(resp);
+                                continue;
+                            }
+                        }
+                        let _ = request.respond(
+                            Response::from_string(r#"{"ok":false,"error":"write_failed"}"#)
+                                .with_status_code(500)
+                                .with_header(cors),
+                        );
+                    }
+                    Method::Delete => {
+                        let _ = fs::remove_file(&file_path);
+                        let resp = Response::from_string(r#"{"ok":true}"#)
+                            .with_header(cors)
+                            .with_header(
+                                Header::from_bytes("Content-Type", "application/json; charset=utf-8")
+                                    .unwrap(),
+                            );
+                        let _ = request.respond(resp);
+                    }
+                    _ => {
+                        let _ = request.respond(
+                            Response::from_string("Method Not Allowed")
+                                .with_status_code(405)
+                                .with_header(cors),
+                        );
+                    }
+                }
                 continue;
             }
 

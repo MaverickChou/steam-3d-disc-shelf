@@ -126,4 +126,31 @@ export interface I18nMessages {
   editionCollector: string;
   appearanceResetAuto: string;
   openSettingsTitle: string;
+  // v1.4.0 Custom Art, Delisted Badge, Collection Stats & 2K/4K Poster Export
+  customArtBtn: string;
+  customArtFront: string;
+  customArtSpine: string;
+  customArtBack: string;
+  customArtClear: string;
+  delistedStamp: string;
+  delistedToggle: string;
+  statsBtn: string;
+  statsTitle: string;
+  statsTotalGames: string;
+  statsTotalHours: string;
+  statsBacklogRate: string;
+  statsPerfectGames: string;
+  statsDelistedCount: string;
+  statsEstimatedValue: string;
+  statsAvgPriceLabel: string;
+  statsValueNote: string;
+  statsYearDist: string;
+  statsTopPlayed: string;
+  statsTopPublishers: string;
+  statsTrophyWall: string;
+  statsNoPerfect: string;
+  exportPosterBtn: string;
+  exportPoster2k: string;
+  exportPoster4k: string;
+  exportingPoster: string;
 }

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCcw, BookOpen, X } from 'lucide-react';
+import { RotateCcw, BookOpen, X, ImagePlus, Tag } from 'lucide-react';
 import type {
   CaseInteractionState,
   OriginRect,
@@ -12,6 +12,7 @@ import { useCustomization } from '../contexts/CustomizationContext';
 import {
   resolveCaseAppearance,
   type CaseFormat,
+  type CustomArtSlot,
   type EditionSkin,
 } from '../services/customizationStore';
 
@@ -41,14 +42,24 @@ export const InspectStage: React.FC<InspectStageProps> = ({
   onLaunchGame,
 }) => {
   const { lang, t } = useI18n();
-  const { caseOverrides, updateCaseOverride, resetCaseOverride } =
-    useCustomization();
+  const {
+    caseOverrides,
+    updateCaseOverride,
+    setCustomArt,
+    clearCustomArt,
+    resetCaseOverride,
+  } = useCustomization();
   const [flightPhase, setFlightPhase] = useState<FlightPhase>('pulling-out');
   const [rotY, setRotY] = useState(85);
   const [rotX, setRotX] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const [isZooming, setIsZooming] = useState(false);
+  const [artDrawerOpen, setArtDrawerOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [discSpinningFast, setDiscSpinningFast] = useState(false);
 
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const zoomTimerRef = useRef<number | null>(null);
   const timersRef = useRef<number[]>([]);
   const rafIdsRef = useRef<number[]>([]);
   const isPuttingBackRef = useRef(false);
@@ -99,6 +110,8 @@ export const InspectStage: React.FC<InspectStageProps> = ({
     setFlightPhase('pulling-out');
     setRotY(90);
     setRotX(0);
+    setZoom(1);
+    setIsZooming(false);
 
     const raf1 = window.requestAnimationFrame(() => {
       const raf2 = window.requestAnimationFrame(() => {
@@ -159,6 +172,32 @@ export const InspectStage: React.FC<InspectStageProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [game, handlePutBack]);
+
+  // 鼠标滚轮平滑缩放（非 passive 监听以阻止底层书墙跟随滚动）
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!game || !el) return;
+    const handleWheel = (e: WheelEvent) => {
+      if (flightPhase !== 'idle') return;
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = -e.deltaY * 0.0012;
+      setIsZooming(true);
+      setZoom((prev) => {
+        const next = prev + delta;
+        return Math.max(0.65, Math.min(1.9, Number(next.toFixed(3))));
+      });
+      if (zoomTimerRef.current) window.clearTimeout(zoomTimerRef.current);
+      zoomTimerRef.current = window.setTimeout(() => {
+        setIsZooming(false);
+      }, 200);
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', handleWheel);
+      if (zoomTimerRef.current) window.clearTimeout(zoomTimerRef.current);
+    };
+  }, [game, flightPhase]);
 
   if (!game) return null;
 
@@ -240,8 +279,15 @@ export const InspectStage: React.FC<InspectStageProps> = ({
   const normRotY = ((rotY % 360) + 360) % 360;
   const isViewingBack = normRotY > 90 && normRotY < 270;
   const displayTitle = getDisplayTitle(game, lang);
-  const { caseFormat, editionSkin } = resolveCaseAppearance(game, caseOverrides);
+  const { caseFormat, editionSkin, isDelisted, customArt } =
+    resolveCaseAppearance(game, caseOverrides);
   const hasCustomOverride = Boolean(caseOverrides[game.appid]);
+
+  const artSlots: Array<{ id: CustomArtSlot; label: string; hasArt: boolean }> = [
+    { id: 'front', label: t.customArtFront, hasArt: Boolean(customArt.front) },
+    { id: 'spine', label: t.customArtSpine, hasArt: Boolean(customArt.spine) },
+    { id: 'back', label: t.customArtBack, hasArt: Boolean(customArt.back) },
+  ];
 
   const formatOptions: Array<{ id: CaseFormat; label: string }> = [
     { id: 'bluray', label: t.formatBluray },
@@ -298,6 +344,7 @@ export const InspectStage: React.FC<InspectStageProps> = ({
                 onClick={() => {
                   setRotY(0);
                   setRotX(2);
+                  setZoom(1);
                 }}
                 title={t.inspectResetTitle}
               >
@@ -335,6 +382,7 @@ export const InspectStage: React.FC<InspectStageProps> = ({
       </div>
 
       <div
+        ref={viewportRef}
         className={`inspect-stage-viewport ${isDragging ? 'is-dragging' : ''}`}
         onPointerDown={handleViewportPointerDown}
         onPointerMove={handleViewportPointerMove}
@@ -342,12 +390,13 @@ export const InspectStage: React.FC<InspectStageProps> = ({
         onPointerCancel={handleViewportPointerUp}
       >
         <div
-          className={`hero-flight-rig phase-${flightPhase}`}
+          className={`hero-flight-rig phase-${flightPhase} ${isZooming ? 'is-zooming' : ''}`}
           style={
             {
               '--flight-dx': `${flightVector.dx}px`,
               '--flight-dy': `${flightVector.dy}px`,
               '--flight-scale': flightVector.scale,
+              '--inspect-zoom': zoom,
             } as React.CSSProperties
           }
         >
@@ -379,6 +428,38 @@ export const InspectStage: React.FC<InspectStageProps> = ({
         className={`inspect-bottom-hint ${isAtOrigin ? 'is-fading' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
+        {artDrawerOpen && (
+          <div className="custom-art-drawer">
+            {artSlots.map((slot) => (
+              <div key={slot.id} className="custom-art-slot-item">
+                <label className="custom-art-upload-btn">
+                  <ImagePlus size={13} />
+                  <span>{slot.label}</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void setCustomArt(game.appid, slot.id, file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {slot.hasArt && (
+                  <button
+                    type="button"
+                    className="custom-art-clear-btn"
+                    onClick={() => void clearCustomArt(game.appid, slot.id)}
+                  >
+                    {t.customArtClear}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="inspect-appearance-bar">
           <div className="appearance-pill-group">
             <span className="appearance-group-tag">{t.caseFormatLabel}</span>
@@ -407,6 +488,24 @@ export const InspectStage: React.FC<InspectStageProps> = ({
               </button>
             ))}
           </div>
+
+          <button
+            type="button"
+            className={`appearance-chip ${isDelisted ? 'is-delisted-active' : ''}`}
+            onClick={() => updateCaseOverride(game.appid, { isDelisted: !isDelisted })}
+          >
+            <Tag size={11} style={{ marginRight: 3, verticalAlign: '-1px' }} />
+            {t.delistedToggle}
+          </button>
+
+          <button
+            type="button"
+            className={`appearance-chip ${artDrawerOpen ? 'is-active' : ''}`}
+            onClick={() => setArtDrawerOpen((v) => !v)}
+          >
+            <ImagePlus size={11} style={{ marginRight: 3, verticalAlign: '-1px' }} />
+            {t.customArtBtn}
+          </button>
 
           {hasCustomOverride && (
             <button

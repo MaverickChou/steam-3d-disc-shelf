@@ -1,0 +1,13 @@
+{
+  "steamId": "76561198946118769",
+  "steamName": "MaverickTraveller",
+  "steamLevel": 42,
+  "maxSpines": 132,
+  "maxFronts": 4,
+  "spineAtlasCols": 32,
+  "spineAtlasRows": 5,
+  "spineCellWidth": 64,
+  "spineCellHeight": 384,
+  "frontCellWidth": 384,
+  "frontCellHeight": 512
+}

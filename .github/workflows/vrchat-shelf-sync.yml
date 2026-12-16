@@ -1,0 +1,39 @@
+name: Sync Steam Shelf to VRChat (gh-pages)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly automatic sync (Sundays 04:00 UTC)
+    - cron: '0 4 * * 0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pillow & NumPy
+        run: pip install pillow numpy
+
+      - name: Generate SSTP1 BC1 Texture Pack + Steam Metadata
+        env:
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+        run: python vrchat-sync/generate_sstp.py dist-gh-pages/vrchat/shelf_pack_bc1.sstp.txt
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist-gh-pages
+          keep_files: true
+          commit_message: 'chore(vrchat): auto-update shelf_pack_bc1.sstp.txt'

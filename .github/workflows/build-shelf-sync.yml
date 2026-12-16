@@ -1,0 +1,29 @@
+name: Build Shelf Sync (Windows)
+
+on:
+  push:
+    branches: [feat/shelf-sync-app]
+    paths:
+      - 'shelf-sync/**'
+      - '.github/workflows/build-shelf-sync.yml'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Shelf Sync.exe (Release)
+        working-directory: shelf-sync
+        run: cargo build --release
+
+      - name: Upload Shelf Sync.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shelf-Sync-Windows
+          path: shelf-sync/target/release/Shelf Sync.exe

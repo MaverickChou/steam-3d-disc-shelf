@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shelf Sync — Steam to VRChat Library Packer</title>
+<style>
+  :root {
+    --bg: #0c131d;
+    --panel: #131f2e;
+    --panel2: #0f1824;
+    --border: #23374d;
+    --accent: #2f8df5;
+    --accent2: #48b8ff;
+    --ok: #26b87c;
+    --warn: #e6a23c;
+    --text: #e6f0fa;
+    --muted: #8aa4bf;
+  }
+  * { box-sizing: border-box; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  body {
+    margin: 0; padding: 20px; background: radial-gradient(circle at top right, #16283d, var(--bg) 60%);
+    color: var(--text); min-height: 100vh;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 22px; color: var(--accent2); letter-spacing: 0.5px; }
+  .brand p  { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .lang-bar button {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 6px; cursor: pointer; margin-left: 6px; font-size: 12px;
+  }
+  .lang-bar button.active { background: var(--accent); color: #fff; border-color: var(--accent2); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 15px; color: var(--accent2); display: flex; align-items: center; gap: 8px; }
+  .step-num {
+    display: inline-flex; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 12px; align-items: center; justify-content: center;
+  }
+  .row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  label { font-size: 13px; color: var(--muted); min-width: 110px; }
+  input, select {
+    flex: 1; background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 10px; font-size: 13px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent2); }
+  button.primary {
+    background: linear-gradient(135deg, #1f76db, #2f96ff); color: #fff; border: none;
+    padding: 9px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 13px;
+  }
+  button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.secondary {
+    background: #1c2c40; color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 7px; cursor: pointer; font-size: 13px;
+  }
+  button.success {
+    background: linear-gradient(135deg, #1b8c5c, #26b87c); color: #fff; border: none;
+    padding: 9px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 13px;
+  }
+  .notice {
+    background: rgba(230, 162, 60, 0.10); border: 1px solid rgba(230, 162, 60, 0.45);
+    border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #f6d598; line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .log {
+    background: #080d14; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-family: Consolas, monospace; font-size: 12px;
+    color: #b7d7f7; min-height: 58px; white-space: pre-wrap; word-break: break-all;
+  }
+  .url-box {
+    display: flex; gap: 8px; margin-top: 8px;
+  }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); cursor: pointer; }
+  .chk input { flex: 0; width: auto; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <h1>Shelf Sync</h1>
+      <p id="subtitle">本地 Steam 游戏库扫描 · SSTP1 BC1 纹理打包 · GitHub Pages 一键发布工具</p>
+    </div>
+    <div class="lang-bar">
+      <button id="btnZh" class="active" onclick="setLang('zh')">中文</button>
+      <button id="btnEn" onclick="setLang('en')">EN</button>
+      <button id="btnJa" onclick="setLang('ja')">日本語</button>
+    </div>
+  </div>
+
+  <!-- Step 1: Steam Detection -->
+  <div class="card">
+    <h2><span class="step-num">1</span><span id="h1">自动识别本机 Steam 与用户</span></h2>
+    <div class="row">
+      <label id="lblSteamPath">Steam 目录</label>
+      <input id="steamPath" placeholder="C:\Program Files (x86)\Steam" />
+      <button class="secondary" id="btnScan" onclick="scanSteam()">重新扫描</button>
+    </div>
+    <div class="row">
+      <label id="lblUser">选择 Steam 用户</label>
+      <select id="userSelect" onchange="onUserChange()"></select>
+      <label id="lblLevel" style="min-width:70px;">Steam 等级</label>
+      <input id="steamLevel" type="number" value="1" min="0" max="5000" style="max-width:95px;" />
+    </div>
+    <div style="font-size:12px;color:var(--muted);" id="scanSummary">正在检测本机 Steam...</div>
+  </div>
+
+  <!-- Step 2: Pack SSTP -->
+  <div class="card">
+    <h2><span class="step-num">2</span><span id="h2">生成 SSTP1 数据包</span></h2>
+    <div class="row">
+      <label id="lblMaxGames">导出游戏上限</label>
+      <select id="maxGames">
+        <option value="136">136 款 (轻量快速 · ~3 MiB)</option>
+        <option value="500">500 款 (均衡推荐)</option>
+        <option value="1268" selected>1,268 款 (4 组书架满载)</option>
+      </select>
+      <label class="chk" style="min-width:auto;">
+        <input type="checkbox" id="fetchMeta" checked />
+        <span id="lblFetchMeta">联网拉取前 20 款 Steam 商店名称与简介</span>
+      </label>
+    </div>
+    <div class="row">
+      <button class="primary" id="btnPack" onclick="generatePack()">生成 SSTP 数据包</button>
+      <button class="secondary" id="btnOpenFolder" onclick="openOutFolder()">打开输出目录</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Publish to GitHub Pages -->
+  <div class="card">
+    <h2><span class="step-num">3</span><span id="h3">发布至 GitHub Pages 并复制 VRChat 链接</span></h2>
+    <div class="notice" id="privacyNotice">
+      <strong>隐私与覆盖率说明：</strong><br/>
+      • 本工具仅读取本机 Steam 缓存（无需登录 Steam、无需 Steam API Key），未安装或未在本地缓存封面的游戏可能不会包含在内。<br/>
+      • <strong>重要提醒：</strong>Steam 个人资料设为私密 ≠ 导出数据私密。一旦发布到 GitHub Pages，您导出的游戏列表、封面图集及您填写的昵称/ID 将通过 <code>*.github.io</code> 公开访问。<br/>
+      • 需要您自己的 GitHub 账号托管静态文件；GitHub Pages 首次部署通常需要数分钟生效。VRChat 端使用官方 Persistence 持久保存链接。
+    </div>
+    <div class="row">
+      <label class="chk" style="min-width:auto;">
+        <input type="checkbox" id="agreePrivacy" />
+        <span id="lblAgree">我已了解导出的数据将通过 GitHub Pages 公开访问，并确认发布</span>
+      </label>
+    </div>
+    <div class="row">
+      <label id="lblRepo">数据仓库名</label>
+      <input id="repoName" value="shelf-sync-data" style="max-width:210px;" />
+      <label id="lblToken" style="min-width:105px;">GitHub Token</label>
+      <input id="ghToken" type="password" placeholder="ghp_... (public_repo 权限，仅直连 GitHub API)" />
+      <button class="success" id="btnPublish" onclick="publishPages()">发布到 GitHub Pages</button>
+    </div>
+    <div class="url-box">
+      <input id="resultUrl" readonly placeholder="发布成功后此处将生成您的 VRChat 专属链接..." />
+      <button class="primary" id="btnCopy" onclick="copyUrl()">复制专属链接</button>
+    </div>
+  </div>
+
+  <div class="log" id="logBox">Ready.</div>
+
+<script>
+const invoke = window.__TAURI__.core.invoke;
+let detectedUsers = [];
+let lastOutputPath = "";
+let curLang = "zh";
+
+const I18N = {
+  zh: {
+    subtitle: "本地 Steam 游戏库扫描 · SSTP1 BC1 纹理打包 · GitHub Pages 一键发布工具",
+    h1: "自动识别本机 Steam 与用户",
+    lblSteamPath: "Steam 目录", btnScan: "重新扫描", lblUser: "选择 Steam 用户", lblLevel: "Steam 等级",
+    h2: "生成 SSTP1 数据包", lblMaxGames: "导出游戏上限", lblFetchMeta: "联网拉取前 20 款 Steam 商店名称与简介",
+    btnPack: "生成 SSTP 数据包", btnOpenFolder: "打开输出目录",
+    h3: "发布至 GitHub Pages 并复制 VRChat 链接",
+    lblAgree: "我已了解导出的数据将通过 GitHub Pages 公开访问，并确认发布",
+    lblRepo: "数据仓库名", lblToken: "GitHub Token", btnPublish: "发布到 GitHub Pages", btnCopy: "复制专属链接",
+    privacy: "<strong>隐私与覆盖率说明：</strong><br/>• 本工具仅读取本机 Steam 缓存（无需登录 Steam、无需 Steam API Key），未安装或未在本地缓存封面的游戏可能不会包含在内。<br/>• <strong>重要提醒：</strong>Steam 个人资料设为私密 ≠ 导出数据私密。一旦发布到 GitHub Pages，您导出的游戏列表、封面图集及您填写的昵称/ID 将通过 <code>*.github.io</code> 公开访问。<br/>• 需要您自己的 GitHub 账号托管静态文件；GitHub Pages 部署通常需要数分钟生效。VRChat 端使用官方 Persistence 持久保存链接。"
+  },
+  en: {
+    subtitle: "Local Steam Library Scanner · SSTP1 BC1 Texture Packer · GitHub Pages Publisher",
+    h1: "Detect Local Steam & Select Account",
+    lblSteamPath: "Steam Folder", btnScan: "Rescan", lblUser: "Steam Account", lblLevel: "Steam Level",
+    h2: "Generate SSTP1 Texture Pack", lblMaxGames: "Max Games", lblFetchMeta: "Fetch Steam Store titles & synopses for top 20 showcase games",
+    btnPack: "Generate SSTP Pack", btnOpenFolder: "Open Output Folder",
+    h3: "Publish to GitHub Pages & Copy VRChat URL",
+    lblAgree: "I understand that files published to GitHub Pages are publicly accessible",
+    lblRepo: "Data Repo", lblToken: "GitHub Token", btnPublish: "Publish to GitHub Pages", btnCopy: "Copy VRChat URL",
+    privacy: "<strong>Privacy & Coverage Notice:</strong><br/>• Reads local Steam library cache only (no Steam login or Steam API Key needed). Uninstalled or uncached games may not appear.<br/>• <strong>Important:</strong> A private Steam profile does NOT make exported GitHub Pages data private. Published SSTP files (game list, cover art, display name/ID) are publicly readable at <code>*.github.io</code>.<br/>• Requires your own GitHub account for static hosting. GitHub Pages deployment typically takes a few minutes. VRChat Persistence stores your URL persistently."
+  },
+  ja: {
+    subtitle: "ローカル Steam ライブラリ解析 · SSTP1 BC1 圧縮 · GitHub Pages 公開ツール",
+    h1: "ローカル Steam 検出とユーザー選択",
+    lblSteamPath: "Steam フォルダ", btnScan: "再スキャン", lblUser: "Steam ユーザー", lblLevel: "Steam レベル",
+    h2: "SSTP1 データパック生成", lblMaxGames: "最大ゲーム数", lblFetchMeta: "上位20作品の Steam ストア情報を取得",
+    btnPack: "SSTP パックを生成", btnOpenFolder: "出力フォルダを開く",
+    h3: "GitHub Pages に公開して VRChat URL をコピー",
+    lblAgree: "GitHub Pages に公開されるデータが公開アクセス可能であることを理解しました",
+    lblRepo: "データリポジトリ", lblToken: "GitHub Token", btnPublish: "GitHub Pages に公開", btnCopy: "専用URLをコピー",
+    privacy: "<strong>プライバシーと対象範囲のご案内：</strong><br/>• ローカル Steam キャッシュのみを読み取ります（Steam ログイン・API Key 不要）。未キャッシュのゲームは含まれない場合があります。<br/>• <strong>重要：</strong>Steam プロフィールが非公開でも、GitHub Pages に公開した SSTP データは <code>*.github.io</code> 上で公開アクセス可能になります。<br/>• 静的ホスティングにはご自身の GitHub アカウントが必要です。Pages の反映には数分かかる場合があります。"
+  }
+};
+
+function setLang(l) {
+  curLang = l;
+  document.getElementById("btnZh").classList.toggle("active", l === "zh");
+  document.getElementById("btnEn").classList.toggle("active", l === "en");
+  document.getElementById("btnJa").classList.toggle("active", l === "ja");
+  const t = I18N[l];
+  for (const k of ["subtitle","h1","lblSteamPath","btnScan","lblUser","lblLevel","h2","lblMaxGames","lblFetchMeta","btnPack","btnOpenFolder","h3","lblAgree","lblRepo","lblToken","btnPublish","btnCopy"]) {
+    const el = document.getElementById(k);
+    if (el) el.textContent = t[k];
+  }
+  document.getElementById("privacyNotice").innerHTML = t.privacy;
+}
+
+function log(msg) {
+  document.getElementById("logBox").textContent = msg;
+}
+
+async function scanSteam() {
+  const custom = document.getElementById("steamPath").value.trim();
+  log("Scanning local Steam...");
+  try {
+    const res = await invoke("scan_steam", { customPath: custom || null });
+    document.getElementById("steamPath").value = res.steamPath;
+    detectedUsers = res.users || [];
+    const sel = document.getElementById("userSelect");
+    sel.innerHTML = "";
+    if (detectedUsers.length === 0) {
+      const opt = document.createElement("option");
+      opt.value = ""; opt.textContent = "Default Local User";
+      sel.appendChild(opt);
+    } else {
+      detectedUsers.forEach((u, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${u.personaName} (${u.steamId})`;
+        sel.appendChild(opt);
+      });
+    }
+    document.getElementById("scanSummary").textContent =
+      `Detected ${res.cachedGameCount} locally cached games with Cover + Transparent Logo.`;
+    log(`Steam detected at ${res.steamPath} (${res.cachedGameCount} cached games ready).`);
+  } catch (e) {
+    log("Scan error: " + e);
+  }
+}
+
+function onUserChange() {}
+
+async function generatePack() {
+  const steamPath = document.getElementById("steamPath").value.trim();
+  if (!steamPath) { log("Please scan or enter your Steam path first."); return; }
+  const idx = parseInt(document.getElementById("userSelect").value || "0", 10);
+  const u = detectedUsers[idx] || { steamId: "0", personaName: "Steam Collector" };
+  const maxGames = parseInt(document.getElementById("maxGames").value, 10);
+  const steamLevel = parseInt(document.getElementById("steamLevel").value || "1", 10);
+  const fetchStoreMeta = document.getElementById("fetchMeta").checked;
+
+  document.getElementById("btnPack").disabled = true;
+  log("Packing SSTP1 BC1 texture atlas (duration depends on CPU & library size)...");
+  try {
+    if (!lastOutputPath) lastOutputPath = await invoke("default_output_path");
+    const res = await invoke("generate_sstp", {
+      req: {
+        steamPath,
+        steamId: u.steamId,
+        steamName: u.personaName,
+        steamLevel,
+        maxGames,
+        fetchStoreMeta,
+        outputPath: lastOutputPath
+      }
+    });
+    const mib = (res.totalBytes / (1024 * 1024)).toFixed(2);
+    log(`SSTP1 pack generated in ${res.elapsedSecs.toFixed(1)}s!\nGames: ${res.spineCount} Spines + ${res.frontCount} Showcase | Size: ${mib} MiB\nFile: ${res.outputPath}`);
+  } catch (e) {
+    log("Pack error: " + e);
+  } finally {
+    document.getElementById("btnPack").disabled = false;
+  }
+}
+
+async function openOutFolder() {
+  if (!lastOutputPath) lastOutputPath = await invoke("default_output_path");
+  try { await invoke("open_folder", { filePath: lastOutputPath }); } catch (e) { log(String(e)); }
+}
+
+async function publishPages() {
+  if (!document.getElementById("agreePrivacy").checked) {
+    log("Please check the privacy acknowledgment box before publishing to GitHub Pages.");
+    return;
+  }
+  const token = document.getElementById("ghToken").value.trim();
+  const repoName = document.getElementById("repoName").value.trim() || "shelf-sync-data";
+  if (!token) {
+    log("Please paste a GitHub Personal Access Token (with public_repo scope) to publish directly to your GitHub account.");
+    return;
+  }
+  if (!lastOutputPath) lastOutputPath = await invoke("default_output_path");
+
+  document.getElementById("btnPublish").disabled = true;
+  log("Publishing vrchat/shelf_pack_bc1.sstp.txt to your GitHub Pages...");
+  try {
+    const res = await invoke("publish_github_pages", {
+      token,
+      repoName,
+      sstpFilePath: lastOutputPath
+    });
+    document.getElementById("resultUrl").value = res.pagesUrl;
+    log(`Published to ${res.username}/${res.repoName}!\nVRChat URL: ${res.pagesUrl}\nNote: GitHub Pages deployment may take a few minutes to become live.`);
+  } catch (e) {
+    log("Publish error: " + e);
+  } finally {
+    document.getElementById("btnPublish").disabled = false;
+  }
+}
+
+async function copyUrl() {
+  const val = document.getElementById("resultUrl").value.trim();
+  if (!val) { log("No URL to copy yet."); return; }
+  await navigator.clipboard.writeText(val);
+  log("Copied VRChat URL to clipboard!\nPaste it into the Steam Shelf Console in VRChat.");
+}
+
+window.addEventListener("DOMContentLoaded", async () => {
+  lastOutputPath = await invoke("default_output_path");
+  scanSteam();
+});
+</script>
+</body>
+</html>

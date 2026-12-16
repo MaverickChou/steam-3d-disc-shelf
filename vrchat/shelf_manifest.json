@@ -1,0 +1,972 @@
+﻿{
+    "version":  1,
+    "totalGames":  136,
+    "spineAtlas":  {
+                       "count":  132,
+                       "cols":  32,
+                       "width":  2048,
+                       "rows":  5,
+                       "height":  1920
+                   },
+    "frontAtlas":  {
+                       "count":  4,
+                       "cols":  4,
+                       "width":  1536,
+                       "rows":  1,
+                       "height":  512
+                   },
+    "items":  [
+                  {
+                      "slot":  0,
+                      "type":  "spine",
+                      "appId":  "3214800",
+                      "col":  0,
+                      "row":  0
+                  },
+                  {
+                      "slot":  1,
+                      "type":  "spine",
+                      "appId":  "3208470",
+                      "col":  1,
+                      "row":  0
+                  },
+                  {
+                      "slot":  2,
+                      "type":  "spine",
+                      "appId":  "3174480",
+                      "col":  2,
+                      "row":  0
+                  },
+                  {
+                      "slot":  3,
+                      "type":  "spine",
+                      "appId":  "3165300",
+                      "col":  3,
+                      "row":  0
+                  },
+                  {
+                      "slot":  4,
+                      "type":  "spine",
+                      "appId":  "3132990",
+                      "col":  4,
+                      "row":  0
+                  },
+                  {
+                      "slot":  5,
+                      "type":  "spine",
+                      "appId":  "3120310",
+                      "col":  5,
+                      "row":  0
+                  },
+                  {
+                      "slot":  6,
+                      "type":  "spine",
+                      "appId":  "3120290",
+                      "col":  6,
+                      "row":  0
+                  },
+                  {
+                      "slot":  7,
+                      "type":  "spine",
+                      "appId":  "3097560",
+                      "col":  7,
+                      "row":  0
+                  },
+                  {
+                      "slot":  8,
+                      "type":  "spine",
+                      "appId":  "3079440",
+                      "col":  8,
+                      "row":  0
+                  },
+                  {
+                      "slot":  9,
+                      "type":  "spine",
+                      "appId":  "3079410",
+                      "col":  9,
+                      "row":  0
+                  },
+                  {
+                      "slot":  10,
+                      "type":  "spine",
+                      "appId":  "3071600",
+                      "col":  10,
+                      "row":  0
+                  },
+                  {
+                      "slot":  11,
+                      "type":  "spine",
+                      "appId":  "3062930",
+                      "col":  11,
+                      "row":  0
+                  },
+                  {
+                      "slot":  12,
+                      "type":  "spine",
+                      "appId":  "3036080",
+                      "col":  12,
+                      "row":  0
+                  },
+                  {
+                      "slot":  13,
+                      "type":  "spine",
+                      "appId":  "3035500",
+                      "col":  13,
+                      "row":  0
+                  },
+                  {
+                      "slot":  14,
+                      "type":  "spine",
+                      "appId":  "3009790",
+                      "col":  14,
+                      "row":  0
+                  },
+                  {
+                      "slot":  15,
+                      "type":  "spine",
+                      "appId":  "3009780",
+                      "col":  15,
+                      "row":  0
+                  },
+                  {
+                      "slot":  16,
+                      "type":  "spine",
+                      "appId":  "2973540",
+                      "col":  16,
+                      "row":  0
+                  },
+                  {
+                      "slot":  17,
+                      "type":  "spine",
+                      "appId":  "2947740",
+                      "col":  17,
+                      "row":  0
+                  },
+                  {
+                      "slot":  18,
+                      "type":  "spine",
+                      "appId":  "2947730",
+                      "col":  18,
+                      "row":  0
+                  },
+                  {
+                      "slot":  19,
+                      "type":  "spine",
+                      "appId":  "2878420",
+                      "col":  19,
+                      "row":  0
+                  },
+                  {
+                      "slot":  20,
+                      "type":  "spine",
+                      "appId":  "2878320",
+                      "col":  20,
+                      "row":  0
+                  },
+                  {
+                      "slot":  21,
+                      "type":  "spine",
+                      "appId":  "2878310",
+                      "col":  21,
+                      "row":  0
+                  },
+                  {
+                      "slot":  22,
+                      "type":  "spine",
+                      "appId":  "2835590",
+                      "col":  22,
+                      "row":  0
+                  },
+                  {
+                      "slot":  23,
+                      "type":  "spine",
+                      "appId":  "2835570",
+                      "col":  23,
+                      "row":  0
+                  },
+                  {
+                      "slot":  24,
+                      "type":  "spine",
+                      "appId":  "2828500",
+                      "col":  24,
+                      "row":  0
+                  },
+                  {
+                      "slot":  25,
+                      "type":  "spine",
+                      "appId":  "2792610",
+                      "col":  25,
+                      "row":  0
+                  },
+                  {
+                      "slot":  26,
+                      "type":  "spine",
+                      "appId":  "2781370",
+                      "col":  26,
+                      "row":  0
+                  },
+                  {
+                      "slot":  27,
+                      "type":  "spine",
+                      "appId":  "2780980",
+                      "col":  27,
+                      "row":  0
+                  },
+                  {
+                      "slot":  28,
+                      "type":  "spine",
+                      "appId":  "2756860",
+                      "col":  28,
+                      "row":  0
+                  },
+                  {
+                      "slot":  29,
+                      "type":  "spine",
+                      "appId":  "2732960",
+                      "col":  29,
+                      "row":  0
+                  },
+                  {
+                      "slot":  30,
+                      "type":  "spine",
+                      "appId":  "2709570",
+                      "col":  30,
+                      "row":  0
+                  },
+                  {
+                      "slot":  31,
+                      "type":  "spine",
+                      "appId":  "2703250",
+                      "col":  31,
+                      "row":  0
+                  },
+                  {
+                      "slot":  32,
+                      "type":  "spine",
+                      "appId":  "2703230",
+                      "col":  0,
+                      "row":  1
+                  },
+                  {
+                      "slot":  33,
+                      "type":  "spine",
+                      "appId":  "2703210",
+                      "col":  1,
+                      "row":  1
+                  },
+                  {
+                      "slot":  34,
+                      "type":  "spine",
+                      "appId":  "2703200",
+                      "col":  2,
+                      "row":  1
+                  },
+                  {
+                      "slot":  35,
+                      "type":  "spine",
+                      "appId":  "2698940",
+                      "col":  3,
+                      "row":  1
+                  },
+                  {
+                      "slot":  36,
+                      "type":  "spine",
+                      "appId":  "2674810",
+                      "col":  4,
+                      "row":  1
+                  },
+                  {
+                      "slot":  37,
+                      "type":  "spine",
+                      "appId":  "2670720",
+                      "col":  5,
+                      "row":  1
+                  },
+                  {
+                      "slot":  38,
+                      "type":  "spine",
+                      "appId":  "2630820",
+                      "col":  6,
+                      "row":  1
+                  },
+                  {
+                      "slot":  39,
+                      "type":  "spine",
+                      "appId":  "2630810",
+                      "col":  7,
+                      "row":  1
+                  },
+                  {
+                      "slot":  40,
+                      "type":  "spine",
+                      "appId":  "2610220",
+                      "col":  8,
+                      "row":  1
+                  },
+                  {
+                      "slot":  41,
+                      "type":  "spine",
+                      "appId":  "2610210",
+                      "col":  9,
+                      "row":  1
+                  },
+                  {
+                      "slot":  42,
+                      "type":  "spine",
+                      "appId":  "2610200",
+                      "col":  10,
+                      "row":  1
+                  },
+                  {
+                      "slot":  43,
+                      "type":  "spine",
+                      "appId":  "2606170",
+                      "col":  11,
+                      "row":  1
+                  },
+                  {
+                      "slot":  44,
+                      "type":  "spine",
+                      "appId":  "2540100",
+                      "col":  12,
+                      "row":  1
+                  },
+                  {
+                      "slot":  45,
+                      "type":  "spine",
+                      "appId":  "2506880",
+                      "col":  13,
+                      "row":  1
+                  },
+                  {
+                      "slot":  46,
+                      "type":  "spine",
+                      "appId":  "2484180",
+                      "col":  14,
+                      "row":  1
+                  },
+                  {
+                      "slot":  47,
+                      "type":  "spine",
+                      "appId":  "2481850",
+                      "col":  15,
+                      "row":  1
+                  },
+                  {
+                      "slot":  48,
+                      "type":  "spine",
+                      "appId":  "2466890",
+                      "col":  16,
+                      "row":  1
+                  },
+                  {
+                      "slot":  49,
+                      "type":  "spine",
+                      "appId":  "2466880",
+                      "col":  17,
+                      "row":  1
+                  },
+                  {
+                      "slot":  50,
+                      "type":  "spine",
+                      "appId":  "2466870",
+                      "col":  18,
+                      "row":  1
+                  },
+                  {
+                      "slot":  51,
+                      "type":  "spine",
+                      "appId":  "2450480",
+                      "col":  19,
+                      "row":  1
+                  },
+                  {
+                      "slot":  52,
+                      "type":  "spine",
+                      "appId":  "2443560",
+                      "col":  20,
+                      "row":  1
+                  },
+                  {
+                      "slot":  53,
+                      "type":  "spine",
+                      "appId":  "2423650",
+                      "col":  21,
+                      "row":  1
+                  },
+                  {
+                      "slot":  54,
+                      "type":  "spine",
+                      "appId":  "2410490",
+                      "col":  22,
+                      "row":  1
+                  },
+                  {
+                      "slot":  55,
+                      "type":  "spine",
+                      "appId":  "2403340",
+                      "col":  23,
+                      "row":  1
+                  },
+                  {
+                      "slot":  56,
+                      "type":  "spine",
+                      "appId":  "2358720",
+                      "col":  24,
+                      "row":  1
+                  },
+                  {
+                      "slot":  57,
+                      "type":  "spine",
+                      "appId":  "2350390",
+                      "col":  25,
+                      "row":  1
+                  },
+                  {
+                      "slot":  58,
+                      "type":  "spine",
+                      "appId":  "2324650",
+                      "col":  26,
+                      "row":  1
+                  },
+                  {
+                      "slot":  59,
+                      "type":  "spine",
+                      "appId":  "2322010",
+                      "col":  27,
+                      "row":  1
+                  },
+                  {
+                      "slot":  60,
+                      "type":  "spine",
+                      "appId":  "2298730",
+                      "col":  28,
+                      "row":  1
+                  },
+                  {
+                      "slot":  61,
+                      "type":  "spine",
+                      "appId":  "2296990",
+                      "col":  29,
+                      "row":  1
+                  },
+                  {
+                      "slot":  62,
+                      "type":  "spine",
+                      "appId":  "2288480",
+                      "col":  30,
+                      "row":  1
+                  },
+                  {
+                      "slot":  63,
+                      "type":  "spine",
+                      "appId":  "2261660",
+                      "col":  31,
+                      "row":  1
+                  },
+                  {
+                      "slot":  64,
+                      "type":  "spine",
+                      "appId":  "2261650",
+                      "col":  0,
+                      "row":  2
+                  },
+                  {
+                      "slot":  65,
+                      "type":  "spine",
+                      "appId":  "2259060",
+                      "col":  1,
+                      "row":  2
+                  },
+                  {
+                      "slot":  66,
+                      "type":  "spine",
+                      "appId":  "2239550",
+                      "col":  2,
+                      "row":  2
+                  },
+                  {
+                      "slot":  67,
+                      "type":  "spine",
+                      "appId":  "2237690",
+                      "col":  3,
+                      "row":  2
+                  },
+                  {
+                      "slot":  68,
+                      "type":  "spine",
+                      "appId":  "2235760",
+                      "col":  4,
+                      "row":  2
+                  },
+                  {
+                      "slot":  69,
+                      "type":  "spine",
+                      "appId":  "2233140",
+                      "col":  5,
+                      "row":  2
+                  },
+                  {
+                      "slot":  70,
+                      "type":  "spine",
+                      "appId":  "2231380",
+                      "col":  6,
+                      "row":  2
+                  },
+                  {
+                      "slot":  71,
+                      "type":  "spine",
+                      "appId":  "2230280",
+                      "col":  7,
+                      "row":  2
+                  },
+                  {
+                      "slot":  72,
+                      "type":  "spine",
+                      "appId":  "2230210",
+                      "col":  8,
+                      "row":  2
+                  },
+                  {
+                      "slot":  73,
+                      "type":  "spine",
+                      "appId":  "2229890",
+                      "col":  9,
+                      "row":  2
+                  },
+                  {
+                      "slot":  74,
+                      "type":  "spine",
+                      "appId":  "2229880",
+                      "col":  10,
+                      "row":  2
+                  },
+                  {
+                      "slot":  75,
+                      "type":  "spine",
+                      "appId":  "2229870",
+                      "col":  11,
+                      "row":  2
+                  },
+                  {
+                      "slot":  76,
+                      "type":  "spine",
+                      "appId":  "2229850",
+                      "col":  12,
+                      "row":  2
+                  },
+                  {
+                      "slot":  77,
+                      "type":  "spine",
+                      "appId":  "2229840",
+                      "col":  13,
+                      "row":  2
+                  },
+                  {
+                      "slot":  78,
+                      "type":  "spine",
+                      "appId":  "2229830",
+                      "col":  14,
+                      "row":  2
+                  },
+                  {
+                      "slot":  79,
+                      "type":  "spine",
+                      "appId":  "2217840",
+                      "col":  15,
+                      "row":  2
+                  },
+                  {
+                      "slot":  80,
+                      "type":  "spine",
+                      "appId":  "2216360",
+                      "col":  16,
+                      "row":  2
+                  },
+                  {
+                      "slot":  81,
+                      "type":  "spine",
+                      "appId":  "2208920",
+                      "col":  17,
+                      "row":  2
+                  },
+                  {
+                      "slot":  82,
+                      "type":  "spine",
+                      "appId":  "2205500",
+                      "col":  18,
+                      "row":  2
+                  },
+                  {
+                      "slot":  83,
+                      "type":  "spine",
+                      "appId":  "2199360",
+                      "col":  19,
+                      "row":  2
+                  },
+                  {
+                      "slot":  84,
+                      "type":  "spine",
+                      "appId":  "2198070",
+                      "col":  20,
+                      "row":  2
+                  },
+                  {
+                      "slot":  85,
+                      "type":  "spine",
+                      "appId":  "2185760",
+                      "col":  21,
+                      "row":  2
+                  },
+                  {
+                      "slot":  86,
+                      "type":  "spine",
+                      "appId":  "2183900",
+                      "col":  22,
+                      "row":  2
+                  },
+                  {
+                      "slot":  87,
+                      "type":  "spine",
+                      "appId":  "2182850",
+                      "col":  23,
+                      "row":  2
+                  },
+                  {
+                      "slot":  88,
+                      "type":  "spine",
+                      "appId":  "2182450",
+                      "col":  24,
+                      "row":  2
+                  },
+                  {
+                      "slot":  89,
+                      "type":  "spine",
+                      "appId":  "2177490",
+                      "col":  25,
+                      "row":  2
+                  },
+                  {
+                      "slot":  90,
+                      "type":  "spine",
+                      "appId":  "2161530",
+                      "col":  26,
+                      "row":  2
+                  },
+                  {
+                      "slot":  91,
+                      "type":  "spine",
+                      "appId":  "2154190",
+                      "col":  27,
+                      "row":  2
+                  },
+                  {
+                      "slot":  92,
+                      "type":  "spine",
+                      "appId":  "2138960",
+                      "col":  28,
+                      "row":  2
+                  },
+                  {
+                      "slot":  93,
+                      "type":  "spine",
+                      "appId":  "2138600",
+                      "col":  29,
+                      "row":  2
+                  },
+                  {
+                      "slot":  94,
+                      "type":  "spine",
+                      "appId":  "2126550",
+                      "col":  30,
+                      "row":  2
+                  },
+                  {
+                      "slot":  95,
+                      "type":  "spine",
+                      "appId":  "2121360",
+                      "col":  31,
+                      "row":  2
+                  },
+                  {
+                      "slot":  96,
+                      "type":  "spine",
+                      "appId":  "2113690",
+                      "col":  0,
+                      "row":  3
+                  },
+                  {
+                      "slot":  97,
+                      "type":  "spine",
+                      "appId":  "2107680",
+                      "col":  1,
+                      "row":  3
+                  },
+                  {
+                      "slot":  98,
+                      "type":  "spine",
+                      "appId":  "2103710",
+                      "col":  2,
+                      "row":  3
+                  },
+                  {
+                      "slot":  99,
+                      "type":  "spine",
+                      "appId":  "2101080",
+                      "col":  3,
+                      "row":  3
+                  },
+                  {
+                      "slot":  100,
+                      "type":  "spine",
+                      "appId":  "2087910",
+                      "col":  4,
+                      "row":  3
+                  },
+                  {
+                      "slot":  101,
+                      "type":  "spine",
+                      "appId":  "2084940",
+                      "col":  5,
+                      "row":  3
+                  },
+                  {
+                      "slot":  102,
+                      "type":  "spine",
+                      "appId":  "2054970",
+                      "col":  6,
+                      "row":  3
+                  },
+                  {
+                      "slot":  103,
+                      "type":  "spine",
+                      "appId":  "2050650",
+                      "col":  7,
+                      "row":  3
+                  },
+                  {
+                      "slot":  104,
+                      "type":  "spine",
+                      "appId":  "2027970",
+                      "col":  8,
+                      "row":  3
+                  },
+                  {
+                      "slot":  105,
+                      "type":  "spine",
+                      "appId":  "2023640",
+                      "col":  9,
+                      "row":  3
+                  },
+                  {
+                      "slot":  106,
+                      "type":  "spine",
+                      "appId":  "2023630",
+                      "col":  10,
+                      "row":  3
+                  },
+                  {
+                      "slot":  107,
+                      "type":  "spine",
+                      "appId":  "2022180",
+                      "col":  11,
+                      "row":  3
+                  },
+                  {
+                      "slot":  108,
+                      "type":  "spine",
+                      "appId":  "2016590",
+                      "col":  12,
+                      "row":  3
+                  },
+                  {
+                      "slot":  109,
+                      "type":  "spine",
+                      "appId":  "2013440",
+                      "col":  13,
+                      "row":  3
+                  },
+                  {
+                      "slot":  110,
+                      "type":  "spine",
+                      "appId":  "2012540",
+                      "col":  14,
+                      "row":  3
+                  },
+                  {
+                      "slot":  111,
+                      "type":  "spine",
+                      "appId":  "2009240",
+                      "col":  15,
+                      "row":  3
+                  },
+                  {
+                      "slot":  112,
+                      "type":  "spine",
+                      "appId":  "2004890",
+                      "col":  16,
+                      "row":  3
+                  },
+                  {
+                      "slot":  113,
+                      "type":  "spine",
+                      "appId":  "2000950",
+                      "col":  17,
+                      "row":  3
+                  },
+                  {
+                      "slot":  114,
+                      "type":  "spine",
+                      "appId":  "2000040",
+                      "col":  18,
+                      "row":  3
+                  },
+                  {
+                      "slot":  115,
+                      "type":  "spine",
+                      "appId":  "1990740",
+                      "col":  19,
+                      "row":  3
+                  },
+                  {
+                      "slot":  116,
+                      "type":  "spine",
+                      "appId":  "1990260",
+                      "col":  20,
+                      "row":  3
+                  },
+                  {
+                      "slot":  117,
+                      "type":  "spine",
+                      "appId":  "1985360",
+                      "col":  21,
+                      "row":  3
+                  },
+                  {
+                      "slot":  118,
+                      "type":  "spine",
+                      "appId":  "1983600",
+                      "col":  22,
+                      "row":  3
+                  },
+                  {
+                      "slot":  119,
+                      "type":  "spine",
+                      "appId":  "1973530",
+                      "col":  23,
+                      "row":  3
+                  },
+                  {
+                      "slot":  120,
+                      "type":  "spine",
+                      "appId":  "1971870",
+                      "col":  24,
+                      "row":  3
+                  },
+                  {
+                      "slot":  121,
+                      "type":  "spine",
+                      "appId":  "1966900",
+                      "col":  25,
+                      "row":  3
+                  },
+                  {
+                      "slot":  122,
+                      "type":  "spine",
+                      "appId":  "1966720",
+                      "col":  26,
+                      "row":  3
+                  },
+                  {
+                      "slot":  123,
+                      "type":  "spine",
+                      "appId":  "1963040",
+                      "col":  27,
+                      "row":  3
+                  },
+                  {
+                      "slot":  124,
+                      "type":  "spine",
+                      "appId":  "1953520",
+                      "col":  28,
+                      "row":  3
+                  },
+                  {
+                      "slot":  125,
+                      "type":  "spine",
+                      "appId":  "1948700",
+                      "col":  29,
+                      "row":  3
+                  },
+                  {
+                      "slot":  126,
+                      "type":  "spine",
+                      "appId":  "1948280",
+                      "col":  30,
+                      "row":  3
+                  },
+                  {
+                      "slot":  127,
+                      "type":  "spine",
+                      "appId":  "1945670",
+                      "col":  31,
+                      "row":  3
+                  },
+                  {
+                      "slot":  128,
+                      "type":  "spine",
+                      "appId":  "1936540",
+                      "col":  0,
+                      "row":  4
+                  },
+                  {
+                      "slot":  129,
+                      "type":  "spine",
+                      "appId":  "1932570",
+                      "col":  1,
+                      "row":  4
+                  },
+                  {
+                      "slot":  130,
+                      "type":  "spine",
+                      "appId":  "1930920",
+                      "col":  2,
+                      "row":  4
+                  },
+                  {
+                      "slot":  131,
+                      "type":  "spine",
+                      "appId":  "1920960",
+                      "col":  3,
+                      "row":  4
+                  },
+                  {
+                      "slot":  0,
+                      "type":  "front_showcase",
+                      "appId":  "1920490",
+                      "col":  0,
+                      "row":  0
+                  },
+                  {
+                      "slot":  1,
+                      "type":  "front_showcase",
+                      "appId":  "1920030",
+                      "col":  1,
+                      "row":  0
+                  },
+                  {
+                      "slot":  2,
+                      "type":  "front_showcase",
+                      "appId":  "1919590",
+                      "col":  2,
+                      "row":  0
+                  },
+                  {
+                      "slot":  3,
+                      "type":  "front_showcase",
+                      "appId":  "1915940",
+                      "col":  3,
+                      "row":  0
+                  }
+              ]
+}

@@ -147,9 +147,10 @@
     </div>
     <div class="row">
       <label id="lblRepo">数据仓库名</label>
-      <input id="repoName" value="shelf-sync-data" style="max-width:210px;" />
-      <label id="lblToken" style="min-width:105px;">GitHub Token</label>
+      <input id="repoName" value="shelf-sync-data" style="max-width:170px;" />
+      <label id="lblToken" style="min-width:96px;">GitHub Token</label>
       <input id="ghToken" type="password" placeholder="ghp_... (public_repo 权限，仅直连 GitHub API)" />
+      <button id="btnGetToken" onclick="openGithubTokenPage()">一键获取 Token</button>
       <button class="success" id="btnPublish" onclick="publishPages()">发布到 GitHub Pages</button>
     </div>
     <div class="url-box">
@@ -175,7 +176,7 @@ const I18N = {
     btnPack: "生成 SSTP 数据包", btnOpenFolder: "打开输出目录",
     h3: "发布至 GitHub Pages 并复制 VRChat 链接",
     lblAgree: "我已了解导出的数据将通过 GitHub Pages 公开访问，并确认发布",
-    lblRepo: "数据仓库名", lblToken: "GitHub Token", btnPublish: "发布到 GitHub Pages", btnCopy: "复制专属链接",
+    lblRepo: "数据仓库名", lblToken: "GitHub Token", btnGetToken: "一键获取 Token", btnPublish: "发布到 GitHub Pages", btnCopy: "复制专属链接",
     privacy: "<strong>隐私与覆盖率说明：</strong><br/>• 本工具仅读取本机 Steam 缓存（无需登录 Steam、无需 Steam API Key），未安装或未在本地缓存封面的游戏可能不会包含在内。<br/>• <strong>重要提醒：</strong>Steam 个人资料设为私密 ≠ 导出数据私密。一旦发布到 GitHub Pages，您导出的游戏列表、封面图集及您填写的昵称/ID 将通过 <code>*.github.io</code> 公开访问。<br/>• 需要您自己的 GitHub 账号托管静态文件；GitHub Pages 部署通常需要数分钟生效。VRChat 端使用官方 Persistence 持久保存链接。"
   },
   en: {
@@ -186,7 +187,7 @@ const I18N = {
     btnPack: "Generate SSTP Pack", btnOpenFolder: "Open Output Folder",
     h3: "Publish to GitHub Pages & Copy VRChat URL",
     lblAgree: "I understand that files published to GitHub Pages are publicly accessible",
-    lblRepo: "Data Repo", lblToken: "GitHub Token", btnPublish: "Publish to GitHub Pages", btnCopy: "Copy VRChat URL",
+    lblRepo: "Data Repo", lblToken: "GitHub Token", btnGetToken: "Get Token", btnPublish: "Publish to GitHub Pages", btnCopy: "Copy VRChat URL",
     privacy: "<strong>Privacy & Coverage Notice:</strong><br/>• Reads local Steam library cache only (no Steam login or Steam API Key needed). Uninstalled or uncached games may not appear.<br/>• <strong>Important:</strong> A private Steam profile does NOT make exported GitHub Pages data private. Published SSTP files (game list, cover art, display name/ID) are publicly readable at <code>*.github.io</code>.<br/>• Requires your own GitHub account for static hosting. GitHub Pages deployment typically takes a few minutes. VRChat Persistence stores your URL persistently."
   },
   ja: {
@@ -197,7 +198,7 @@ const I18N = {
     btnPack: "SSTP パックを生成", btnOpenFolder: "出力フォルダを開く",
     h3: "GitHub Pages に公開して VRChat URL をコピー",
     lblAgree: "GitHub Pages に公開されるデータが公開アクセス可能であることを理解しました",
-    lblRepo: "データリポジトリ", lblToken: "GitHub Token", btnPublish: "GitHub Pages に公開", btnCopy: "専用URLをコピー",
+    lblRepo: "データリポジトリ", lblToken: "GitHub Token", btnGetToken: "Token を取得", btnPublish: "GitHub Pages に公開", btnCopy: "専用URLをコピー",
     privacy: "<strong>プライバシーと対象範囲のご案内：</strong><br/>• ローカル Steam キャッシュのみを読み取ります（Steam ログイン・API Key 不要）。未キャッシュのゲームは含まれない場合があります。<br/>• <strong>重要：</strong>Steam プロフィールが非公開でも、GitHub Pages に公開した SSTP データは <code>*.github.io</code> 上で公開アクセス可能になります。<br/>• 静的ホスティングにはご自身の GitHub アカウントが必要です。Pages の反映には数分かかる場合があります。"
   }
 };
@@ -208,7 +209,7 @@ function setLang(l) {
   document.getElementById("btnEn").classList.toggle("active", l === "en");
   document.getElementById("btnJa").classList.toggle("active", l === "ja");
   const t = I18N[l];
-  for (const k of ["subtitle","h1","lblSteamPath","btnScan","lblUser","lblLevel","h2","lblMaxGames","lblFetchMeta","btnPack","btnOpenFolder","h3","lblAgree","lblRepo","lblToken","btnPublish","btnCopy"]) {
+  for (const k of ["subtitle","h1","lblSteamPath","btnScan","lblUser","lblLevel","h2","lblMaxGames","lblFetchMeta","btnPack","btnOpenFolder","h3","lblAgree","lblRepo","lblToken","btnGetToken","btnPublish","btnCopy"]) {
     const el = document.getElementById(k);
     if (el) el.textContent = t[k];
   }
@@ -217,6 +218,16 @@ function setLang(l) {
 
 function log(msg) {
   document.getElementById("logBox").textContent = msg;
+}
+
+async function openGithubTokenPage() {
+  const url = "https://github.com/settings/tokens/new?description=Shelf%20Sync%20(VRChat)&scopes=public_repo";
+  try {
+    await invoke("open_external_url", { url });
+    log("Opened GitHub Token page in browser (public_repo pre-selected). Scroll down -> click Generate token -> paste ghp_... here!");
+  } catch (e) {
+    log("Failed to open browser: " + e);
+  }
 }
 
 async function scanSteam() {

@@ -80,6 +80,18 @@ fn open_folder(file_path: String) -> Result<(), String> {
     Ok(())
 }
 
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    if !url.starts_with("https://") {
+        return Err("Only https:// URLs are allowed.".to_string());
+    }
+    std::process::Command::new("cmd")
+        .args(["/C", "start", "", &url])
+        .spawn()
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
@@ -89,7 +101,8 @@ fn main() {
             github_start_device_flow,
             github_poll_device_token,
             publish_github_pages,
-            open_folder
+            open_folder,
+            open_external_url
         ])
         .run(tauri::generate_context!())
         .expect("error while running Shelf Sync");

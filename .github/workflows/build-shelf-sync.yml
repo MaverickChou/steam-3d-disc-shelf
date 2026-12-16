@@ -20,7 +20,10 @@ jobs:
 
       - name: Build Shelf Sync.exe (Release)
         working-directory: shelf-sync
-        run: cargo build --release
+        shell: pwsh
+        run: |
+          cargo build --release
+          Copy-Item "target/release/shelf-sync.exe" "target/release/Shelf Sync.exe" -Force
 
       - name: Upload Shelf Sync.exe artifact
         uses: actions/upload-artifact@v4
